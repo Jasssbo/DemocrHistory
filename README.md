@@ -25,7 +25,7 @@ Chiunque visiti la pagina online tramite **GitHub Pages (`github.io`)** può usa
 1. **Inizia dal Template Guida**: nella colonna di sinistra (su PC in `index.html`) o nella scheda **⚙️ Gestione** (su smartphone in `mobile.html`), clicca su **📄 Nuovo Archivio**. L'applicazione caricherà un **Template Guida interattivo in 3 punti** che mostra subito un esempio pratico di evento compilato e tutte le istruzioni essenziali.
 2. **Imposta il titolo del tuo studio**: clicca su **⚙️ Titolo & Info** per inserire il titolo della tua ricerca (es. *"Cronologia delle Riforme Costituzionali"*) e una breve introduzione che descriva la natura del documento.
 3. **Aggiungi e struttura i tuoi eventi**:
-   - Clicca su **➕ Nuovo Evento** per inserire ogni tappa della tua ricerca specificando **Anno**, eventuale **Data esatta** (`AAAA-MM-GG`), **Titolo**, **Categorie** (una o più categorie tematiche), **Descrizione** e **Fonti** verificabili.
+   - Clicca su **➕ Nuovo Evento** per inserire ogni tappa della tua ricerca specificando **Anno**, eventuale **Data esatta** (`AAAA-MM-GG`), **Titolo**, **Categorie** (una o più categorie tematiche), **Descrizione**, eventuale contesto internazionale (**Nel Mondo**) e **Fonti** verificabili (sia nazionali sia internazionali).
    - Nella descrizione puoi creare collegamenti automatici alle voci di Wikipedia scrivendo semplicemente `[[Nome Voce]]` (oppure `[[Nome Voce|testo mostrato]]`) e link esterni con `[testo](https://...)`.
    - Se vuoi inserire avvenimenti antecedenti di contesto, scegli *"Pre-Evento (Sezione Preludio)"* nel menu *Tipologia Evento*.
 4. **Salva il tuo documento sul dispositivo**:
@@ -87,9 +87,15 @@ Il database di Guazzabuglio Politico è stato progettato per essere estremamente
   "titolo": "Strage di Portella della Ginestra",
   "data": "1947-05-01",
   "descrizione": "Il 1 maggio 1947 una manifestazione contadina a [[Portella della Ginestra]] fu colpita da colpi d'arma da fuoco. Morirono 11 persone e decine rimasero ferite. La banda di [[Salvatore Giuliano]] fu indicata come responsabile materiale.",
+  "nel_mondo": "Nella primavera del 1947 l'Italia rientra negli equilibri nascenti della [[Guerra fredda]]: il 12 marzo la [[Dottrina Truman]] formalizza il contenimento antisovietico nel Mediterraneo e in maggio i partiti comunisti escono dai governi di coalizione sia in Francia sia in Italia.",
   "fonti": [
     {
       "Strano Network": "https://www.strano.net/stragi/stragi/crono/crono47.htm"
+    }
+  ],
+  "fonti_nel_mondo": [
+    {
+      "Wikipedia - Dottrina Truman": "https://it.wikipedia.org/wiki/Dottrina_Truman"
     }
   ]
 }
@@ -101,7 +107,9 @@ Il database di Guazzabuglio Politico è stato progettato per essere estremamente
 - **`titolo`** *(obbligatorio)*: Nome sintetico dell'evento.
 - **`data`** *(opzionale)*: Data specifica in formato stringa (es. `"1947-05-01"`). Se omessa, l'interfaccia mostrerà semplicemente l'anno.
 - **`descrizione`** *(obbligatorio)*: Descrizione sintetica dell'evento con link integrati nel testo, per integrare il link in una parola basterà usare le doppie quadre `[[nome_pagina]]`  oppure `[[nome_pagina|testo_alternativo]]`, in questo modo il link verrà creato automaticamente.
+- **`nel_mondo`** *(opzionale)*: Contestualizzazione internazionale sintetica dell'evento (scenario geopolitico contemporaneo, influenze e ripercussioni internazionali; supporta `[[Wikilink]]`, link Markdown e paragrafi separati da `\n`).
 - **`fonti`** *(opzionale)*: Lista di oggetti con il nome della fonte e il relativo URL `[ { "Nome Fonte": "https://url.com" } ]`.
+- **`fonti_nel_mondo`** *(opzionale)*: Lista di oggetti con le fonti specifiche del contesto internazionale `[ { "Nome Fonte": "https://url.com" } ]`.
 - **`categorie`** *(opzionale)*: Lista di una o più categorie dell'evento, es. `"categorie": ["mafia", "politico"]`. Valori ammessi:
 
   | Valore | Categoria | Colore |
@@ -186,12 +194,13 @@ L'interfaccia web supporta sia file con la lista classica degli eventi (`"eventi
 
 L'applicazione web è progettata secondo un'architettura **zero-dependency** (HTML5, CSS3 e Vanilla JavaScript puro racchiusi in singoli file autonomi, senza framework esterni o fasi di build), con due interfacce dedicate in base al dispositivo che leggono e interpretano gli stessi dati JSON:
 
-- **`index.html` (PC / Desktop – Stile Minimale Cuboide con Tema Chiaro/Scuro)**: pensato per chi apre il sito da computer; offre un layout a tre colonne con barra laterale sinistra per gestione file/opzioni, colonna centrale per ricerca, filtri e timeline interattiva (navigabile anche da tastiera con `Tab` + `Invio`/`Spazio`), e pannello laterale destro fisso per la scheda di dettaglio. Presenta un'estetica minimale e geometrica a spigolo vivo (forme cuboidi, tipografia moderna sans-serif, allineamento numerico tabulare), interamente monocromatica così che **gli unici colori siano quelli delle categorie degli eventi**, con selettore **Tema (`Chiaro` color crema / `Scuro` antracite)** salvato in `localStorage` (`democrhistory_theme`).
-- **`mobile.html` (Smartphone)**: pensato per chi apre il sito da telefono; offre un'interfaccia dedicata agli schermi touch con barra di navigazione inferiore a 3 schede (*Timeline*, *Dettaglio*, *Gestione*), filtri categoria scorrevoli orizzontalmente, pulsante flottante (`+`) per l'inserimento rapido e modali a comparsa dal basso (*bottom sheet*).
+- **`index.html` (PC / Desktop – Stile Minimale Cuboide con Tema Chiaro/Scuro)**: pensato per chi apre il sito da computer; offre un layout a tre colonne con barra laterale sinistra per gestione file/opzioni, colonna centrale per ricerca, filtri e timeline interattiva (navigabile anche da tastiera con `Tab` + `Invio`/`Spazio`), e pannello laterale destro fisso per la scheda di dettaglio. In cima alla scheda di dettaglio è presente lo switch **In Italia / Nel Mondo** per alternare la narrazione nazionale con la contestualizzazione geopolitica internazionale dell'evento. Presenta un'estetica minimale e geometrica a spigolo vivo (forme cuboidi, tipografia moderna sans-serif, allineamento numerico tabulare), interamente monocromatica così che **gli unici colori siano quelli delle categorie degli eventi**, con selettore **Tema (`Chiaro` color crema / `Scuro` antracite)** salvato in `localStorage` (`democrhistory_theme`).
+- **`mobile.html` (Smartphone)**: pensato per chi apre il sito da telefono; offre un'interfaccia dedicata agli schermi touch con barra di navigazione inferiore a 4 schede (*Timeline*, *Dettaglio*, *Nel Mondo*, *Gestione*) — dove *Nel Mondo* mostra in modo sincronizzato il contesto internazionale dell'evento selezionato — filtri categoria scorrevoli orizzontalmente, pulsante flottante (`+`) per l'inserimento rapido e modali a comparsa dal basso (*bottom sheet*).
+- **`OpenChronichles.html` (Interfaccia Unificata)**: combina nello stesso file adattivo il layout desktop (con switch *In Italia / Nel Mondo*) e il layout mobile (con la 4ª scheda *Nel Mondo*) senza reindirizzamenti esterni.
 
 ### 1. Caricamento Dati e Bozze Automatiche (`localStorage`)
 - **Avvio intelligente**: all'apertura, l'app verifica prima la presenza di una bozza di lavoro salvata nel browser (`localStorage` con chiave `democrhistory_auto_draft_v2`). Se non è presente alcuna bozza, carica automaticamente l'archivio predefinito `data/DiacroniaDellaRepubblicaItaliana.json` senza occupare spazio in `localStorage` finché l'utente non effettua modifiche.
-- **Controllo aggiornamenti (`FNV-1a` hash)**: quando viene creata una bozza locale a partire dal file principale, l'app calcola un'impronta veloce (`hashText`) del JSON originale. Alle aperture successive confronta l'impronta della bozza con quella del file sul server e mostra un avviso se l'archivio originale è stato aggiornato nel frattempo.
+- **Controllo aggiornamenti (`FNV-1a` hash)**: quando viene creata una bozza locale a partire dal file principale, l'app calcola un'impronta veloce (`hashText`) del JSON originale. Alle aperture successive confronta l'impronta della bozza con quella del file sul server (includendo `nel_mondo` e `fonti_nel_mondo` nel confronto canonico `buildArchiveFingerprint`) e mostra un avviso se l'archivio originale è stato aggiornato nel frattempo.
 
 ### 2. Parser JSON Flessibile e Conservazione dei Dati (`parseArchiveData`)
 - **Riconoscimento multi-formato**: il parser accetta indifferentemente archivi strutturati con `PRE-EVENTI` (attivabili dal pannello *Opzioni Timeline*) ed `EVENTI` annidati o a livello radice, sia sotto forma di dizionario `{ "Titolo": { ... } }` sia come lista `[ ... ]`.
@@ -200,7 +209,7 @@ L'applicazione web è progettata secondo un'architettura **zero-dependency** (HT
 
 ### 3. Ricerca, Filtri, Auto-Linking, Sicurezza e Memory Safety
 - **Indicizzazione e Caching Memory-Safe con `WeakMap`**:
-  - `searchTextCache`: indicizza una sola volta per evento i soli campi testuali ricercabili (`anno`, `data`, `titolo`, `descrizione`, `categorie`, nomi delle `fonti`). La barra di ricerca applica un debounce di `150ms` per mantenere fluida la digitazione.
+  - `searchTextCache`: indicizza una sola volta per evento i soli campi testuali ricercabili (`anno`, `data`, `titolo`, `descrizione`, `nel_mondo`, `categorie`, nomi delle `fonti` e delle `fonti_nel_mondo`). La barra di ricerca applica un debounce di `150ms` per mantenere fluida la digitazione.
   - `eventRegexCache` e `renderedEventHtmlCache`: pre-compilano le espressioni regolari dei termini `wikipedia`/`link` e memorizzano nella cache l'HTML già trasformato di titolo e descrizione per ciascun oggetto evento. Poiché le `WeakMap` mantengono riferimenti deboli alle chiavi oggetto, quando un evento viene modificato, eliminato o sostituito dal caricamento di un nuovo archivio, il Garbage Collector del browser libera automaticamente la memoria senza alcun memory leak.
   - **Gestione pulita di File, Blob e DOM**: i listener sono delegati sui contenitori statici (`#timeline`, `#detail`, `#fonti-container`, `#file-status`) evitando di allocare gestori per singola card; i buffer di `FileReader` vengono rilasciati subito dopo il parsing JSON e gli Object URL generati per l'esportazione (`URL.createObjectURL`) vengono revocati automaticamente dopo l'avvio del download.
 - **Filtro Categorie e Indicatori Visivi**: i pulsanti categoria filtrano la timeline con logica `OR` (inclusa la voce *Senza categoria*) mostrando il conteggio aggiornato degli eventi corrispondenti alla ricerca attiva. Le card con più categorie generano dinamicamente una barra laterale multicolore (`linear-gradient` CSS).
@@ -221,8 +230,9 @@ L'applicazione web è progettata secondo un'architettura **zero-dependency** (HT
 
 ```text
 DemocrHistory/
-├── index.html          # Interfaccia Desktop (stile minimale cuboide con tema Chiaro Crema / Scuro)
-├── mobile.html         # Interfaccia Smartphone (navigazione touch a schede)
+├── index.html          # Interfaccia Desktop (switch In Italia/Nel Mondo, tema Chiaro/Scuro)
+├── mobile.html         # Interfaccia Smartphone (navigazione touch a 4 schede con Nel Mondo)
+├── OpenChronichles.html # Interfaccia unificata adattiva Desktop/Mobile
 ├── db_template.json    # Modello JSON essenziale per nuovi archivi
 ├── data/               # Archivi JSON degli eventi storici (es. DiacroniaDellaRepubblicaItaliana.json)
 ├── Documents/          # Documenti storici, relazioni d'inchiesta, atti declassificati e studi (PDF, saggi)

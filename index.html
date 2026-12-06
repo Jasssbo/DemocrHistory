@@ -657,6 +657,92 @@
       border-top: 1px solid var(--line);
     }
 
+    .scope-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 2px;
+      margin-bottom: 18px;
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      gap: 2px;
+    }
+
+    .scope-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: background-color .15s ease, color .15s ease;
+    }
+
+    .scope-btn:hover {
+      color: var(--ink);
+    }
+
+    .scope-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .world-empty-box {
+      padding: 14px;
+      margin: 8px 0 4px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .world-fonti-details {
+      margin-bottom: 16px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .world-fonti-details summary {
+      padding: 9px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .world-fonti-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .world-fonti-details summary::after {
+      content: "+";
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .world-fonti-details[open] summary::after {
+      content: "−";
+    }
+
+    .world-fonti-body {
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--line);
+    }
+
     /* Modal Styling */
     .modal-overlay {
       position: fixed;
@@ -1290,10 +1376,24 @@
         </div>
 
         <div class="form-group">
+          <label for="event-world">Nel Mondo — Contesto Internazionale (Opzionale)</label>
+          <textarea id="event-world"
+            placeholder="Contestualizzazione internazionale sintetica dell'evento: scenario geopolitico contemporaneo, influenze o ripercussioni internazionali."></textarea>
+        </div>
+
+        <div class="form-group">
           <label>Fonti &amp; Riferimenti</label>
           <div id="fonti-container"></div>
           <button id="btn-add-fonte" class="btn btn-secondary btn-sm btn-mt-sm" type="button">+ Aggiungi Fonte</button>
         </div>
+
+        <details id="world-fonti-details" class="world-fonti-details">
+          <summary>Fonti Internazionali (Nel Mondo)</summary>
+          <div class="world-fonti-body">
+            <div id="fonti-mondo-container"></div>
+            <button id="btn-add-fonte-mondo" class="btn btn-secondary btn-sm btn-mt-sm" type="button">+ Aggiungi Fonte Internazionale</button>
+          </div>
+        </details>
 
         <div class="modal-buttons">
           <button class="btn btn-secondary btn-sm" type="button" onclick="closeEventModal()">Annulla</button>
@@ -1662,6 +1762,7 @@
       filtered: [],
       showPrelude: false,
       selectedEventId: null,
+      detailScope: 'italia',
       selectedYear: '',
       categoryFilter: new Set(),
       // Impronta del JSON originale da cui deriva la bozza (null = file locale/template/nuovo)
@@ -1802,8 +1903,10 @@
         data: String(e.data || '').trim(),
         titolo: String(e.titolo || '').trim(),
         descrizione: String(e.descrizione || '').trim(),
+        nel_mondo: String(e.nel_mondo || '').trim(),
         categorie: [...(e.categorie || [])].sort(),
-        fonti: e.fonti || []
+        fonti: e.fonti || [],
+        fonti_nel_mondo: e.fonti_nel_mondo || []
       });
       const normPre = [...(preEvents || [])].sort(compareEvents).map(cleanEvent);
       const normMain = [...(events || [])].sort(compareEvents).map(cleanEvent);
@@ -1966,13 +2069,15 @@
     function flatten(event) {
       let text = searchTextCache.get(event);
       if (text === undefined) {
-        const fontiText = Array.isArray(event.fonti)
-          ? event.fonti.map((f) => (typeof f === 'string' ? f : f && typeof f === 'object' ? Object.keys(f).join(' ') : '')).join(' ')
+        const extractFontiKeys = (arr) => Array.isArray(arr)
+          ? arr.map((f) => (typeof f === 'string' ? f : f && typeof f === 'object' ? Object.keys(f).join(' ') : '')).join(' ')
           : '';
+        const fontiText = extractFontiKeys(event.fonti);
+        const fontiMondoText = extractFontiKeys(event.fonti_nel_mondo);
         const catText = Array.isArray(event.categorie)
           ? event.categorie.map((id) => (CATEGORY_MAP[id] ? CATEGORY_MAP[id].label : id)).join(' ')
           : '';
-        text = `${event.anno || ''} ${event.data || ''} ${event.titolo || ''} ${event.descrizione || ''} ${catText} ${fontiText}`.toLowerCase();
+        text = `${event.anno || ''} ${event.data || ''} ${event.titolo || ''} ${event.descrizione || ''} ${event.nel_mondo || ''} ${catText} ${fontiText} ${fontiMondoText}`.toLowerCase();
         searchTextCache.set(event, text);
       }
       return text;
@@ -2068,6 +2173,16 @@
       return result;
     }
 
+    function parseParagraphs(text, event) {
+      if (!text) return '';
+      return String(text)
+        .split(/\n+/)
+        .map((p) => p.trim())
+        .filter(Boolean)
+        .map((p) => `<p>${parseText(p, event)}</p>`)
+        .join('');
+    }
+
     // Cache dell'HTML renderizzato per ogni oggetto evento (evita di ricalcolare regex a ogni filtro/ricerca)
     const renderedEventHtmlCache = new WeakMap();
     function getEventRenderedHtml(event) {
@@ -2075,7 +2190,8 @@
       if (!cached) {
         cached = {
           titolo: parseText(event.titolo, event),
-          descrizione: parseText(event.descrizione, event)
+          descrizione: parseText(event.descrizione, event),
+          nelMondo: parseParagraphs(event.nel_mondo, event)
         };
         renderedEventHtmlCache.set(event, cached);
       }
@@ -2180,7 +2296,7 @@
 
     function normalizeEvent(e, autoRegisterCats = false) {
       if (!e || typeof e !== 'object') return e;
-      const knownKeys = ['_id', '_rawExtra', 'anno', 'data', 'titolo', 'descrizione', 'fonti', 'wikipedia', 'link', 'categorie', 'categoria', 'categories', 'category'];
+      const knownKeys = ['_id', '_rawExtra', 'anno', 'data', 'titolo', 'descrizione', 'nel_mondo', 'nelmondo', 'contesto_internazionale', 'contesto_mondiale', 'mondo', 'fonti', 'fonti_nel_mondo', 'fontinelmondo', 'fonti_mondo', 'wikipedia', 'link', 'categorie', 'categoria', 'categories', 'category'];
       const extra = {};
       for (const [k, v] of Object.entries(e)) {
         if (!knownKeys.includes(k) && !knownKeys.includes(k.toLowerCase())) {
@@ -2194,7 +2310,9 @@
         data: e.data ?? getKey(e, 'data') ?? '',
         titolo: e.titolo ?? getKey(e, 'titolo') ?? '',
         descrizione: e.descrizione ?? getKey(e, 'descrizione') ?? '',
+        nel_mondo: String(e.nel_mondo ?? getKey(e, 'nel_mondo', 'contesto_internazionale', 'contesto_mondiale', 'mondo') ?? ''),
         fonti: e.fonti ?? getKey(e, 'fonti') ?? [],
+        fonti_nel_mondo: e.fonti_nel_mondo ?? getKey(e, 'fonti_nel_mondo', 'fonti_mondo') ?? [],
         wikipedia: e.wikipedia ?? getKey(e, 'wikipedia'),
         link: e.link ?? getKey(e, 'link'),
         categorie: normalizeCategories(e.categorie ?? getKey(e, 'categorie', 'categoria', 'categories', 'category'), autoRegisterCats)
@@ -2315,6 +2433,19 @@
       return `<li>${escapeHtml(label)}${rawUrl && rawUrl !== label ? ': ' + escapeHtml(rawUrl) : ''}</li>`;
     }
 
+    function renderFontiList(fonti) {
+      if (!Array.isArray(fonti) || fonti.length === 0) return '';
+      return fonti.map((f) => {
+        if (typeof f === 'string') {
+          return renderFonteItem(f, f);
+        }
+        if (f && typeof f === 'object') {
+          return Object.entries(f).map(([k, v]) => renderFonteItem(k, v)).join('');
+        }
+        return '';
+      }).join('');
+    }
+
     function showDetail(event) {
       state.selectedEventId = event._id;
 
@@ -2322,30 +2453,46 @@
       const activeCard = $('timeline').querySelector(`.event[data-id="${CSS.escape(event._id)}"]`);
       if (activeCard) activeCard.classList.add('active');
 
-      let fontiHtml = '';
-      if (event.fonti && event.fonti.length > 0) {
-        fontiHtml = event.fonti.map((f) => {
-          if (typeof f === 'string') {
-            return renderFonteItem(f, f);
-          }
-          if (f && typeof f === 'object') {
-            return Object.entries(f).map(([k, v]) => renderFonteItem(k, v)).join('');
-          }
-          return '';
-        }).join('');
-      }
+      const fontiHtml = renderFontiList(event.fonti);
+      const fontiMondoHtml = renderFontiList(event.fonti_nel_mondo);
 
       const isPre = state.preEvents.some((e) => e._id === event._id);
       const html = getEventRenderedHtml(event);
+      const isWorld = state.detailScope === 'mondo';
 
-      $('detail').className = 'detail';
-      $('detail').innerHTML = `
-        <div class="eyebrow">${isPre ? 'Pre-Evento' : 'Evento'} &middot; ${escapeHtml(event.data || event.anno || '')}</div>
-        ${categoryChipsHtml(event, 'detail-cats')}
-        <h2>${html.titolo}</h2>
+      const scopeSwitchHtml = `
+        <div class="scope-switch" role="tablist" aria-label="Prospettiva evento">
+          <button type="button" role="tab" class="scope-btn ${!isWorld ? 'active' : ''}" data-scope="italia" aria-selected="${!isWorld}">
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s4.5-4.2 4.5-8A4.5 4.5 0 0 0 3.5 6C3.5 9.8 8 14 8 14z"/><circle cx="8" cy="6" r="1.4"/></svg>
+            <span>In Italia</span>
+          </button>
+          <button type="button" role="tab" class="scope-btn ${isWorld ? 'active' : ''}" data-scope="mondo" aria-selected="${isWorld}">
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c1.8 1.6 1.8 9.4 0 11M8 2.5c-1.8 1.6-1.8 9.4 0 11"/></svg>
+            <span>Nel Mondo</span>
+          </button>
+        </div>
+      `;
+
+      const worldBodyHtml = html.nelMondo
+        ? `
+          ${html.nelMondo}
+          ${fontiMondoHtml ? `<h3>Fonti internazionali</h3><ul>${fontiMondoHtml}</ul>` : (fontiHtml ? `<h3>Fonti correlate</h3><ul>${fontiHtml}</ul>` : '')}
+        `
+        : `<div class="world-empty-box">Nessuna contestualizzazione internazionale disponibile per questo evento. Usa «Modifica Evento» per aggiungerla.</div>`;
+
+      const italiaBodyHtml = `
         <p>${html.descrizione}</p>
         <h3>Fonti</h3>
         <ul>${fontiHtml || '<li>Nessuna fonte indicata</li>'}</ul>
+      `;
+
+      $('detail').className = 'detail';
+      $('detail').innerHTML = `
+        ${scopeSwitchHtml}
+        <div class="eyebrow">${isPre ? 'Pre-Evento' : 'Evento'} &middot; ${escapeHtml(event.data || event.anno || '')}${isWorld ? ' &middot; Nel Mondo' : ''}</div>
+        ${categoryChipsHtml(event, 'detail-cats')}
+        <h2>${html.titolo}</h2>
+        ${isWorld ? worldBodyHtml : italiaBodyHtml}
         <div class="event-actions-bar">
           <button type="button" class="btn btn-secondary btn-sm" data-action="edit" data-id="${escapeHtml(event._id)}">
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5l2.5 2.5-8 8H3v-2.5z"/></svg>
@@ -2360,8 +2507,9 @@
     }
 
     // Gestione Form Fonti dinamiche
-    function addFonteRow(nome = '', url = '') {
-      const container = $('fonti-container');
+    function addFonteRow(nome = '', url = '', containerId = 'fonti-container') {
+      const container = $(containerId);
+      if (!container) return;
       const div = document.createElement('div');
       div.className = 'fonte-row';
       div.innerHTML = `
@@ -2372,10 +2520,28 @@
       container.appendChild(div);
     }
 
+    function populateFonteRows(fontiList, containerId, addDefaultEmpty = false) {
+      if (Array.isArray(fontiList) && fontiList.length > 0) {
+        fontiList.forEach((f) => {
+          if (typeof f === 'string') {
+            addFonteRow('Fonte', f, containerId);
+          } else if (f && typeof f === 'object') {
+            Object.entries(f).forEach(([k, v]) => {
+              addFonteRow(k, v, containerId);
+            });
+          }
+        });
+      } else if (addDefaultEmpty) {
+        addFonteRow('', '', containerId);
+      }
+    }
+
     // Modal Modifica / Aggiunta Evento
     function openEventModal(eventToEdit = null) {
       $('form-event').reset();
       $('fonti-container').innerHTML = '';
+      $('fonti-mondo-container').innerHTML = '';
+      $('world-fonti-details').open = false;
       setCategoryPicker(eventToEdit ? eventToEdit.categorie : []);
 
       if (eventToEdit) {
@@ -2387,22 +2553,18 @@
         $('event-year').value = eventToEdit.anno || '';
         $('event-date').value = eventToEdit.data || '';
         $('event-desc').value = eventToEdit.descrizione || '';
+        $('event-world').value = eventToEdit.nel_mondo || '';
 
-        if (eventToEdit.fonti && eventToEdit.fonti.length > 0) {
-          eventToEdit.fonti.forEach((f) => {
-            if (typeof f === 'string') {
-              addFonteRow('Fonte', f);
-            } else if (f && typeof f === 'object') {
-              Object.entries(f).forEach(([k, v]) => {
-                addFonteRow(k, v);
-              });
-            }
-          });
+        populateFonteRows(eventToEdit.fonti, 'fonti-container', false);
+        populateFonteRows(eventToEdit.fonti_nel_mondo, 'fonti-mondo-container', false);
+        if (Array.isArray(eventToEdit.fonti_nel_mondo) && eventToEdit.fonti_nel_mondo.length > 0) {
+          $('world-fonti-details').open = true;
         }
       } else {
         $('modal-event-title').textContent = 'Aggiungi Nuovo Evento';
         $('event-id').value = '';
         $('event-type').value = 'main';
+        $('event-world').value = '';
         addFonteRow(); // 1 riga vuota di default
       }
 
@@ -2548,10 +2710,14 @@
               "data": "1947-05-01",
               "categorie": ["mafia", "politico"],
               "descrizione": "Esempio reale: il 1° maggio 1947 una manifestazione contadina a [[Portella della Ginestra]] fu colpita da raffiche di mitra della banda di [[Salvatore Giuliano]]. Nel testo puoi creare link automatici a Wikipedia scrivendo [[Nome Voce]] oppure [[Nome Voce|testo visibile]], link esterni con [Strano Network](https://www.strano.net/stragi/stragi/crono/crono47.htm), o linkare documenti e studi locali salvati nella cartella Documents/ con [Documento](Documents/nome_documento.pdf). Clicca su 'Modifica Evento' qui sotto per vedere come è compilata questa scheda, oppure eliminala quando inizi la tua ricerca.",
+              "nel_mondo": "Nella primavera del 1947 l'Italia rientra negli equilibri nascenti della [[Guerra fredda]]: il 12 marzo la [[Dottrina Truman]] formalizza il contenimento antisovietico nel Mediterraneo e in maggio i partiti comunisti escono dai governi di coalizione sia in Francia sia in Italia.",
               "fonti": [
                 { "Strano Network": "https://www.strano.net/stragi/stragi/crono/crono47.htm" },
                 { "Wikipedia": "https://it.wikipedia.org/wiki/Strage_di_Portella_della_Ginestra" },
                 { "Documento PDF in archivio": "Documents/RapportoNester-1944.pdf" }
+              ],
+              "fonti_nel_mondo": [
+                { "Wikipedia - Dottrina Truman": "https://it.wikipedia.org/wiki/Dottrina_Truman" }
               ]
             },
             "2. Come salvare e riaprire la tua ricerca personale": {
@@ -2606,6 +2772,10 @@
             descrizione: e.descrizione || '',
             fonti: (e.fonti || []).filter(f => f && (typeof f === 'string' || Object.keys(f).length > 0))
           };
+          const nelMondoTrim = String(e.nel_mondo || '').trim();
+          if (nelMondoTrim) base.nel_mondo = nelMondoTrim;
+          const fontiMondoClean = (e.fonti_nel_mondo || []).filter(f => f && (typeof f === 'string' || Object.keys(f).length > 0));
+          if (fontiMondoClean.length) base.fonti_nel_mondo = fontiMondoClean;
           if (e.wikipedia) base.wikipedia = e.wikipedia;
           if (e.link) base.link = e.link;
           if (e.categorie && e.categorie.length) base.categorie = e.categorie;
@@ -2711,8 +2881,18 @@
       if (evt) showDetail(evt);
     });
 
-    // Gestori delegati per azioni dettaglio, fonti e ripristino bozza (evita onclick inline e rischi XSS)
+    // Gestori delegati per azioni dettaglio, switch In Italia/Nel Mondo, fonti e ripristino bozza (evita onclick inline e rischi XSS)
     $('detail').addEventListener('click', (e) => {
+      const scopeBtn = e.target.closest('button[data-scope]');
+      if (scopeBtn) {
+        const nextScope = scopeBtn.dataset.scope === 'mondo' ? 'mondo' : 'italia';
+        if (state.detailScope !== nextScope) {
+          state.detailScope = nextScope;
+          const currentEvt = findEventById(state.selectedEventId);
+          if (currentEvt) showDetail(currentEvt);
+        }
+        return;
+      }
       const btn = e.target.closest('button[data-action]');
       if (!btn) return;
       const id = btn.dataset.id;
@@ -2721,6 +2901,11 @@
     });
 
     $('fonti-container').addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-remove-fonte');
+      if (btn && btn.parentElement) btn.parentElement.remove();
+    });
+
+    $('fonti-mondo-container').addEventListener('click', (e) => {
       const btn = e.target.closest('.btn-remove-fonte');
       if (btn && btn.parentElement) btn.parentElement.remove();
     });
@@ -2871,6 +3056,7 @@
     $('btn-new-archive').addEventListener('click', newArchive);
     $('btn-reset-github').addEventListener('click', resetToOriginal);
     $('btn-add-fonte').addEventListener('click', () => addFonteRow());
+    $('btn-add-fonte-mondo').addEventListener('click', () => addFonteRow('', '', 'fonti-mondo-container'));
     $('btn-add-category').addEventListener('click', () => addMetaCategoryRow());
     $('btn-reset-categories').addEventListener('click', () => {
       if (confirm('Vuoi ripristinare nell\'elenco le 7 categorie storiche predefinite? (Le modifiche saranno effettive quando cliccherai su "Salva Impostazioni")')) {
@@ -2924,21 +3110,27 @@
       }
     });
 
+    function collectFonteRows(containerId) {
+      const list = [];
+      document.querySelectorAll(`#${containerId} .fonte-row`).forEach((row) => {
+        const nome = row.querySelector('.fonte-nome').value.trim();
+        const url = row.querySelector('.fonte-url').value.trim();
+        if (nome && url) {
+          list.push({ [nome]: url });
+        } else if (url) {
+          list.push({ [url]: url });
+        }
+      });
+      return list;
+    }
+
     $('form-event').addEventListener('submit', (e) => {
       e.preventDefault();
       const id = $('event-id').value;
       const type = $('event-type').value;
 
-      const fonti = [];
-      document.querySelectorAll('.fonte-row').forEach((row) => {
-        const nome = row.querySelector('.fonte-nome').value.trim();
-        const url = row.querySelector('.fonte-url').value.trim();
-        if (nome && url) {
-          fonti.push({ [nome]: url });
-        } else if (url) {
-          fonti.push({ [url]: url });
-        }
-      });
+      const fonti = collectFonteRows('fonti-container');
+      const fontiMondo = collectFonteRows('fonti-mondo-container');
 
       // In modifica conservo i campi non presenti nel form (wikipedia, link, campi extra)
       const existing = id ? findEventById(id) : null;
@@ -2949,7 +3141,9 @@
         anno: Number($('event-year').value),
         data: $('event-date').value.trim(),
         descrizione: $('event-desc').value.trim(),
+        nel_mondo: $('event-world').value.trim(),
         fonti: fonti,
+        fonti_nel_mondo: fontiMondo,
         categorie: getCategoryPickerValues()
       };
 

@@ -66,6 +66,7 @@ Nella `descrizione` occorre distinguere sempre tra fatti storici di dominio enci
     "politico"
   ],
   "descrizione": "Il 1° maggio 1947 una manifestazione di lavoratori a [[Portella della Ginestra]] ([[Piana degli Albanesi]]) per la festa del lavoro e la vittoria elettorale del [[Blocco del Popolo]] viene colpita da raffiche di mitra esplose dalla banda di [[Salvatore Giuliano]] dalle pendici del monte Pelavet, causando 11 morti e 27 feriti. La sentenza della Corte d'Assise di Viterbo (1952, confermata in Cassazione) condannò gli esecutori materiali superstiti della banda Giuliano, mentre la [Relazione conclusiva della Commissione Antimafia (1976)](Documents/CommissioneAntimafia-RelazioneCarraro-1976.pdf) e gli [atti della Commissione Stragi](Documents/CommissioneStragi-StragiETerrorismoDalDopoguerraAl1974.pdf) hanno analizzato il contesto politico-agrario e le convergenti cointeressenze mafiose e istituzionali rimaste prive di condanna definitiva sui mandanti.",
+  "nel_mondo": "La strage del 1° maggio 1947 cade nei giorni cruciali del passaggio dall'alleanza antifascista alla contrapposizione bipolare: in maggio in Francia (governo Ramadier) e in Italia (quarto governo De Gasperi) si consuma l'estromissione dei partiti comunisti dai governi nazionali sulla scia della [[Dottrina Truman]].",
   "fonti": [
     {
       "Relazione Commissione Antimafia Carraro (1976)": "Documents/CommissioneAntimafia-RelazioneCarraro-1976.pdf"
@@ -78,6 +79,11 @@ Nella `descrizione` occorre distinguere sempre tra fatti storici di dominio enci
     },
     {
       "Wikipedia - Strage di Portella della Ginestra": "https://it.wikipedia.org/wiki/Strage_di_Portella_della_Ginestra"
+    }
+  ],
+  "fonti_nel_mondo": [
+    {
+      "Wikipedia - Dottrina Truman": "https://it.wikipedia.org/wiki/Dottrina_Truman"
     }
   ]
 }
@@ -94,6 +100,8 @@ Nella `descrizione` occorre distinguere sempre tra fatti storici di dominio enci
   - **Protocollo Wikilink (`[[Voce]]` o `[[Voce|Testo]]`)**: collega le principali entità storiche (persone, organizzazioni, magistrati, partiti, operazioni, luoghi) verificando il titolo esatto su `it.wikipedia.org` ed evitando pagine di disambiguazione (es. usa `[[Lodo Moro (1979)|Lodo Moro]]`, `[[La Rete (partito politico)|La Rete]]`, `[[SIFAR]]`, `[[È (quotidiano)|«È»]]`).
   - **Link a documenti locali**: integra nel corpo del testo il richiamo ai PDF in `Documents/` con `[Nome Atto](Documents/File.pdf)`.
 - **`fonti`**: Array di oggetti `{ "Nome Fonte": "URL o Documents/File.pdf" }`.
+- **`nel_mondo`** *(opzionale / obbligatorio in `DiacroniaDellaRepubblicaItaliana.json`)*: Sintesi del contesto geopolitico internazionale contemporaneo all'evento e delle sue influenze/ripercussioni estere (70–130 parole, stesse regole NPOV, `[[Wikilink]]`, link `Documents/` e divieto di meta-citazioni di Wikipedia/Strano Network nella prosa).
+- **`fonti_nel_mondo`** *(opzionale)*: Array di oggetti `{ "Nome Fonte": "URL o Documents/File.pdf" }` specifico per la contestualizzazione internazionale.
 
 ---
 
@@ -119,7 +127,7 @@ Quando elabori, aggiungi o aggiorni uno o più eventi, segui sempre questa seque
 4. **Revisione Sintattica e Stilistica**: rileggi integralmente `titolo` e `descrizione` verificando grammatica, concordanze, neutralità NPOV e correttezza dei `[[Wikilink]]`.
 5. **Esecuzione Script di Validazione**: esegui sempre:
    ```bash
-   python3 .agents/skills/democr_history/scripts/validate_archive.py
+   python3 .agents/skills/democr_history/scripts/validate_archive.py --require-nel-mondo
    ```
-   e correggi qualsiasi errore critico o incoerenza prima di concludere il lavoro.
+   (oppure senza `--require-nel-mondo` per archivi esterni che non usano la sezione internazionale) e correggi qualsiasi errore critico o incoerenza prima di concludere il lavoro.
 6. **Consegna Human-in-the-Loop (Git)**: non eseguire mai `git commit` o `git push` in autonomia; presenta il riepilogo delle modifiche e fornisci i comandi Git pronti per l'utente (vedi [`.agents/rules/git_workflow.md`](../../rules/git_workflow.md)).

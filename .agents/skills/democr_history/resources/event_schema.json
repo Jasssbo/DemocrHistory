@@ -55,6 +55,23 @@
           "minLength": 1
         }
       }
+    },
+    "nel_mondo": {
+      "type": "string",
+      "description": "Contestualizzazione internazionale sintetica dell'evento (scenario geopolitico contemporaneo, influenze e ripercussioni internazionali; supporta [[Wikilink]] e link Markdown)",
+      "minLength": 50
+    },
+    "fonti_nel_mondo": {
+      "type": "array",
+      "description": "Fonti specifiche del contesto internazionale (URL https o documenti in Documents/)",
+      "items": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   },
   "additionalProperties": true

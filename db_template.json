@@ -28,6 +28,7 @@
                 "politico"
             ],
             "descrizione": "Il 1° maggio 1947 una manifestazione contadina a [[Portella della Ginestra]] fu colpita da raffiche di mitra attribuite alla banda di [[Salvatore Giuliano]]. Usa le doppie parentesi quadre per i link automatici a Wikipedia, il formato [Strano Network](https://www.strano.net/stragi/stragi/crono/crono47.htm) per i link esterni, oppure [Documento Locale](Documents/nome_documento.pdf) per file e studi salvati nella cartella Documents.",
+            "nel_mondo": "Nella primavera del 1947 la crisi dei governi di unità antifascista si inserisce nell'avvio della [[Guerra fredda]]: il 12 marzo 1947 la [[Dottrina Truman]] formalizza il contenimento antisovietico nel Mediterraneo e tra il 4 e il 31 maggio i partiti comunisti vengono estromessi dagli esecutivi sia in Francia (governo Ramadier) sia in Italia (quarto governo De Gasperi).",
             "fonti": [
                 {
                     "Strano Network": "https://www.strano.net/stragi/stragi/crono/crono47.htm"
@@ -37,6 +38,14 @@
                 },
                 {
                     "Documento / Studio in archivio": "Documents/RapportoNester-1944.pdf"
+                }
+            ],
+            "fonti_nel_mondo": [
+                {
+                    "Wikipedia - Dottrina Truman": "https://it.wikipedia.org/wiki/Dottrina_Truman"
+                },
+                {
+                    "Wikipedia - Guerra fredda": "https://it.wikipedia.org/wiki/Guerra_fredda"
                 }
             ]
         }
