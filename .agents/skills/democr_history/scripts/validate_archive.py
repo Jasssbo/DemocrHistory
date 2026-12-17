@@ -57,18 +57,76 @@ def validate_documents_folder(repo_root):
     return errors, files
 
 
-def validate_json_file(path, repo_root, docs_on_disk):
+def validate_text_prose(text, field_label, prefix, docs_on_disk, errors, warnings, min_words=30):
+    word_count = len(text.split())
+    if word_count < min_words:
+        warnings.append(f"{prefix} Campo '{field_label}' molto breve ({word_count} parole; consigliate >= {min_words}).")
+
+    if text.count("[[") != text.count("]]"):
+        errors.append(f"{prefix} Parentesi Wikilink [[...]] non bilanciate in '{field_label}'.")
+
+    for wl in re.findall(r"\[\[([^\]|]+)(?:\|[^\]]+)?\]\]", text):
+        wl_clean = wl.strip()
+        if wl_clean in KNOWN_BAD_WIKILINKS:
+            errors.append(
+                f"{prefix} Wikilink errato o disambiguo '[[{wl_clean}]]' in '{field_label}': {KNOWN_BAD_WIKILINKS[wl_clean]}"
+            )
+
+    for md_label, md_url in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", text):
+        url_clean = md_url.strip()
+        if url_clean.startswith("Documents/"):
+            doc_name = url_clean.replace("Documents/", "", 1)
+            if doc_name not in docs_on_disk:
+                errors.append(
+                    f"{prefix} Link Markdown in '{field_label}' a documento inesistente in Documents/: '{url_clean}'"
+                )
+
+    for rf in POV_RED_FLAGS:
+        if re.search(rf, text, flags=re.IGNORECASE):
+            warnings.append(f"{prefix} Possibile aggettivo non neutrale (NPOV) in '{field_label}' rilevato da pattern '{rf}'.")
+
+    if re.search(r"(it\.wikipedia\.org|strano\.net|\bstrano\s+network\b|\bvoce\s+wikipedia\b|\bvoci\s+di\s+wikipedia\b)", text, flags=re.IGNORECASE):
+        errors.append(
+            f"{prefix} Citazione esplicita di Wikipedia o Strano Network nella prosa di '{field_label}' (usare [[Wikilink]] nel testo e inserire Wikipedia/Strano Network solo nelle fonti)."
+        )
+
+
+def validate_fonti_list(fonti, field_label, prefix, docs_on_disk, errors, warnings, allow_empty=False):
+    if not isinstance(fonti, list) or not fonti:
+        if not allow_empty:
+            warnings.append(f"{prefix} Nessuna fonte in '{field_label}'.")
+        return
+    for f_item in fonti:
+        if not isinstance(f_item, dict) or not f_item:
+            errors.append(f"{prefix} Elemento in '{field_label}' non valido: {f_item!r}")
+            continue
+        for f_label, f_url in f_item.items():
+            f_label_s = str(f_label).strip()
+            f_url_s = str(f_url).strip()
+            if not f_label_s or not f_url_s:
+                errors.append(f"{prefix} Fonte in '{field_label}' con etichetta o URL vuoto: {f_item!r}")
+            elif f_url_s.startswith("Documents/"):
+                doc_name = f_url_s.replace("Documents/", "", 1)
+                if doc_name not in docs_on_disk:
+                    errors.append(
+                        f"{prefix} Fonte locale in '{field_label}' punta a file inesistente in Documents/: '{f_url_s}'"
+                    )
+
+
+def validate_json_file(path, repo_root, docs_on_disk, require_nel_mondo=False):
     errors = []
     warnings = []
+    total_events = 0
+    nel_mondo_count = 0
 
     try:
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
     except Exception as e:
-        return [f"[{path}] Errore di parsing JSON: {e}"], []
+        return [f"[{path}] Errore di parsing JSON: {e}"], [], 0, 0
 
     if not isinstance(data, dict):
-        return [f"[{path}] La radice del JSON deve essere un oggetto."], []
+        return [f"[{path}] La radice del JSON deve essere un oggetto."], [], 0, 0
 
     allowed_cats = set(DEFAULT_CATEGORIES)
     custom_cats = data.get("CATEGORIE") or data.get("categorie")
@@ -85,7 +143,7 @@ def validate_json_file(path, repo_root, docs_on_disk):
 
     if not sections:
         errors.append(f"[{path}] Nessuna sezione 'PRE-EVENTI' o 'EVENTI' valida trovata.")
-        return errors, warnings
+        return errors, warnings, 0, 0
 
     date_pattern = re.compile(r"^$|^\d{4}(-\d{2}(-\d{2})?)?$")
 
@@ -95,6 +153,7 @@ def validate_json_file(path, repo_root, docs_on_disk):
                 errors.append(f"[{sec_name}] '{key}' non è un oggetto valido.")
                 continue
 
+            total_events += 1
             prefix = f"[{sec_name} -> '{key[:45]}']"
             titolo = str(ev.get("titolo", "")).strip()
             anno = ev.get("anno")
@@ -102,6 +161,8 @@ def validate_json_file(path, repo_root, docs_on_disk):
             desc = str(ev.get("descrizione", "")).strip()
             cats = ev.get("categorie", [])
             fonti = ev.get("fonti", [])
+            nel_mondo = ev.get("nel_mondo")
+            fonti_nel_mondo = ev.get("fonti_nel_mondo")
 
             # 1. Titolo e coerenza chiave
             if not titolo:
@@ -135,75 +196,51 @@ def validate_json_file(path, repo_root, docs_on_disk):
             if not desc:
                 errors.append(f"{prefix} Campo 'descrizione' mancante o vuoto.")
             else:
-                word_count = len(desc.split())
-                if word_count < 30:
-                    warnings.append(f"{prefix} Descrizione molto breve ({word_count} parole; consigliate 60-180).")
-
-                if desc.count("[[") != desc.count("]]"):
-                    errors.append(f"{prefix} Parentesi Wikilink [[...]] non bilanciate nella descrizione.")
-
-                for wl in re.findall(r"\[\[([^\]|]+)(?:\|[^\]]+)?\]\]", desc):
-                    wl_clean = wl.strip()
-                    if wl_clean in KNOWN_BAD_WIKILINKS:
-                        errors.append(
-                            f"{prefix} Wikilink errato o disambiguo '[[{wl_clean}]]': {KNOWN_BAD_WIKILINKS[wl_clean]}"
-                        )
-
-                for md_label, md_url in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", desc):
-                    url_clean = md_url.strip()
-                    if url_clean.startswith("Documents/"):
-                        doc_name = url_clean.replace("Documents/", "", 1)
-                        if doc_name not in docs_on_disk:
-                            errors.append(
-                                f"{prefix} Link Markdown a documento inesistente in Documents/: '{url_clean}'"
-                            )
-
-                for rf in POV_RED_FLAGS:
-                    if re.search(rf, desc, flags=re.IGNORECASE):
-                        warnings.append(f"{prefix} Possibile aggettivo non neutrale (NPOV) rilevato da pattern '{rf}'.")
-
-                if re.search(r"(it\.wikipedia\.org|strano\.net|\bstrano\s+network\b|\bvoce\s+wikipedia\b|\bvoci\s+di\s+wikipedia\b)", desc, flags=re.IGNORECASE):
-                    errors.append(
-                        f"{prefix} Citazione esplicita di Wikipedia o Strano Network nella prosa della descrizione (usare [[Wikilink]] nel testo e inserire Wikipedia/Strano Network solo in 'fonti')."
-                    )
+                validate_text_prose(desc, "descrizione", prefix, docs_on_disk, errors, warnings, min_words=30)
 
             # 5. Fonti
-            if not isinstance(fonti, list) or not fonti:
-                warnings.append(f"{prefix} Nessuna fonte in 'fonti'.")
-            else:
-                for f_item in fonti:
-                    if not isinstance(f_item, dict) or not f_item:
-                        errors.append(f"{prefix} Elemento in 'fonti' non valido: {f_item!r}")
-                        continue
-                    for f_label, f_url in f_item.items():
-                        f_label_s = str(f_label).strip()
-                        f_url_s = str(f_url).strip()
-                        if not f_label_s or not f_url_s:
-                            errors.append(f"{prefix} Fonte con etichetta o URL vuoto: {f_item!r}")
-                        elif f_url_s.startswith("Documents/"):
-                            doc_name = f_url_s.replace("Documents/", "", 1)
-                            if doc_name not in docs_on_disk:
-                                errors.append(
-                                    f"{prefix} Fonte locale punta a file inesistente in Documents/: '{f_url_s}'"
-                                )
+            validate_fonti_list(fonti, "fonti", prefix, docs_on_disk, errors, warnings, allow_empty=False)
 
-    return errors, warnings
+            # 6. Nel Mondo e Fonti Nel Mondo
+            nel_mondo_str = nel_mondo.strip() if isinstance(nel_mondo, str) else ""
+            if nel_mondo is not None and not isinstance(nel_mondo, str):
+                errors.append(f"{prefix} Campo 'nel_mondo' deve essere una stringa.")
+            elif nel_mondo_str:
+                nel_mondo_count += 1
+                validate_text_prose(nel_mondo_str, "nel_mondo", prefix, docs_on_disk, errors, warnings, min_words=25)
+            elif require_nel_mondo:
+                errors.append(f"{prefix} Campo 'nel_mondo' mancante o vuoto (--require-nel-mondo attivo).")
+
+            if fonti_nel_mondo is not None:
+                validate_fonti_list(fonti_nel_mondo, "fonti_nel_mondo", prefix, docs_on_disk, errors, warnings, allow_empty=True)
+
+    return errors, warnings, total_events, nel_mondo_count
 
 
 def main():
     repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
-    targets = sys.argv[1:] if len(sys.argv) > 1 else sorted(glob.glob(os.path.join(repo_root, "data", "*.json")))
+    args = sys.argv[1:]
+    require_nel_mondo = False
+    if "--require-nel-mondo" in args:
+        require_nel_mondo = True
+        args = [a for a in args if a != "--require-nel-mondo"]
+    targets = args if args else sorted(glob.glob(os.path.join(repo_root, "data", "*.json")))
 
     doc_errors, docs_on_disk = validate_documents_folder(repo_root)
     total_errors = list(doc_errors)
     total_warnings = []
+    grand_total_events = 0
+    grand_nel_mondo = 0
 
     for path in targets:
-        errs, warns = validate_json_file(path, repo_root, docs_on_disk)
+        errs, warns, ev_count, nm_count = validate_json_file(path, repo_root, docs_on_disk, require_nel_mondo=require_nel_mondo)
         total_errors.extend(errs)
         total_warnings.extend(warns)
+        grand_total_events += ev_count
+        grand_nel_mondo += nm_count
 
     print(f"=== VALIDAZIONE ARCHIVIO ({len(targets)} file JSON, {len(docs_on_disk)} PDF in Documents/) ===")
+    print(f"Copertura 'nel_mondo': {grand_nel_mondo}/{grand_total_events} eventi")
     if total_warnings:
         print(f"\nAvvisi ({len(total_warnings)}):")
         for w in total_warnings[:25]:

@@ -726,7 +726,7 @@
           "Rapporto diplomatico del console USA a Palermo Alfred T. Nester (1944)": "Documents/RapportoNester-1944.pdf"
         },
         {
-          "Wikipedia - Accordo delle percentuali": "https://it.wikipedia.org/wiki/Accordo_delle_percentuali"
+          "Wikipedia - Accordo delle percentuali": "https://it.wikipedia.org/wiki/Accordo_Churchill-Stalin_sui_Balcani"
         }
       ]
     },
@@ -1831,10 +1831,16 @@
       "anno": 1962,
       "titolo": "Morte di Enrico Mattei e successione di Cefis",
       "data": "1962-10-27",
-      "descrizione": "Il 27 ottobre 1962 il jet bireattore Morane-Saulnier MS.760 Paris del presidente dell'[[Eni|ENI]] [[Enrico Mattei]] precipita nelle campagne di Bascapè (Pavia) in fase di avvicinamento a Linate durante il volo Catania-Milano, uccidendo Mattei, il pilota Irnerio Bertuzzi e il giornalista statunitense di «Time-Life» William McHale. Dopo una prima archiviazione per incidente, la nuova istruttoria coordinata dal sostituto procuratore di Pavia Vincenzo Calia tra il 1994 e il 2003 accerterà tramite perizie metallurgiche sui reperti che il velivolo fu abbattuto in volo dall'esplosione di una carica di circa 100 grammi di composto esplosivo collocata dietro il cruscotto, pur restando ignoti gli esecutori e i mandanti. Come documentato nei testi delle [Conferenze tenute da Eugenio Cefis all'Accademia militare di Modena (23 febbraio 1972)](Documents/Cefis-conferenze1972.pdf), dopo la parentesi di Marcello Boldrini la guida dell'ENI (1967-1971) e poi della [[Montedison]] passerà a [[Eugenio Cefis]], teorico dell'adeguamento dei gruppi pubblici e chimici italiani al sistema delle grandi multinazionali.",
+      "descrizione": "Il 27 ottobre 1962 il jet bireattore Morane-Saulnier MS.760 Paris del presidente dell'[[Eni|ENI]] [[Enrico Mattei]] precipita nelle campagne di [[Bascapè]] (Pavia) in fase di avvicinamento a Linate durante il volo da Catania a Milano (dopo la tappa siciliana a Gagliano Castelferrato), uccidendo Mattei, il pilota Irnerio Bertuzzi e il giornalista statunitense di «Time-Life» William McHale. La rimozione immediata dei relitti prima di rilievi scientifici completi, le indagini della commissione ministeriale dell'Aeronautica presieduta dal generale Ercole Savi (relazione del marzo 1963) e la prima archiviazione giudiziaria del 1966 accreditarono la tesi dell'incidente, poi contestata per il ruolo di apparati informativi del [[SIFAR]] e per i depistaggi iniziali. La terza inchiesta della Procura di Pavia condotta dal sostituto procuratore Vincenzo Calia (1994-2003), attraverso perizie metallografiche e frattografiche al microscopio elettronico affidate tra gli altri al professor Donato Firrao del Politecnico di Torino su reperti del velivolo, resti ed effetti personali, ha accertato l'abbattimento doloso mediante una carica di circa 100-150 grammi di esplosivo collocata dietro il cruscotto e attivata dall'azionamento del carrello d'atterraggio; nel marzo 2003 la Procura ha quindi chiesto l'archiviazione per omicidio contro ignoti, non essendo stati identificati in sede giudiziaria esecutori e mandanti. Le risultanze investigative hanno evidenziato convergenze tra interessi politico-energetici internazionali, apparati deviati e manovalanza di Cosa nostra in Sicilia (pista al centro anche della scomparsa del giornalista [[Mauro De Mauro]] nel 1970). Dopo la breve presidenza di Marcello Boldrini, la guida dell'ENI (1967-1971) e poi della [[Montedison]] passò a [[Eugenio Cefis]], che superò lo scontro frontale con le compagnie anglosassoni orientando i gruppi pubblici e chimici verso intese con le grandi multinazionali, come testimoniato dalle [conferenze tenute da Eugenio Cefis all'Accademia militare di Modena (23 febbraio 1972)](Documents/Cefis-conferenze1972.pdf).",
       "fonti": [
         {
           "Eugenio Cefis - Conferenze all'Accademia militare di Modena (23 febbraio 1972)": "Documents/Cefis-conferenze1972.pdf"
+        },
+        {
+          "Archivio Centrale dello Stato - Sala delle Raccolte Speciali (documentazione desecretata)": "https://acs.cultura.gov.it/modalita-di-accesso-e-regolamento/sala-delle-raccolte-speciali-documentazione-desecretata/"
+        },
+        {
+          "Vincenzo Calia, Giuseppe Oddo - Lampi sull'Eni (Feltrinelli, 2026)": "https://www.feltrinellieditore.it/opera/lampi-sulleni/"
         },
         {
           "Wikipedia - Enrico Mattei": "https://it.wikipedia.org/wiki/Enrico_Mattei"
@@ -1848,13 +1854,16 @@
         "servizi_segreti",
         "mafia"
       ],
-      "nel_mondo": "La morte di [[Enrico Mattei]] avviene nei giorni culminanti della [[Crisi dei missili di Cuba]] (16-28 ottobre 1962), interrompendo una politica energetica che aveva sfidato il monopolio delle «[[Sette sorelle (compagnie petrolifere)|Sette sorelle]]» anglo-americane. Applicando la formula paritaria 75-25 in Iran, Egitto, Tunisia e Marocco, negoziando accordi petroliferi in [[Argentina]] e acquistando greggio dall'[[Unione Sovietica]] in deroga alle linee atlantiche, Mattei aveva inoltre sostenuto l'indipendenza dell'[[Algeria]] attirandosi l'ostilità dell'organizzazione clandestina francese [[Organisation armée secrète|OAS]] e di settori diplomatici occidentali.",
+      "nel_mondo": "La morte di [[Enrico Mattei]] avviene nei giorni culminanti della [[Crisi dei missili di Cuba]] (16-28 ottobre 1962), interrompendo una politica energetica autonoma che aveva incrinato il monopolio delle «[[Sette sorelle (compagnie petrolifere)|Sette sorelle]]» anglo-americane. Dall'accordo paritario AGIP-NIOC del 1957 in Iran (formula 75-25 estesa poi a Egitto, Tunisia e Marocco) fino alle intese in [[Argentina]] e all'acquisto di greggio dall'[[Unione Sovietica]] in piena guerra fredda, l'attivismo dell'[[Eni|ENI]] fu seguito con forte allarme nei dispacci desecretati della [[Central Intelligence Agency|CIA]] e del Foreign Office britannico. Alla vigilia della morte Mattei aveva sostenuto il [[Fronte di Liberazione Nazionale (Algeria)|FLN]] algerino — attirandosi l'ostilità dell'organizzazione clandestina francese [[Organisation armée secrète|OAS]] — mentre avviava al contempo un negoziato di distensione con la [[Standard Oil|Standard Oil of New Jersey]] (Esso) e con l'amministrazione di [[John F. Kennedy]].",
       "fonti_nel_mondo": [
         {
-          "Wikipedia - Enrico Mattei": "https://it.wikipedia.org/wiki/Enrico_Mattei"
+          "CIA FOIA Electronic Reading Room": "https://www.cia.gov/readingroom/"
         },
         {
-          "Wikipedia - Sette sorelle (compagnie petrolifere)": "https://it.wikipedia.org/wiki/Sette_sorelle_(compagnie_petrolifere)"
+          "The National Archives (UK)": "https://www.nationalarchives.gov.uk/"
+        },
+        {
+          "Wikipedia - Enrico Mattei": "https://it.wikipedia.org/wiki/Enrico_Mattei"
         },
         {
           "Wikipedia - Crisi dei missili di Cuba": "https://it.wikipedia.org/wiki/Crisi_dei_missili_di_Cuba"
@@ -2525,7 +2534,7 @@
       "anno": 1970,
       "titolo": "Scomparsa del giornalista d'inchiesta Mauro De Mauro a Palermo",
       "data": "1970-09-16",
-      "descrizione": "La sera del 16 settembre 1970 il giornalista del quotidiano «L'Ora» [[Mauro De Mauro]] viene sequestrato sotto la propria abitazione in via delle Magnolie a Palermo e fatto scomparire con il metodo della «lupara bianca». Come documentato nella [Relazione Carraro (1976)](Documents/CommissioneAntimafia-RelazioneCarraro-1976.pdf) della Commissione Antimafia, le indagini del 1970 si divisero subito tra i [[Arma dei Carabinieri|Carabinieri]] (guidati dal colonnello [[Carlo Alberto dalla Chiesa]]) — che collegarono il rapimento alle inchieste di De Mauro sul traffico internazionale di stupefacenti tra Sicilia, Marsiglia e Canada, denunciando 31 persone — e la Pubblica sicurezza ([[Boris Giuliano]]), orientata su piste diverse. Nei decenni successivi le dichiarazioni di collaboratori di giustizia e il processo celebrato a Palermo (concluso nel 2011-2014 con l'assoluzione di [[Salvatore Riina]] per insufficienza di prove sull'ordine specifico, pur confermandosi la matrice mafiosa del sequestro) hanno collegato l'eliminazione del cronista alle sue ricerche sugli ultimi giorni di Mattei in Sicilia (per il film di [[Francesco Rosi]]) o alle notizie raccolte sui preparativi del [[Golpe Borghese]].",
+      "descrizione": "La sera del 16 settembre 1970 il giornalista del quotidiano «L'Ora» [[Mauro De Mauro]] viene sequestrato sotto la propria abitazione in via delle Magnolie a Palermo e fatto scomparire con il metodo della «lupara bianca». Come documentato nella [Relazione Carraro (1976)](Documents/CommissioneAntimafia-RelazioneCarraro-1976.pdf) della Commissione Antimafia, le indagini del 1970 si divisero subito tra i [[Arma dei Carabinieri|Carabinieri]] (guidati dal colonnello [[Carlo Alberto dalla Chiesa]]) — che collegarono il rapimento alle inchieste di De Mauro sul traffico internazionale di stupefacenti tra Sicilia, Marsiglia e Canada, denunciando 31 persone — e la Pubblica sicurezza ([[Boris Giuliano]]), orientata su piste diverse. Nei decenni successivi le dichiarazioni di collaboratori di giustizia e il processo celebrato a Palermo (concluso in via definitiva dalla Corte di Cassazione nel giugno 2015 con la conferma dell'assoluzione di [[Salvatore Riina]] per non aver commesso il fatto, già pronunciata in Assise nel 2011 e in Appello nel 2014 per insufficienza di prove sul suo ruolo specifico) hanno comunque confermato in sede giudiziaria la matrice mafiosa del sequestro — ricondotto alla fazione di [[Stefano Bontate]] — collegando l'eliminazione del cronista soprattutto alle notizie raccolte sugli ultimi giorni di [[Enrico Mattei]] tra Gagliano Castelferrato e Catania (per il film di [[Francesco Rosi]]), accanto alla pista sui preparativi del [[Golpe Borghese]].",
       "fonti": [
         {
           "Commissione Antimafia VI leg. - Relazione Carraro e Minoranza La Torre-Terranova (1976)": "Documents/CommissioneAntimafia-RelazioneCarraro-1976.pdf"
@@ -5106,26 +5115,38 @@
       "anno": 1994,
       "titolo": "Omicidio a Mogadiscio di Ilaria Alpi e Miran Hrovatin",
       "data": "1994-03-20",
-      "descrizione": "Il 20 marzo 1994 a [[Mogadiscio]] Nord, in [[Somalia]], un commando di sette uomini armati a bordo di una Land Rover blocca l'auto dell'inviata del [[TG3]] [[Ilaria Alpi]] (32 anni) e dell'operatore triestino [[Miran Hrovatin]] (44 anni), uccidendoli a colpi di kalashnikov a distanza ravvicinata in una vera e propria esecuzione. Poche ore prima dell'agguato i due giornalisti erano rientrati da [[Bosaso]], nel nord della Somalia, dove avevano indagato su un traffico internazionale di armi e sullo smaltimento illegale di rifiuti tossici e radioattivi nel Corno d'Africa in cambio di armamenti e tangenti, con ramificazioni nella cooperazione allo sviluppo italiana e nella compagnia di pesca italo-somala «Shifco»; dopo ventisei anni di depistaggi (e l'ingiusta condanna a sedici anni di carcere del cittadino somalo [[Hashi Omar Hassan]], assolto in sede di revisione a Perugia nel 2016), mandanti ed esecutori materiali del duplice omicidio restano tuttora impuniti.",
+      "descrizione": "Il 20 marzo 1994 a [[Mogadiscio]], in [[Somalia]], un commando di sette uomini armati a bordo di una Land Rover blocca l'auto dell'inviata del [[TG3]] [[Ilaria Alpi]] (32 anni) e dell'operatore triestino [[Miran Hrovatin]] (44 anni), uccidendoli a colpi di kalashnikov a distanza ravvicinata. I due giornalisti erano appena rientrati da [[Bosaso]], nel nord del Paese, dove avevano intervistato il «sultano» Abdullahi Moussa Boghor (i cui nastri presentarono poi parti mancanti) indagando sulla «malacooperazione» italiana, su un traffico internazionale di armi e sullo smaltimento illegale di rifiuti tossici e radioattivi nel Corno d'Africa. Al centro degli approfondimenti giornalistici — ripresi dalle Procure di Asti, Reggio Calabria e Roma e dalle commissioni parlamentari — figuravano la compagnia di pesca italo-somala «Shifco» con i pescherecci donati dalla cooperazione italiana (tra cui il «Faraax Oomaar»), i sospetti di interramenti di scorie lungo la strada Garoe-Bosaso, le lettere d'intenti di società schermo come la ginevrina «Achair Partners», faccendieri e intermediari (tra cui Ezio Scaglione, Giancarlo Marocchino, Guido Garelli e Giorgio Comerio), il cosiddetto «Progetto Urano» e le rotte delle «[[Navi dei veleni|navi dei veleni]]». Nel maggio 1995 il capitano [[Natale De Grazia]] sequestrò presso Comerio una cartella etichettata «Somalia» contenente anche un certificato di morte della giornalista. Sul piano giudiziario, il 19 ottobre 2016 la Corte d'Appello di Perugia, in sede di revisione, ha assolto con formula piena per non aver commesso il fatto il cittadino somalo [[Hashi Omar Hassan]] — già condannato in via definitiva a 26 anni e detenuto per quasi diciassette anni da innocente sulla base delle dichiarazioni poi ritrattate del testimone Ahmed Ali Rage («Gelle») — ravvisando un depistaggio di ampia portata; a Roma il GIP Andrea Fanelli ha respinto le richieste di archiviazione della Procura (2018-2019) ordinando nuove indagini, ma mandanti ed esecutori restano ignoti. Sul versante parlamentare, la Commissione d'inchiesta Alpi (XIV legislatura, presieduta da [[Carlo Taormina]]) si divise nel febbraio 2006 tra la relazione conclusiva di maggioranza (Doc. XXII-bis, n. 1), che ricondusse il delitto a un tentativo di rapina o sequestro finito male ridimensionando la pista dei traffici, e le relazioni di minoranza (Doc. XXII-bis, n. 1-bis e n. 1-ter), che valorizzarono invece il movente legato a traffici di armi e rifiuti, poi riesaminato anche dalla Commissione parlamentare sul ciclo dei rifiuti nelle legislature XVI e XVII.",
       "fonti": [
+        {
+          "Wikipedia - Omicidio di Ilaria Alpi e Miran Hrovatin": "https://it.wikipedia.org/wiki/Omicidio_di_Ilaria_Alpi_e_Miran_Hrovatin"
+        },
         {
           "Wikipedia - Ilaria Alpi": "https://it.wikipedia.org/wiki/Ilaria_Alpi"
         },
         {
           "Wikipedia - Miran Hrovatin": "https://it.wikipedia.org/wiki/Miran_Hrovatin"
+        },
+        {
+          "Wikipedia - Navi dei veleni": "https://it.wikipedia.org/wiki/Navi_dei_veleni"
+        },
+        {
+          "Wikipedia - Natale De Grazia": "https://it.wikipedia.org/wiki/Natale_De_Grazia"
         }
       ],
       "categorie": [
         "servizi_segreti",
         "politico"
       ],
-      "nel_mondo": "Il duplice omicidio di [[Ilaria Alpi]] e [[Miran Hrovatin]] si consuma nella [[Somalia]] dilaniata dalla guerra civile tra i signori della guerra e attraversata dalle missioni internazionali [[Unified Task Force|Restore Hope]] e [[UNOSOM II]] (alla vigilia del ritiro statunitense del marzo 1994). Secondo le inchieste giornalistiche e parlamentari raccolte intorno al caso, le indagini di Alpi a Bosaso e Mogadiscio toccavano reti transnazionali di traffico d'armi e di smaltimento illegale di rifiuti tossici tra Paesi industrializzati europei — inclusa l'Italia — e il Corno d'Africa.",
+      "nel_mondo": "Il duplice omicidio di [[Ilaria Alpi]] e [[Miran Hrovatin]] avviene nella [[Somalia]] frammentata dalla guerra civile seguita alla caduta di [[Mohammed Siad Barre|Siad Barre]] (1991) e attraversata dalle missioni internazionali [[Unified Task Force|Restore Hope]] e [[UNOSOM II]], alla vigilia del ritiro statunitense del marzo 1994. Le inchieste giornalistiche e parlamentari collegano il lavoro di Alpi al traffico transfrontaliero di rifiuti tossici, industriali e radioattivi dall'Europa verso il Corno d'Africa, condotto sfruttando il vuoto istituzionale somalo in violazione della [[Convenzione di Basilea]] (entrata in vigore nel 1992). La presenza di scorie pericolose lungo le coste somale trovò poi conferma nel rapporto dell'[[Programma delle Nazioni Unite per l'ambiente|UNEP]] del 2005, redatto dopo che il [[Terremoto e maremoto dell'Oceano Indiano del 2004|maremoto dell'Oceano Indiano del 2004]] riportò a riva decine di fusti arrugginiti contenenti rifiuti chimici, ospedalieri e radioattivi.",
       "fonti_nel_mondo": [
         {
-          "Wikipedia - Omicidio di Ilaria Alpi e Miran Hrovatin": "https://it.wikipedia.org/wiki/Omicidio_di_Ilaria_Alpi_e_Miran_Hrovatin"
+          "Wikipedia - Convenzione di Basilea": "https://it.wikipedia.org/wiki/Convenzione_di_Basilea"
         },
         {
           "Wikipedia - UNOSOM II": "https://it.wikipedia.org/wiki/UNOSOM_II"
+        },
+        {
+          "Wikipedia - Programma delle Nazioni Unite per l'ambiente": "https://it.wikipedia.org/wiki/Programma_delle_Nazioni_Unite_per_l%27ambiente"
         }
       ]
     },
@@ -5313,6 +5334,37 @@
       "fonti_nel_mondo": [
         {
           "Cassazione - Sentenza definitiva Strage di Bologna (1995)": "Documents/Cassazione-StrageDiBologna-23Novembre1995.pdf"
+        },
+        {
+          "Wikipedia - Accordi di Dayton": "https://it.wikipedia.org/wiki/Accordi_di_Dayton"
+        }
+      ]
+    },
+    "Morte del capitano Natale De Grazia e inchiesta sulle «navi dei veleni» verso la Somalia": {
+      "anno": 1995,
+      "titolo": "Morte del capitano Natale De Grazia e inchiesta sulle «navi dei veleni» verso la Somalia",
+      "data": "1995-12-13",
+      "categorie": [
+        "servizi_segreti",
+        "mafia",
+        "politico"
+      ],
+      "descrizione": "Nella notte tra il 12 e il 13 dicembre 1995, nei pressi di [[Nocera Inferiore]] (Salerno), muore improvvisamente a 39 anni il capitano di corvetta della Guardia Costiera [[Natale De Grazia]] (promosso post mortem capitano di fregata), in viaggio verso [[La Spezia]] con due colleghi per svolgere accertamenti nell'ambito del pool della Procura di [[Reggio Calabria]] guidato dal sostituto procuratore Franco Neri. De Grazia coordinava le indagini sulle cosiddette «[[Navi dei veleni|navi dei veleni]]» (o «navi a perdere»), dedicate all'affondamento doloso nel Mediterraneo di mercantili carichi di rifiuti tossici e radioattivi — come i casi della «Rigel» e della «Jolly Rosso», arenatasi ad [[Amantea]] il 14 dicembre 1990 — e alle rotte illegali di smaltimento tra Europa e Africa. Nel maggio 1995 lo stesso ufficiale aveva eseguito una perquisizione presso l'imprenditore Giorgio Comerio sequestrando progetti di inabissamento di scorie e un fascicolo intitolato «Somalia» in cui figurava un certificato di morte di [[Ilaria Alpi]], saldando l'inchiesta calabrese ai sospetti sui traffici verso il Corno d'Africa. Archiviato inizialmente in sede giudiziaria come decesso per cause naturali, il caso è stato riesaminato dalla Commissione parlamentare d'inchiesta sul ciclo dei rifiuti (XVI legislatura), che nella relazione dedicata approvata nel febbraio 2013 (Doc. XXIII, n. 18) ha evidenziato la superficialità dei primi esami autoptici e la compatibilità del quadro clinico con una possibile causa tossica.",
+      "fonti": [
+        {
+          "Wikipedia - Natale De Grazia": "https://it.wikipedia.org/wiki/Natale_De_Grazia"
+        },
+        {
+          "Wikipedia - Navi dei veleni": "https://it.wikipedia.org/wiki/Navi_dei_veleni"
+        },
+        {
+          "Wikipedia - Omicidio di Ilaria Alpi e Miran Hrovatin": "https://it.wikipedia.org/wiki/Omicidio_di_Ilaria_Alpi_e_Miran_Hrovatin"
+        }
+      ],
+      "nel_mondo": "La morte di [[Natale De Grazia]] avviene mentre l'Unione europea e i Paesi della sponda sud avviano il partenariato della Conferenza euromediterranea di Barcellona (novembre 1995) e a Parigi vengono firmati formalmente gli [[Accordi di Dayton]] sulla Bosnia (14 dicembre 1995). Sul piano ambientale e criminale transnazionale, gli anni novanta vedono il proliferare del commercio illecito di rifiuti industriali, ospedalieri e radioattivi dall'Europa verso il Mediterraneo e le coste dell'Africa orientale — in particolare la [[Somalia]] — per eludere gli standard e i costi di smaltimento introdotti dalla [[Convenzione di Basilea]] (1989).",
+      "fonti_nel_mondo": [
+        {
+          "Wikipedia - Convenzione di Basilea": "https://it.wikipedia.org/wiki/Convenzione_di_Basilea"
         },
         {
           "Wikipedia - Accordi di Dayton": "https://it.wikipedia.org/wiki/Accordi_di_Dayton"

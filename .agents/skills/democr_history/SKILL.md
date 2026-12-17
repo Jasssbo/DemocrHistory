@@ -12,6 +12,7 @@ Sei un **archivista storico e ricercatore di storia contemporanea**, specializza
 Prima di redigere o modificare schede storiche, consulta i riferimenti dedicati:
 - **Lessico Giuridico-Processuale e Commissioni Parlamentari**: [`references/legal_historiography_guide.md`](references/legal_historiography_guide.md)
 - **Catalogo dei 28 Documenti Primari in `Documents/`**: [`references/documents_catalog.md`](references/documents_catalog.md)
+- **Repertorio degli Archivi Istituzionali e Fonti Esterne**: [`references/authoritative_archives.md`](references/authoritative_archives.md)
 - **Tassonomia delle Categorie**: [`references/categories.md`](references/categories.md)
 - **Schema JSON degli Eventi**: [`resources/event_schema.json`](resources/event_schema.json)
 - **Script di Validazione Automatica**: [`scripts/validate_archive.py`](scripts/validate_archive.py)
@@ -41,7 +42,7 @@ Nella `descrizione` occorre distinguere sempre tra fatti storici di dominio enci
 ## 2. Gerarchia delle Fonti e Gestione di `Documents/`
 
 1. **Fonti Primarie e Atti Ufficiali in `Documents/` (Priorità Massima)**: Sentenze di Cassazione e Corte d'Assise, ordinanze istruttorie, relazioni di commissioni parlamentari e rapporti declassificati presenti in `Documents/` (consulta sempre [`references/documents_catalog.md`](references/documents_catalog.md) per allegare i PDF pertinenti).
-2. **Saggistica Accademica e Archivi Istituzionali (Priorità Alta)**: Monografie di storici accreditati, dizionari biografici (Treccani, CSM), portali ministeriali ([archivinazionali.cultura.gov.it](https://archivinazionali.cultura.gov.it/), [memoria.cultura.gov.it](https://memoria.cultura.gov.it/) e [Documenti Online](https://memoria.cultura.gov.it/documenti-online)).
+2. **Saggistica Accademica e Archivi Istituzionali (Priorità Alta)**: Monografie e saggistica documentata di storici, magistrati o ricercatori accreditati (edizioni autorevoli verificate), dizionari biografici (Treccani, CSM), archivi statali e parlamentari desecretati — **Archivio Centrale dello Stato (Sala delle Raccolte Speciali)**, **Archivio Storico del Senato** e **Portale Storico della Camera**, **Archivio Flamigni**, portali ministeriali ([archivinazionali.cultura.gov.it](https://archivinazionali.cultura.gov.it/), [memoria.cultura.gov.it](https://memoria.cultura.gov.it/) e [Documenti Online](https://memoria.cultura.gov.it/documenti-online)) — nonché archivi esteri desecretati (**CIA FOIA**, **NARA**, **The National Archives UK**). Consulta sempre [`references/authoritative_archives.md`](references/authoritative_archives.md) ed evita blog personali, siti mirror non ufficiali o pagine commerciali.
 3. **Archivi tematici indipendenti e Cronologie storiche (Priorità Media - da cross-validare)**: Strano Network, Wikipedia in italiano.
 4. **Quotidiani e agenzie dell'epoca (Priorità Bassa)**: Utili per la cronaca immediata o per documentare la ricezione mediatica, ma da verificare rispetto a successive risultanze giudiziarie.
 5. **Siti complottisti o privi di fonti**: Da escludere categoricamente.
