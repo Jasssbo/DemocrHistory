@@ -1986,6 +1986,7 @@
           state.selectedEventId = null;
           updateHeaderUI();
           render();
+          selectFirstEvent();
           renderRepoSelectOptions(currentSourceUrl);
           const timeStr = draft.updatedAt ? new Date(draft.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
           $('file-status').innerHTML = 'Attivo: <strong>Bozza locale recuperata</strong> ' + (timeStr ? `<small>(${escapeHtml(timeStr)})</small>` : '') + ' &nbsp;<button type="button" class="btn btn-secondary btn-sm btn-auto-width" data-action="reset-original" title="Cancella la bozza locale e ricarica il file originale">Ricarica Originale</button>';
@@ -2477,6 +2478,7 @@
 
       if (persistDraft) saveDraft();
       render();
+      selectFirstEvent();
     }
 
     function updateHeaderUI() {
@@ -2669,6 +2671,12 @@
         }
         return '';
       }).join('');
+    }
+
+    // All'apertura di un archivio mostra subito il primo evento (esclusi i pre-eventi)
+    function selectFirstEvent() {
+      if (state.events.length === 0) return;
+      showDetail(state.events[0]);
     }
 
     function showDetail(event) {
@@ -2968,7 +2976,6 @@
           }
         };
         loadData(sampleTemplate);
-        if (state.events.length > 0) showDetail(state.events[0]);
         $('file').value = '';
         $('file-status').innerHTML = 'Attivo: <strong>Nuovo Archivio (Template Guida)</strong> &nbsp;<button type="button" class="btn btn-secondary btn-sm btn-auto-width" data-action="reset-original" title="Torna all\'archivio selezionato">Ricarica Originale</button>';
       }
