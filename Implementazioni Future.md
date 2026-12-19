@@ -11,9 +11,9 @@
 #### A che punto siamo
 
 - 179 eventi, 29 documenti in `Documents/`. Ultimi controlli: 0 errori di forma, 0 link rotti. Alcuni indirizzi non sono verificabili in automatico: Quirinale, Marina degli Stati Uniti e le sentenze su `italgiure.giustizia.it`, aperte e lette a mano (il sito non invia la catena completa dei certificati).
-- Priorità 1, 2 e 3 esaminate tutte. Le voci senza spunta sono quelle in cui manca ancora un atto ufficiale: accanto è scritto dove si è già cercato.
-- 7 schede citano ancora giornali, agenzie o siti giuridici privati, quasi sempre accanto a fonti ufficiali: Togliatti, Graziani, Baracca, Rostagno (solo per il 2014), Diaz, Cogne e Avetrana.
-- Le modifiche non sono ancora nel commit: rileggerle con `git diff HEAD -- data`.
+- Priorità 1, 2, 3 e 4 esaminate tutte. Le voci senza spunta sono quelle in cui manca ancora un atto ufficiale: accanto è scritto dove si è già cercato. Le schede corrispondenti si chiudono con un capoverso «Documentazione mancante»: quando si trova l'atto, aggiornare la scheda e togliere il capoverso.
+- 8 schede citano ancora giornali, agenzie o siti giuridici privati, quasi sempre accanto a fonti ufficiali: Togliatti, Graziani, Baracca, Rostagno (solo per il 2014), Diaz, Cogne, Avetrana e Banca Rasini (testo della Cassazione del 2014).
+- L'ultima revisione (priorità 4, attentato al treno Torino-Roma, Banca Rasini) va riletta con `git diff -- data` prima del commit.
 - I workflow di `.github/workflows/` non sono mai stati visti girare su GitHub: controllare la scheda Actions dopo il primo push.
 
 #### Priorità 1: fatti senza un atto ufficiale
@@ -60,7 +60,11 @@
 
 #### Priorità 4: schede con la sola Treccani come fonte istituzionale
 
-Non ancora affrontate, salvo Repubblica e crisi della lira. Erano 27, di cui 21 su fatti fino al 1948. Non sono errori, ma si possono rafforzare. Le più utili: amnistia Togliatti, Palazzo Barberini, elezioni del 1948, Milazzo, Mario Chiesa, Banca Rasini e Fininvest.
+- [x] Esaminate tutte: ognuna ha ora almeno una fonte istituzionale o universitaria, di solito la cronologia della Camera. La fonte aggiunta copre il fatto principale della scheda, non sempre ogni dettaglio.
+- [ ] **Oro di Dongo (1945):** cattura e fucilazione sono nella cronologia della Camera. L'oro, gli omicidi e il processo di Padova del 1957 poggiano solo su Wikipedia: servono gli atti della Corte d'assise di Padova o gli Archivi di Stato di Como e Padova.
+- [ ] **Mario Chiesa (1992):** la Camera conferma il rinvio a giudizio del 17 giugno 1992. Importo della tangente e ruolo di Luca Magni senza atto ufficiale.
+- [ ] **Banca Rasini e Fininvest:** la transazione del 2007 fra Giuffrida e Mediaset e i 113 miliardi vengono solo da Wikipedia. La decisione della Cassazione dell'ottobre 2025 su Dell'Utri è nota dalla stampa, il testo non è su SentenzeWeb. Serve la sentenza del Tribunale di Palermo dell'11 dicembre 2004.
+- [ ] **«La Fenice» (rinvio a giudizio del 1995):** l'esito del processo a Rognoni e Azzi per associazione sovversiva e banda armata non è stato trovato in rete. Cercare presso la Corte d'assise o l'Archivio di Stato di Milano. Anche i 13 anni inflitti ad Azzi in appello vengono solo dall'Archivio Flamigni: serve la sentenza di Genova del 27 ottobre 1977.
 
 #### Dove cercare
 

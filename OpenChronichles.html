@@ -3137,6 +3137,7 @@
         cached = {
           titolo: parseText(event.titolo, event),
           descrizione: parseText(event.descrizione, event),
+          descrizioneParagrafi: parseParagraphs(event.descrizione, event),
           nelMondo: parseParagraphs(event.nel_mondo, event)
         };
         renderedEventHtmlCache.set(event, cached);
@@ -3540,7 +3541,7 @@
         : `<div class="world-empty-box">Nessuna contestualizzazione internazionale disponibile per questo evento. Usa «Modifica Evento» per aggiungerla.</div>`;
 
       const italiaBodyHtml = `
-        <p>${html.descrizione}</p>
+        ${html.descrizioneParagrafi}
         <h3>Fonti &amp; Riferimenti</h3>
         <ul>${fontiHtml || '<li>Nessuna fonte indicata</li>'}</ul>
       `;
