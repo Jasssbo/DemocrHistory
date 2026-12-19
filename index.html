@@ -1357,16 +1357,324 @@
       padding-top: 14px;
       border-top: 1px solid var(--line);
     }
+
+    /* ===== Gioco «Prima o dopo»: overlay a tutto schermo (le date dell'archivio restano coperte) ===== */
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px 32px;
+    }
+
+    .header-row>div {
+      flex: 1 1 420px;
+      min-width: 0;
+    }
+
+    .header-row .btn {
+      width: auto;
+    }
+
+    html:has(.game-dialog[open]) {
+      overflow: hidden;
+    }
+
+    .game-dialog {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    .game-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-head {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px max(24px, calc((100% - 1120px) / 2));
+      border-bottom: 1px solid var(--line);
+    }
+
+    .game-subtitle {
+      margin: 4px 0 0;
+      color: var(--ink-secondary);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .game-head h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .game {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      align-items: start;
+      gap: 32px;
+      padding: 28px max(24px, calc((100% - 1120px) / 2)) 64px;
+    }
+
+    .game-panel {
+      position: sticky;
+      top: 0;
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .game-panel .game-score {
+      display: block;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .game-current {
+      font-size: 21px;
+    }
+
+    .game-panel .cat-chips {
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 850px) {
+      .game {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding-top: 0;
+      }
+
+      .game-panel {
+        z-index: 2;
+        padding: 14px 16px;
+      }
+
+      .game-current {
+        font-size: 17px;
+      }
+    }
+
+    .game-current {
+      margin: 6px 0 10px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .game-result {
+      margin: 6px 0 8px;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .game-result:focus,
+    .game-card:focus {
+      outline: none;
+    }
+
+    .game-score {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .game-score strong {
+      margin-left: 4px;
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .game-note {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .game-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .game-line {
+      position: relative;
+      padding-left: 26px;
+    }
+
+    .game-line:not(:empty)::before {
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 6px;
+      width: 1px;
+      background: var(--line);
+      content: "";
+    }
+
+    .game-card {
+      position: relative;
+      margin: 8px 0;
+      padding: 11px 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .game-card::before {
+      position: absolute;
+      top: 15px;
+      left: -25px;
+      width: 9px;
+      height: 9px;
+      border: 2px solid var(--paper);
+      background: var(--cat-main, var(--muted));
+      box-shadow: 0 0 0 1px var(--cat-main-border, var(--line-hover));
+      content: "";
+    }
+
+    .game-card::after {
+      position: absolute;
+      top: -1px;
+      bottom: -1px;
+      left: -1px;
+      width: 4px;
+      background: var(--stripe, transparent);
+      content: "";
+    }
+
+    .game-card.is-last {
+      border-color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .game-card-title {
+      margin: 3px 0 0;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .game-tag {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .game-slot,
+    .game-choice {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 36px;
+      padding: 6px 16px;
+      border: 1px dashed var(--line-hover);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+    }
+
+    .game-slot {
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+
+    .game-choice {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .game-slot:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .game-slot.picked {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    @media (hover: hover) {
+      .game-slot:not(.picked):hover {
+        border: 1px solid var(--ink);
+        background: var(--panel);
+        color: var(--ink);
+      }
+    }
+
+    @media (pointer: coarse) {
+      .game-slot {
+        min-height: 44px;
+      }
+    }
+
+    .game-live {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   </style>
 </head>
 
 <body>
   <main class="shell">
-    <header>
-      <div class="eyebrow">Archivio storico</div>
-      <h1 id="archive-title">Esplorazione eventi</h1>
-      <p id="archive-intro" class="intro">Carica un file JSON o usa l'editor per aggiungere e modificare gli eventi
-        storici direttamente nel tuo browser.</p>
+    <header class="header-row">
+      <div>
+        <div class="eyebrow">Archivio storico</div>
+        <h1 id="archive-title">Esplorazione eventi</h1>
+        <p id="archive-intro" class="intro">Carica un file JSON o usa l'editor per aggiungere e modificare gli eventi
+          storici direttamente nel tuo browser.</p>
+      </div>
+      <button id="btn-open-game" class="btn" type="button">
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2.5 2.5h11M2.5 13.5h11M8 5.5v5M5.5 8h5" />
+        </svg>
+        <span>Gioca con gli eventi</span>
+      </button>
     </header>
 
     <section class="workspace">
@@ -1460,6 +1768,22 @@
       </aside>
     </section>
   </main>
+
+  <!-- Gioco «Prima o dopo» (contenuto generato da renderGame) -->
+  <dialog id="game-dialog" class="game-dialog" aria-labelledby="game-heading">
+    <div class="game-head">
+      <div>
+        <h2 id="game-heading">Prima o dopo</h2>
+        <p class="game-subtitle">Potere di Oggi, Potere di Ieri...</p>
+      </div>
+      <button id="btn-close-game" class="btn btn-secondary btn-sm" type="button">Torna all'archivio</button>
+    </div>
+    <div id="game" class="game">
+      <section id="game-panel" class="game-panel" aria-label="Evento da collocare"></section>
+      <div id="game-line" class="game-line" role="group" aria-label="Linea del tempo"></div>
+    </div>
+    <div id="game-live" class="game-live" role="status"></div>
+  </dialog>
 
   <!-- Modal Modifica / Creazione Evento -->
   <div id="modal-event" class="modal-overlay" hidden>
@@ -2479,6 +2803,7 @@
       if (persistDraft) saveDraft();
       render();
       selectFirstEvent();
+      gameReset();
     }
 
     function updateHeaderUI() {
@@ -3496,6 +3821,213 @@
       }
       closeSyncModal();
     });
+
+    // ===== Gioco «Prima o dopo» =====
+    // Un'unica modalità senza fine: si colloca un evento alla volta tra quelli già scoperti e al primo
+    // errore la partita finisce. Vive solo in memoria: non tocca localStorage, bozza o JSON esportato.
+    const GAME_MIN_EVENTS = 3;
+    const gameTouch = window.matchMedia('(pointer: coarse)');
+    let game = null;
+
+    // Titolo senza link né markup, così come appare nelle card
+    function gameTitle(event) {
+      const box = document.createElement('div');
+      box.innerHTML = getEventRenderedHtml(event).titolo;
+      return box.textContent.trim();
+    }
+
+    // Alcuni titoli contengono l'anno: finché l'evento è da collocare va nascosto
+    function gameMaskYears(title) {
+      return title.replace(/\b[12]\d{3}\b/g, '····');
+    }
+
+    function gameDate(event) {
+      const parsed = otdParseDate(event.data);
+      return parsed ? `${otdFormatDay(parsed.month, parsed.day)} ${event.anno}` : String(event.anno);
+    }
+
+    function gameSlotLabel(index) {
+      const prev = game.placed[index - 1];
+      const next = game.placed[index];
+      if (!prev) return `Prima del ${next.anno}`;
+      if (!next) return `Dopo il ${prev.anno}`;
+      if (prev.anno === next.anno) return `Nel ${prev.anno}`;
+      return `Tra il ${prev.anno} e il ${next.anno}`;
+    }
+
+    function gameStart() {
+      const pool = allEvents().filter((ev) => Number.isFinite(ev.anno) && ev.anno !== 0 && gameTitle(ev));
+      if (pool.length < GAME_MIN_EVENTS) {
+        game = null;
+      } else {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        game = { placed: [pool.pop()], current: pool.pop(), pool, score: 0, status: 'playing', picked: null, last: null, choice: null };
+      }
+      renderGame();
+    }
+
+    // Riprende la partita in corso, se c'è
+    function gameOpen() {
+      if (!game) gameStart();
+    }
+
+    // Archivio cambiato: la partita riguardava altri eventi
+    function gameReset() {
+      game = null;
+      if (gameIsVisible()) gameStart();
+    }
+
+    function gamePlace(index) {
+      const ev = game.current;
+      const prev = game.placed[index - 1];
+      const next = game.placed[index];
+      // Sulle carte conta l'anno: a parità di anno entrambe le posizioni sono valide
+      const right = (!prev || prev.anno <= ev.anno) && (!next || ev.anno <= next.anno);
+      const label = gameSlotLabel(index);
+
+      let target = game.placed.findIndex((other) => compareEvents(ev, other) < 0);
+      if (target === -1) target = game.placed.length;
+      game.placed.splice(target, 0, ev);
+      game.last = ev;
+      game.picked = null;
+
+      if (right) {
+        game.score += 1;
+        game.current = game.pool.pop() || null;
+        if (!game.current) game.status = 'won';
+      } else {
+        game.current = null;
+        game.status = 'lost';
+        game.choice = { label, before: index <= target ? index : index + 1 };
+      }
+      renderGame();
+
+      const line = $('game-line');
+      if (game.status === 'playing') {
+        line.querySelector('.is-last').focus({ preventScroll: true });
+        $('game-live').textContent = `Giusto: ${gameDate(ev)}. Prossimo evento: ${gameMaskYears(gameTitle(game.current))}`;
+      } else {
+        $('game-live').textContent = '';
+        $('game-panel').querySelector('.game-result').focus({ preventScroll: true });
+        line.querySelector('.is-last').scrollIntoView({ block: 'center' });
+      }
+    }
+
+    function gamePanelHtml() {
+      if (!game) {
+        return `<p class="game-note">Per giocare servono almeno ${GAME_MIN_EVENTS} eventi con anno e titolo nell'archivio selezionato.</p>`;
+      }
+      if (game.status === 'playing') {
+        const note = game.last
+          ? `Giusto: ${gameDate(game.last)}.`
+          : "Scegli dove collocarlo nella linea del tempo. Al primo errore la partita finisce; a parità di anno l'ordine non conta.";
+        return `
+          <div class="game-panel-top">
+            <span class="game-score">Punteggio <strong>${game.score}</strong></span>
+            <span class="eyebrow">Quando è successo?</span>
+          </div>
+          <h3 class="game-current">${escapeHtml(gameMaskYears(gameTitle(game.current)))}</h3>
+          ${categoryChipsHtml(game.current)}
+          <p class="game-note">${escapeHtml(note)}</p>`;
+      }
+      const lost = game.status === 'lost';
+      const note = lost
+        ? `«${gameTitle(game.last)}»: la data è ${gameDate(game.last)}. Avevi scelto: ${game.choice.label.toLowerCase()}.`
+        : "Hai messo in ordine tutti gli eventi dell'archivio.";
+      return `
+        <div class="eyebrow">${lost ? 'Partita finita' : 'Archivio completato'}</div>
+        <h3 class="game-result" tabindex="-1">Punteggio: ${game.score}</h3>
+        <p class="game-note">${escapeHtml(note)}</p>
+        <div class="game-actions">
+          <button type="button" class="btn btn-sm" data-game="restart">Nuova partita</button>
+          ${lost ? '<button type="button" class="btn btn-secondary btn-sm" data-game="open">Apri la scheda</button>' : ''}
+        </div>`;
+    }
+
+    function gameLineHtml() {
+      if (!game) return '';
+      const playing = game.status === 'playing';
+      const parts = [];
+      for (let i = 0; i <= game.placed.length; i++) {
+        if (playing) {
+          parts.push(`<button type="button" class="game-slot" data-slot="${i}">${escapeHtml(gameSlotLabel(i))}</button>`);
+        } else if (game.choice && game.choice.before === i) {
+          parts.push(`<div class="game-choice">La tua scelta: ${escapeHtml(game.choice.label.toLowerCase())}</div>`);
+        }
+        const ev = game.placed[i];
+        if (!ev) continue;
+        const isLast = ev === game.last;
+        const parsed = otdParseDate(ev.data);
+        parts.push(`
+          <article class="game-card${isLast ? ' is-last' : ''}"${isLast ? ' tabindex="-1"' : ''}${categoryStyleAttr(ev)}>
+            ${isLast && game.status === 'lost' ? '<span class="game-tag">Posizione corretta</span>' : ''}
+            <span class="year">${escapeHtml(ev.anno)}</span>
+            ${parsed ? `<span class="date">${escapeHtml(otdFormatDay(parsed.month, parsed.day))}</span>` : ''}
+            <p class="game-card-title">${escapeHtml(gameTitle(ev))}</p>
+          </article>`);
+      }
+      return parts.join('');
+    }
+
+    function renderGame() {
+      $('game-panel').innerHTML = gamePanelHtml();
+      $('game-line').innerHTML = gameLineHtml();
+    }
+
+    $('game-line').addEventListener('click', (e) => {
+      const slot = e.target.closest('button[data-slot]');
+      if (!slot || !game || game.status !== 'playing') return;
+      const index = Number(slot.dataset.slot);
+      // Sul touch serve un secondo tocco: uno sfioramento durante lo scroll non deve chiudere la partita
+      if (gameTouch.matches && game.picked !== index) {
+        const before = $('game-line').querySelector('.game-slot.picked');
+        if (before) {
+          before.classList.remove('picked');
+          before.textContent = gameSlotLabel(game.picked);
+        }
+        game.picked = index;
+        slot.classList.add('picked');
+        slot.textContent = `${gameSlotLabel(index)} · tocca ancora per confermare`;
+        return;
+      }
+      gamePlace(index);
+    });
+
+    $('game-panel').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-game]');
+      if (!btn || !game) return;
+      if (btn.dataset.game === 'restart') {
+        gameStart();
+        gameScrollTop();
+      } else if (btn.dataset.game === 'open') {
+        const evt = findEventById(game.last._id);
+        if (evt) gameShowEvent(evt);
+      }
+    });
+
+    function gameIsVisible() {
+      return $('game-dialog').open;
+    }
+
+    function gameScrollTop() {
+      $('game').scrollTop = 0;
+    }
+
+    function gameShowEvent(evt) {
+      $('game-dialog').close();
+      showDetail(evt);
+      const card = $('timeline').querySelector('.event.active');
+      if (card) card.scrollIntoView({ block: 'center' });
+    }
+
+    $('btn-open-game').addEventListener('click', () => {
+      $('game-dialog').showModal();
+      gameOpen();
+    });
+    $('btn-close-game').addEventListener('click', () => $('game-dialog').close());
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
