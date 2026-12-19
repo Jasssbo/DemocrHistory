@@ -1414,10 +1414,20 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      margin: -16px -16px 12px;
+      margin: 0 -16px 12px;
       padding: 12px 16px;
       background: var(--panel);
       border-bottom: 1px solid var(--line);
+    }
+
+    /* Sopra il riquadro fisso: scorre via con la pagina */
+    .game-subtitle {
+      margin: -16px -16px 0;
+      padding: 12px 16px 0;
+      color: var(--ink-secondary);
+      background: var(--panel);
+      font-size: 14px;
+      line-height: 1.4;
     }
 
     .game-panel-top {
@@ -1708,6 +1718,7 @@
 
     <!-- TAB 4: GIOCO «PRIMA O DOPO» (contenuto generato da renderGame) -->
     <div id="tab-game" class="tab-content">
+      <p class="game-subtitle">Potere di Ieri, Potere di Oggi...</p>
       <section id="game-panel" class="game-panel" aria-label="Evento da collocare"></section>
       <div id="game-line" class="game-line" role="group" aria-label="Linea del tempo"></div>
       <div id="game-live" class="game-live" role="status"></div>
@@ -4021,8 +4032,9 @@
         return `<p class="game-note">Per giocare servono almeno ${GAME_MIN_EVENTS} eventi con anno e titolo nell'archivio selezionato.</p>`;
       }
       if (game.status === 'playing') {
+        // Dopo la prima risposta la data si legge già sulla carta evidenziata nella linea del tempo
         const note = game.last
-          ? `Giusto: ${gameDate(game.last)}.`
+          ? ''
           : "Scegli dove collocarlo nella linea del tempo. Al primo errore la partita finisce; a parità di anno l'ordine non conta.";
         return `
           <div class="game-panel-top">
@@ -4031,7 +4043,7 @@
           </div>
           <h3 class="game-current">${escapeHtml(gameMaskYears(gameTitle(game.current)))}</h3>
           ${categoryChipsHtml(game.current)}
-          <p class="game-note">${escapeHtml(note)}</p>`;
+          ${note ? `<p class="game-note">${escapeHtml(note)}</p>` : ''}`;
       }
       const lost = game.status === 'lost';
       const note = lost
