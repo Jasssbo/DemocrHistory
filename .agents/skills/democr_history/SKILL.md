@@ -98,7 +98,7 @@ Nella `descrizione` occorre distinguere sempre tra fatti storici di dominio enci
 - **`categorie`**: Array senza duplicati delle categorie tematiche (vedi [`references/categories.md`](references/categories.md)).
 - **`descrizione`**:
   - Lunghezza ideale: tra 80 e 180 parole (fino a ~220 per vicende giudiziarie o istituzionali complesse con più gradi di giudizio e relazioni parlamentari).
-  - **Protocollo Wikilink (`[[Voce]]` o `[[Voce|Testo]]`)**: collega le principali entità storiche (persone, organizzazioni, magistrati, partiti, operazioni, luoghi) verificando il titolo esatto su `it.wikipedia.org` ed evitando pagine di disambiguazione (es. usa `[[Lodo Moro (1979)|Lodo Moro]]`, `[[La Rete (partito politico)|La Rete]]`, `[[SIFAR]]`, `[[È (quotidiano)|«È»]]`).
+  - **Protocollo Wikilink (`[[Voce]]` o `[[Voce|Testo]]`)**: collega le principali entità storiche (persone, organizzazioni, magistrati, partiti, operazioni, luoghi) verificando il titolo esatto su `it.wikipedia.org` ed evitando pagine di disambiguazione (es. usa `[[Ordine Nuovo (movimento)|Ordine Nuovo]]`, `[[La Rete (partito politico)|La Rete]]`, `[[SIFAR]]`, `[[È (quotidiano)|«È»]]`).
   - **Link a documenti locali**: integra nel corpo del testo il richiamo ai PDF in `Documents/` con `[Nome Atto](Documents/File.pdf)`.
 - **`fonti`**: Array di oggetti `{ "Nome Fonte": "URL o Documents/File.pdf" }`.
 - **`nel_mondo`** *(opzionale / obbligatorio in `DiacroniaDellaRepubblicaItaliana.json`)*: Sintesi del contesto geopolitico internazionale contemporaneo all'evento e delle sue influenze/ripercussioni estere (70–130 parole, stesse regole NPOV, `[[Wikilink]]`, link `Documents/` e divieto di meta-citazioni di Wikipedia/Strano Network nella prosa).
