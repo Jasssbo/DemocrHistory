@@ -20,7 +20,7 @@ Nell'archivio storico principale (`data/DiacroniaDellaRepubblicaItaliana.json`) 
 ---
 
 ## 2. Categorie Personalizzabili per Archivi Tematici Diversi (`"CATEGORIE"`)
-L'interfaccia web (`index.html`, `mobile.html`, `OpenChronichles.html`) permette agli utenti che creano un archivio su altri argomenti storici o disciplinari di personalizzare nomi e colori delle categorie tramite il modale **"Titolo, Info & Categorie"**, salvandole nella radice del JSON:
+L'interfaccia web (`OpenChronichles.html`) permette agli utenti che creano un archivio su altri argomenti storici o disciplinari di personalizzare nomi e colori delle categorie tramite il modale **"Titolo, Info & Categorie"**, salvandole nella radice del JSON:
 
 ```json
 "CATEGORIE": [

@@ -22,7 +22,7 @@ Chiunque visiti la pagina online tramite **GitHub Pages (`github.io`)** può usa
 
 ### 1️⃣ Creare e salvare una ricerca personale dal browser
 
-1. **Inizia dal Template Guida**: nella colonna di sinistra (su PC in `index.html`) o nella scheda **⚙️ Gestione** (su smartphone in `mobile.html`), clicca su **📄 Nuovo Archivio**. L'applicazione caricherà un **Template Guida interattivo in 3 punti** che mostra subito un esempio pratico di evento compilato e tutte le istruzioni essenziali.
+1. **Inizia dal Template Guida**: nella colonna di sinistra (su PC) o nella scheda **⚙️ Gestione** (su smartphone), clicca su **📄 Nuovo Archivio**. L'applicazione caricherà un **Template Guida interattivo in 3 punti** che mostra subito un esempio pratico di evento compilato e tutte le istruzioni essenziali.
 2. **Imposta il titolo del tuo studio**: clicca su **⚙️ Titolo & Info** per inserire il titolo della tua ricerca (es. *"Cronologia delle Riforme Costituzionali"*) e una breve introduzione che descriva la natura del documento.
 3. **Aggiungi e struttura i tuoi eventi**:
    - Clicca su **➕ Nuovo Evento** per inserire ogni tappa della tua ricerca specificando **Anno**, eventuale **Data esatta** (`AAAA-MM-GG`), **Titolo**, **Categorie** (una o più categorie tematiche), **Descrizione**, eventuale contesto internazionale (**Nel Mondo**) e **Fonti** verificabili (sia nazionali sia internazionali).
@@ -151,11 +151,11 @@ Puoi anche usare il formato Markdown standard: `[testo visibile](https://url.com
 
 ### 4. Link a Documenti e Studi Locali (Cartella `Documents/`)
 Puoi inserire i tuoi documenti storici, saggi, atti giudiziari o relazioni in formato PDF direttamente nella cartella `Documents/` e richiamarli o linkarli all'interno degli eventi:
-- **Nella descrizione**: usa il formato Markdown con il percorso relativo, es. `[Relazione P2](Documents/CommissioneParlamentareDInchiestaSullaP2-1981.pdf)`.
-- **Nelle fonti dell'evento**: inserisci il percorso relativo come valore dell'oggetto fonte:
+- **Nella descrizione**: usa il formato Markdown con il percorso relativo, es. `[Relazione Anselmi (1984)](Documents/CommissioneP2-RelazioneAnselmi-1984.pdf), p. 12`.
+- **Nelle fonti dell'evento**: inserisci il percorso relativo come valore dell'oggetto fonte, con la pagina in coda al nome:
   ```json
   "fonti": [
-    { "Commissione P2 (1981)": "Documents/CommissioneParlamentareDInchiestaSullaP2-1981.pdf" }
+    { "Commissione P2 - Relazione conclusiva Anselmi (1984), p. 12": "Documents/CommissioneP2-RelazioneAnselmi-1984.pdf" }
   ]
   ```
 L'interfaccia web riconosce automaticamente i documenti salvati in `Documents/` rendendoli cliccabili e consultabili direttamente dal browser.
@@ -190,15 +190,18 @@ L'interfaccia web supporta sia file con la lista classica degli eventi (`"eventi
 
 ---
 
-## 🖥️ Come funzionano le interfacce HTML (`index.html` e `mobile.html`)
+## 🖥️ Come funziona l'interfaccia (`OpenChronichles.html`)
 
-L'applicazione web è progettata secondo un'architettura **zero-dependency** (HTML5, CSS3 e Vanilla JavaScript puro racchiusi in singoli file autonomi, senza framework esterni o fasi di build), con due interfacce dedicate in base al dispositivo che leggono e interpretano gli stessi dati JSON:
+L'applicazione web è **zero-dependency**: HTML5, CSS3 e JavaScript puro in un solo file autonomo, senza framework né fasi di build. La stessa pagina riconosce il dispositivo e si adatta:
 
-- **`index.html` (PC / Desktop – Stile Minimale Cuboide con Tema Chiaro/Scuro)**: pensato per chi apre il sito da computer; offre un layout a tre colonne con barra laterale sinistra per gestione file/opzioni, colonna centrale per ricerca, filtri e timeline interattiva (navigabile anche da tastiera con `Tab` + `Invio`/`Spazio`), e pannello laterale destro fisso per la scheda di dettaglio. In cima alla scheda di dettaglio è presente lo switch **In Italia / Nel Mondo** per alternare la narrazione nazionale con la contestualizzazione geopolitica internazionale dell'evento. Presenta un'estetica minimale e geometrica a spigolo vivo (forme cuboidi, tipografia moderna sans-serif, allineamento numerico tabulare), interamente monocromatica così che **gli unici colori siano quelli delle categorie degli eventi**, con selettore **Tema (`Chiaro` color crema / `Scuro` antracite)** salvato in `localStorage` (`democrhistory_theme`). Il pulsante **Gioca con gli eventi** nell'intestazione apre il gioco a tutto schermo.
-- **`mobile.html` (Smartphone)**: pensato per chi apre il sito da telefono; offre un'interfaccia dedicata agli schermi touch con barra di navigazione inferiore a 5 schede (*Timeline*, *Dettagli*, *Nel Mondo*, *Prima o dopo*, *Gestione*) — dove *Nel Mondo* mostra in modo sincronizzato il contesto internazionale dell'evento selezionato — filtri categoria scorrevoli orizzontalmente, pulsante flottante (`+`) per l'inserimento rapido e modali a comparsa dal basso (*bottom sheet*).
-- **`OpenChronichles.html` (Interfaccia Unificata)**: combina nello stesso file adattivo il layout desktop (con switch *In Italia / Nel Mondo*) e il layout mobile (con la 4ª scheda *Nel Mondo*) senza reindirizzamenti esterni.
+- **Su PC**: layout a tre colonne, con gestione file e opzioni a sinistra, ricerca, filtri e timeline al centro (navigabile anche da tastiera con `Tab` + `Invio`/`Spazio`) e scheda di dettaglio a destra. In cima alla scheda lo switch **In Italia / Nel Mondo** alterna la narrazione nazionale con il contesto internazionale. Il pulsante **Gioca con gli eventi** nell'intestazione apre il gioco a tutto schermo.
+- **Su smartphone**: barra di navigazione inferiore a 5 schede (*Timeline*, *Dettagli*, *Nel Mondo*, *Prima o dopo*, *Gestione*), filtri categoria scorrevoli, pulsante flottante (`+`) per l'inserimento rapido e modali a comparsa dal basso.
 
-**🎲 Gioco «Prima o dopo»** (`index.html` e `mobile.html`): compare un evento dell'archivio attivo senza la sua data e va collocato nel punto giusto della linea del tempo, che cresce a ogni risposta esatta. A parità di anno l'ordine non conta. Al primo errore la partita finisce e mostra il punteggio; nulla viene salvato.
+L'estetica è minimale e monocromatica, così che **gli unici colori siano quelli delle categorie degli eventi**. Il tema (`Chiaro` color crema / `Scuro` antracite) viene ricordato dal browser. Per forzare un formato si può aggiungere all'indirizzo `?view=desktop` o `?view=mobile`.
+
+`index.html` e `mobile.html`, le due interfacce precedenti, ora rimandano a questa pagina: i vecchi link continuano a funzionare.
+
+**🎲 Gioco «Prima o dopo»**: compare un evento dell'archivio attivo senza la sua data e va collocato nel punto giusto della linea del tempo, che cresce a ogni risposta esatta. A parità di anno l'ordine non conta. Al primo errore la partita finisce e mostra il punteggio; nulla viene salvato.
 
 ### 1. Caricamento Dati e Bozze Automatiche (`localStorage`)
 - **Avvio intelligente**: all'apertura, l'app verifica prima la presenza di una bozza di lavoro salvata nel browser (`localStorage` con chiave `democrhistory_auto_draft_v2`). Se non è presente alcuna bozza, carica automaticamente l'archivio predefinito `data/DiacroniaDellaRepubblicaItaliana.json` senza occupare spazio in `localStorage` finché l'utente non effettua modifiche.
@@ -232,15 +235,37 @@ L'applicazione web è progettata secondo un'architettura **zero-dependency** (HT
 
 ```text
 DemocrHistory/
-├── index.html          # Interfaccia Desktop (switch In Italia/Nel Mondo, gioco, tema Chiaro/Scuro)
-├── mobile.html         # Interfaccia Smartphone (navigazione touch a 5 schede con Nel Mondo e Prima o dopo)
-├── OpenChronichles.html # Interfaccia unificata adattiva Desktop/Mobile
+├── OpenChronichles.html # Il sito: un'unica interfaccia per PC e smartphone
+├── index.html          # Rimando a OpenChronichles.html (vecchi link)
+├── mobile.html         # Rimando a OpenChronichles.html (vecchi link)
 ├── db_template.json    # Modello JSON essenziale per nuovi archivi
 ├── data/               # Archivi JSON degli eventi storici (es. DiacroniaDellaRepubblicaItaliana.json)
 ├── Documents/          # Documenti storici, relazioni d'inchiesta, atti declassificati e studi (PDF, saggi)
-├── scripts/            # Script Python di supporto per arricchimento e manutenzione del dataset
+├── .agents/            # Regole, procedura e script di controllo per la cura dell'archivio
+├── .github/workflows/  # Controlli automatici su GitHub
+├── CLAUDE.md           # Istruzioni per gli assistenti IA
 └── README.md           # Documentazione del progetto
 ```
+
+---
+
+## ✅ Controlli sull'archivio
+
+| Controllo | Quando | Che cosa verifica |
+|---|---|---|
+| `validate_archive.py` | a ogni push e pull request | struttura, date, categorie, documenti esistenti, presenti tra le fonti e citati con la pagina |
+| `check_links.py` | ogni lunedì | link a Wikipedia e agli altri siti ancora raggiungibili |
+| `sample_claims.py` | ogni lunedì | estrae 5 citazioni da confrontare **a mano** con il documento |
+
+Gli script sono in `.agents/skills/democr_history/scripts/`, richiedono solo Python 3 e si possono eseguire anche in locale:
+
+```bash
+python3 .agents/skills/democr_history/scripts/validate_archive.py --require-nel-mondo
+python3 .agents/skills/democr_history/scripts/check_links.py
+python3 .agents/skills/democr_history/scripts/sample_claims.py
+```
+
+I primi due controllano la forma e i link, **non** la verità dei fatti. Per questo serve il terzo: gli elenchi da verificare si trovano su GitHub in *Actions &rarr; Controllo settimanale*.
 
 ---
 

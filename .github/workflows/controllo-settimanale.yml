@@ -1,0 +1,46 @@
+# Ogni lunedì: link rotti e un campione di affermazioni da confrontare a mano con le fonti.
+# Si può avviare anche dalla scheda Actions > Controllo settimanale > Run workflow.
+name: Controllo settimanale
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            .agents
+            data
+      - name: Controlla i link
+        run: |
+          esito=0
+          python3 .agents/skills/democr_history/scripts/check_links.py > link.txt 2>&1 || esito=$?
+          cat link.txt
+          { echo '## Link'; echo '```'; cat link.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          # 1 = link rotti (fallisce). 2 = alcuni siti non hanno risposto: solo un avviso.
+          if [ "$esito" -eq 2 ]; then
+            echo '::warning::Controllo incompleto: alcuni siti non hanno risposto.'
+            exit 0
+          fi
+          exit "$esito"
+
+  campione:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            .agents
+            data
+      - name: Estrai le citazioni da verificare a mano
+        run: python3 .agents/skills/democr_history/scripts/sample_claims.py | tee -a "$GITHUB_STEP_SUMMARY"

@@ -40,7 +40,7 @@
     },
     "descrizione": {
       "type": "string",
-      "description": "Sintesi enciclopedica neutrale con attribuzione frasale delle fonti, wikilink [[Voce]] o [[Voce|Testo]], link markdown [Testo](URL) o [Atto](Documents/File.pdf)",
+      "description": "Sintesi enciclopedica neutrale, con le fonti attribuite nel testo, wikilink [[Voce]] o [[Voce|Testo]], link markdown [Testo](URL) o [Atto](Documents/File.pdf)",
       "minLength": 100
     },
     "fonti": {

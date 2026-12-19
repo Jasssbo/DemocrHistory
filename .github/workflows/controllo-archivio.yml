@@ -1,0 +1,19 @@
+# Controlla la forma dell'archivio a ogni push e pull request.
+# Non verifica che i fatti siano veri: quello resta un lavoro umano.
+name: Controllo archivio
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  valida:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Valida l'archivio principale
+        run: python3 .agents/skills/democr_history/scripts/validate_archive.py --require-nel-mondo

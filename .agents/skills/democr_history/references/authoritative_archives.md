@@ -52,14 +52,11 @@ Fonti fondamentali per consultare integralmente gli atti, i resoconti stenografi
 
 ---
 
-## 5. Criteri di Vaglio su Atti Giudiziari Online e Bibliografia *(Esempio: Caso Mattei)*
+## 5. Criteri di vaglio
 
-1. **Qualificazione degli atti inquirenti e delle archiviazioni**:  
-   La *richiesta di archiviazione* del sostituto procuratore della Repubblica di Pavia Vincenzo Calia (marzo 2003, esito dell'inchiesta 1994–2003) è un atto della pubblica accusa concluso con archiviazione per **omicidio contro ignoti**: va citata come accertamento investigativo e tecnico-peritale (perizie metallografiche e frattografiche, es. prof. Donato Firrao) sulla natura dolosa dell'esplosione a bordo del Morane-Saulnier MS.760 Paris, **senza** presentarla come sentenza di condanna contro autori o mandanti individuati.
-2. **Esclusione di mirror informali o link non istituzionali**:  
-   Copie di atti giudiziari ospitate su blog personali o piattaforme WordPress non ufficiali, pagine commerciali o URL di reindirizzamento dei motori di ricerca non vanno mai inserite nel campo `"fonti"` del JSON; si privilegiano invece gli archivi istituzionali (`Documents/`, ACS, Senato/Camera, archivi esteri) e le opere a stampa di autori ed editori verificabili.
-3. **Verifiche sulle commissioni tecniche ministeriali**:  
-   Nel caso Mattei la prima commissione ministeriale d'inchiesta nominata dal Ministero della Difesa (28 ottobre 1962 – marzo 1963) era presieduta dal generale dell'Aeronautica **Ercole Savi** (*Commissione Savi*), non da inesistenti denominazioni apocrife («Commissione Lino»).
-4. **Bibliografia storico-giudiziaria verificata sul caso Mattei**:
-   - Vincenzo Calia e Sabrina Pisu, *Il caso Mattei. Le prove dell'omicidio del presidente dell'Eni dopo bugie, depistaggi e manipolazioni della verità*, Milano, Chiarelettere, 2017.
-   - Vincenzo Calia e Giuseppe Oddo, *Lampi sull'Eni. Il piano per eliminare Enrico Mattei*, Milano, Feltrinelli, 2026 (`https://www.feltrinellieditore.it/opera/lampi-sulleni/`).
+- **Atti dell'accusa e archiviazioni**: una richiesta di archiviazione o una consulenza tecnica documenta le indagini, non una responsabilità accertata. Va citata con autore, data ed esito del procedimento.
+- **Copie di atti giudiziari**: si citano da archivi istituzionali o da `Documents/`, non da blog, pagine commerciali o URL di reindirizzamento dei motori di ricerca.
+- **Nomi di commissioni, perizie e operazioni**: si usano solo se compaiono nella fonte consultata.
+- **Libri**: autore, titolo, editore e anno si controllano sul catalogo dell'editore o di una biblioteca.
+
+Le bibliografie su singoli casi stanno nella scheda dell'evento, non in questo prontuario.

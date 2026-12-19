@@ -10,7 +10,7 @@ Nella storiografia dell'Italia repubblicana (stragismo, eversione, criminalità 
 Fino all'entrata in vigore del nuovo Codice di procedura penale (24 ottobre 1989, e in regime transitorio negli anni '90 per i procedimenti già pendenti sul vecchio rito inquisitorio), l'istruzione formale era condotta dal **Giudice Istruttore (G.I.)**, che chiudeva l'inchiesta con una **sentenza-ordinanza** (di rinvio a giudizio o di proscioglimento istruttorio).
 - **Esempi in archivio (`Documents/`)**:
   - *Ordinanza-sentenza di Guido Salvini* (18 marzo 1995) sull'eversione di destra e Piazza Fontana;
-  - *Ordinanza-sentenza di Carlo Mastelloni* o *Rosario Priore* (1999) sulla strage di Ustica;
+  - *Sentenza-ordinanza di Rosario Priore* (1999) sulla strage di Ustica;
   - *Ordinanza di Antonio Lombardi* (18 luglio 1998) sulla strage alla Questura di Milano.
 - **Regola storiografica**:
   - **NON scrivere mai**: *"Il giudice Salvini/Priore ha condannato..."* oppure *"La sentenza definitiva di Priore ha stabilito..."*.
@@ -49,14 +49,14 @@ Le Commissioni parlamentari d'inchiesta (SIFAR, Antimafia, Sindona, P2, Moro, St
 
 Quando citi gli atti di una Commissione parlamentare:
 1. **Relazione conclusiva di maggioranza**: è il documento ufficiale votato dalla maggioranza della Commissione al termine dei lavori (es. *Relazione Alessi 1971* sul SIFAR, *Relazione Carraro 1976* sull'Antimafia, *Relazione Sindona 1982*, *Relazione Anselmi 1984* sulla P2, *Relazione Violante 1993/1994* sull'Antimafia, *Relazione Fioroni 2017* della Commissione Moro 2).
-2. **Relazione di minoranza**: documento presentato da commissari dissenzienti (es. *Relazione di minoranza Matteoli-Florino 1993* in Commissione Antimafia, o la *Relazione di minoranza Carraro-Zito* nel caso Sindona). Va **sempre** qualificata esplicitamente come *"relazione di minoranza firmata da..."*.
-3. **Proposte di relazione o documenti istruttori non votati**: nella Commissione bicamerale d'inchiesta sul terrorismo e le stragi (*Commissione Stragi*, X-XIII legislatura, presieduta da Libero Gualtieri e poi da Giovanni Pellegrino), molte relazioni tematiche o la celebre *proposta di relazione del presidente Pellegrino* non giunsero a una votazione conclusiva unanime della Commissione. Vanno citate come *"nella proposta di relazione del presidente della Commissione Stragi [[Giovanni Pellegrino]]"* o *"negli atti istruttori della Commissione Stragi (Doc. XXIII, n. 64)"*.
+2. **Relazione di minoranza**: documento presentato da commissari dissenzienti (es. *Relazione di minoranza Matteoli-Florino 1993* in Commissione Antimafia, o quelle *D'Alema-Minervini-Cafiero*, *Teodori* e *Rastrelli* sul caso Sindona). Va **sempre** qualificata esplicitamente come *"relazione di minoranza firmata da..."*.
+3. **Proposte di relazione o documenti istruttori non votati**: nella Commissione bicamerale d'inchiesta sul terrorismo e le stragi (*Commissione Stragi*, X-XIII legislatura, presieduta da Libero Gualtieri e poi da Giovanni Pellegrino), molte relazioni tematiche o la celebre *proposta di relazione del presidente Pellegrino* non giunsero a una votazione conclusiva unanime della Commissione. Vanno citate come *"nella proposta di relazione del presidente della Commissione Stragi [[Giovanni Pellegrino]]"*, oppure, per gli elaborati di singoli commissari o gruppi, con i nomi dei firmatari. Il fatto che un testo sia stampato tra gli atti della Commissione non lo rende una relazione della Commissione.
 
 ---
 
 ## 4. Collaboratori di Giustizia («Pentiti»), Fonti Intelligence e Memorialistica
 
-1. **Collaboratori di giustizia**: le dichiarazioni rese da collaboratori (es. [[Tommaso Buscetta]], [[Salvatore Contorno]], [[Gaspare Mutolo]], [[Giovanni Brusca]], [[Salvatore Cancemi]], [[Vincenzo Vinciguerra]], [[Carlo Digilio]], [[Maurizio Abbatino]]) richiedono per legge riscontri estrinseci individualizzanti (*art. 192 co. 3 c.p.p.*).
+1. **Collaboratori di giustizia**: le dichiarazioni rese da collaboratori (es. [[Tommaso Buscetta]], [[Salvatore Contorno]], [[Gaspare Mutolo]], [[Giovanni Brusca]], [[Salvatore Cancemi]], [[Carlo Digilio]], [[Maurizio Abbatino]]) richiedono per legge riscontri estrinseci individualizzanti (*art. 192 co. 3 c.p.p.*).
    - Se le dichiarazioni sono state **validate da una sentenza definitiva** (es. il teorema Buscetta sulla Cupola di Cosa nostra confermato dalla Cassazione nel Maxiprocesso del 30 gennaio 1992), scrivi: *"Le dichiarazioni di [[Tommaso Buscetta]], vagliate e confermate in via definitiva dalla Corte di Cassazione nella sentenza del Maxiprocesso (1992), hanno accertato..."*.
    - Se le dichiarazioni riguardano piste rimaste senza condanna definitiva o archiviate, scrivi: *"Secondo le dichiarazioni rese dal collaboratore di giustizia [Nome] (rimaste prive di riscontro giudiziario definitivo / archiviate dal GIP di...)..."*.
 2. **Note informative di servizi segreti (SIFAR, SID, SISMI, SISDE, CIA, KGB)**:
