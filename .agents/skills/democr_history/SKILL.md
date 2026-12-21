@@ -9,6 +9,7 @@ L'archivio principale è `data/DiacroniaDellaRepubblicaItaliana.json`. Valgono s
 
 | Riferimento | Quando serve |
 |---|---|
+| [`writing_guide.md`](references/writing_guide.md) | Scrivere o riscrivere il testo di una scheda |
 | [`documents_catalog.md`](references/documents_catalog.md) | Sapere che cosa è, e che cosa non è, ciascun PDF in `Documents/` |
 | [`legal_historiography_guide.md`](references/legal_historiography_guide.md) | Riferire atti giudiziari e parlamentari |
 | [`authoritative_archives.md`](references/authoritative_archives.md) | Cercare fonti esterne |
@@ -21,7 +22,7 @@ L'archivio principale è `data/DiacroniaDellaRepubblicaItaliana.json`. Valgono s
 2. **Apri le fonti.** Parti dai PDF pertinenti e leggi il passo che ti serve, non solo il titolo. Alcuni PDF sono scansioni senza testo: vanno guardati come immagini. Se non puoi leggere una fonte, non usarla.
 3. **Associa ogni affermazione a un passo.** Prima di scrivere prepara l'elenco: affermazione, fonte, pagina, livello di accertamento. Ciò che resta senza passo non entra nella scheda.
 4. **Cerca il disaccordo.** Confronta almeno due fonti indipendenti. Wikipedia e una pagina che la riprende sono una sola fonte. Se le fonti divergono, riporta la divergenza. Per i processi controlla se esistono decisioni successive al documento.
-5. **Scrivi** la scheda secondo la sezione 3.
+5. **Scrivi** la scheda secondo la sezione 3 e la [guida di scrittura](references/writing_guide.md). Per riscrivere una scheda esistente segui la sezione 6 della guida.
 6. **Rileggi contro le fonti**, non contro la tua bozza: date, numeri, nomi, esiti. Controlla che le altre schede sugli stessi fatti non dicano il contrario.
 7. **Esegui i controlli:**
    ```bash
@@ -29,13 +30,16 @@ L'archivio principale è `data/DiacroniaDellaRepubblicaItaliana.json`. Valgono s
    python3 .agents/skills/democr_history/scripts/check_links.py
    ```
    `--require-nel-mondo` vale per l'archivio principale.
+   `check_style.py` misura la leggibilità; con `--confronta HEAD` mostra che cosa è sparito o comparso in una riscrittura.
    `sample_claims.py` estrae alcune citazioni a caso da confrontare con il documento: usalo per le revisioni, non come prova che il resto sia corretto.
 8. **Consegna** all'utente il riepilogo delle modifiche, l'elenco del punto 3 e tutto ciò che non hai potuto verificare. Non fare commit.
 
 ## 2. Fonti
 
 In ordine di peso:
-1. **Documenti primari**: sentenze, ordinanze, relazioni parlamentari, carte declassificate. Se ne trovi uno nuovo, salvalo in `Documents/` e descrivilo nel catalogo dopo averne letto il frontespizio.
+1. **Documenti primari**: sentenze, ordinanze, relazioni parlamentari, carte declassificate. **Cerca prima nel catalogo**: se l'atto è già in `Documents/`, non cercarlo di nuovo online; `grep 'Documents/NomeFile' data/*.json` mostra le pagine già citate e che cosa provano.
+   - Se usi un atto ufficiale in PDF che manca (Parlamento, magistratura, ministeri, autorità, corti internazionali), salvalo in `Documents/`, descrivilo nel catalogo dopo averne letto il frontespizio, con il link all'originale, e cita la copia locale.
+   - Restano sul web, con il loro link: opere di autori o editori privati (tesi, saggi, articoli, anche se ospitate da un ente pubblico), atti che il sito d'origine non permette di scaricare, file oltre 95 MB (GitHub li rifiuta a 100) e sentenze che chiedono di omettere le generalità delle persone.
 2. **Studi e archivi istituzionali**: monografie di autore ed editore verificabili, Treccani, CSM, archivi di Stato e parlamentari.
 3. **Compilazioni**: Wikipedia, Strano Network. Servono a orientarsi; per esiti giudiziari e fatti controversi non bastano da sole.
 4. **Stampa dell'epoca**: documenta la cronaca e la ricezione, non l'accertamento.
@@ -68,14 +72,16 @@ Uno stesso documento si cita sempre con lo stesso nome, quello del catalogo, e c
 }
 ```
 
+- **Un evento per scheda.** Due fatti stanno insieme solo se una fonte documenta il legame: stesso disegno, stessi autori, stesso processo, o l'uno conseguenza diretta dell'altro. Vicinanza di date, stesso tema o stessa area politica non bastano: servono due schede, ognuna con la sua data e le sue fonti. Un antefatto o un esito giudiziario non è un secondo evento. Segnali da controllare: un titolo che unisce fatti con «e», date lontane, un «intanto» o «parallelamente» nel testo.
 - **Chiave e `titolo`** coincidono. Il titolo è compiuto e dice chi, che cosa, dove (massimo 120 caratteri).
 - **`data`**: ISO. Se il giorno o il mese non sono accertati usa `AAAA-MM`, `AAAA` o la stringa vuota; non inventare un giorno.
-- **`descrizione`**: di norma 80-180 parole; fino a 400 quando servono a non omettere dati importanti (più gradi di giudizio, ricostruzioni contrastanti, molte vittime). Il limite non è un obiettivo: meglio breve che riempita.
+- **`descrizione`**: di norma 100-220 parole, in capoversi, con una sintesi iniziale di 2-3 frasi; fino a 400 quando servono a non omettere dati importanti (più gradi di giudizio, ricostruzioni contrastanti, molte vittime). Il limite non è un obiettivo: meglio breve che riempita.
 - **`nel_mondo`**: 70-130 parole, obbligatorio nell'archivio principale. Riporta legami documentati con l'evento; se esiste solo una coincidenza temporale, presentala come tale senza suggerire un nesso causale.
 - **Wikilink**: usa il titolo della voce che tratta proprio quel soggetto. Controlla omonimi e reindirizzamenti con `check_links.py --redirect`.
 
 ## 4. Lingua
 
+- Chiara per chi ha la licenza media o il diploma: struttura, lunghezza delle frasi e termini tecnici sono nella [guida di scrittura](references/writing_guide.md).
 - Prosa enciclopedica completa, secondo il [Manuale di stile di Wikipedia](https://it.wikipedia.org/wiki/Aiuto:Manuale_di_stile): niente stile telegrafico, soggetti espliciti.
 - Tono neutrale: nessun aggettivo emotivo, niente «grazie a» per fatti criminali, niente nessi causali che la fonte non afferma.
 - Virgolette basse «...», date estese (`1° maggio 1947`), minuscola per le cariche (*presidente del Consiglio*).

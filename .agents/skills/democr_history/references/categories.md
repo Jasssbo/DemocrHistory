@@ -1,7 +1,7 @@
 # Vocabolario e Tassonomia delle Categorie
 
 ## 1. Categorie Predefinite per `DiacroniaDellaRepubblicaItaliana.json`
-Nell'archivio storico principale (`data/DiacroniaDellaRepubblicaItaliana.json`) sono utilizzate **7 categorie storiografiche predefinite**:
+Nell'archivio storico principale (`data/DiacroniaDellaRepubblicaItaliana.json`) sono utilizzate le seguenti **categorie predefinite**:
 
 | ID Categoria | Nome Visualizzato | Colore Default (`#HEX`) | Criteri di Assegnazione Storiografica |
 |---|---|---|---|
@@ -12,6 +12,7 @@ Nell'archivio storico principale (`data/DiacroniaDellaRepubblicaItaliana.json`) 
 | `massoneria` | Massoneria | 🟣 Viola (`#7b3fa8`) | Loggia P2 (Propaganda Due), Grande Oriente d'Italia, Gran Loggia d'Italia, logge coperte o deviate, inchieste parlamentari e giudiziarie su affiliazioni occulte. |
 | `clero` | Clero | ⚪ Bianco (`#ffffff`) | Vaticano, Santa Sede, IOR, rapporti Stato-Chiesa, Patti Lateranensi, istituti finanziari connessi (es. Banco Ambrosiano). |
 | `re` | Re | 🟡 Giallo (`#e8b400`) | Casa Savoia, monarchia sabauda, Luogotenenza, referendum istituzionale del 1946, organizzazioni o tentativi monarchici nel dopoguerra. |
+| `cronaca` | Cronaca | 🟠 Arancione (`#f57c00`) | Casi di cronaca nera con grande rilievo pubblico e loro copertura mediatica, compresi i richiami delle autorità di controllo. Non per delitti politici, di mafia o di terrorismo, che hanno la loro categoria. |
 
 ### Regole per l'assegnazione multipla
 - Un evento può ricevere più categorie quando gli ambiti si sovrappongono in modo documentato (es. *Strage di Portella della Ginestra* → `["mafia", "politico"]`; *Crac del Banco Ambrosiano e morte di Roberto Calvi* → `["massoneria", "clero", "mafia", "politico"]`).
@@ -29,5 +30,5 @@ L'interfaccia web (`OpenChronichles.html`) permette agli utenti che creano un ar
 ]
 ```
 
-- Quando curi `data/DiacroniaDellaRepubblicaItaliana.json`, attieniti rigorosamente alle **7 categorie predefinite** della Sezione 1.
+- Quando curi `data/DiacroniaDellaRepubblicaItaliana.json`, attieniti rigorosamente alle **categorie predefinite** della Sezione 1.
 - Quando curi un archivio tematico differente dotato del campo `"CATEGORIE"`, utilizza gli `id` definiti nell'array `"CATEGORIE"` di quell'archivio.

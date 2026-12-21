@@ -25,13 +25,14 @@ SCHEMA = os.path.join(HERE, "..", "resources", "event_schema.json")
 
 DEFAULT_CATEGORIES = {
     "politico", "servizi_segreti", "mafia", "gruppi_terroristici", "massoneria", "clero", "re",
+    "cronaca",
 }
 TYPES = {"string": str, "integer": int, "array": list, "object": dict}
 MD_LINK = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 # Punto preciso di un documento: «, p. 12», «, pp. 12-14, 20 e 31», «, p. IX»; «frontespizio» e
 # «lettera di trasmissione» quando si rinvia al documento nel suo insieme.
 _PAGE = r"[\dIVXLC]+(?:-[\dIVXLC]+)?"
-LOCATOR = re.compile(rf", (?:pp?\. {_PAGE}(?:(?:, | e ){_PAGE})*|frontespizio|lettera di trasmissione)(?!\w)")
+LOCATOR = re.compile(rf", (?:pp?\. {_PAGE}(?:(?:, | e ){_PAGE})*|frontespizio|lettera di trasmissione(?: e pp?\. {_PAGE}(?:(?:, | e ){_PAGE})*)?)(?!\w)")
 GENERIC_SOURCE = re.compile(r"wikipedia|strano\s+network|strano\.net|\btreccani\b", re.IGNORECASE)
 
 

@@ -14,7 +14,7 @@ Fino all'entrata in vigore del nuovo Codice di procedura penale (24 ottobre 1989
   - *Ordinanza di Antonio Lombardi* (18 luglio 1998) sulla strage alla Questura di Milano.
 - **Regola storiografica**:
   - **NON scrivere mai**: *"Il giudice Salvini/Priore ha condannato..."* oppure *"La sentenza definitiva di Priore ha stabilito..."*.
-  - **Scrivere sempre**: *"Nell'ordinanza-sentenza istruttoria del [data], il giudice istruttore [Nome] ha ricostruito / disposto il rinvio a giudizio / dichiarato non doversi procedere..."*, specificando poi l'esito degli eventuali gradi di giudizio successivi (Corte d'Assise, Appello, Cassazione).
+  - **Scrivere sempre**: *"Nell'ordinanza-sentenza istruttoria del [data], il giudice istruttore [Nome] ha ricostruito / disposto il rinvio a giudizio / dichiarato non doversi procedere..."*, specificando poi, con una frase per ciascun grado, l'esito dei giudizi successivi (Corte d'Assise, Appello, Cassazione).
 
 ### B. Requisitoria del Pubblico Ministero (PM) vs Sentenza del Giudice
 - La **requisitoria** o la **richiesta di rinvio a giudizio** appartiene alla pubblica accusa (Procura della Repubblica / Procura Generale).
@@ -32,7 +32,7 @@ Fino all'entrata in vigore del nuovo Codice di procedura penale (24 ottobre 1989
 
 ## 2. Formule Assolutorie, Proscioglimento e Prescrizione
 
-È obbligatorio distinguere con esattezza la formula terminativa del processo:
+È obbligatorio distinguere con esattezza la formula terminativa del processo. Le formule della terza colonna indicano **che cosa** dire: si possono dividere in più frasi brevi, secondo la [guida di scrittura](writing_guide.md), senza togliere o cambiare il termine giuridico.
 
 | Formula Giuridica | Significato Storiografico e Processuale | Come riportarla nella scheda |
 |---|---|---|

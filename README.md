@@ -86,7 +86,7 @@ Il database di Guazzabuglio Politico è stato progettato per essere estremamente
   "anno": 1947,
   "titolo": "Strage di Portella della Ginestra",
   "data": "1947-05-01",
-  "descrizione": "Il 1 maggio 1947 una manifestazione contadina a [[Portella della Ginestra]] fu colpita da colpi d'arma da fuoco. Morirono 11 persone e decine rimasero ferite. La banda di [[Salvatore Giuliano]] fu indicata come responsabile materiale.",
+  "descrizione": "Il 1° maggio 1947 una manifestazione contadina a [[Portella della Ginestra]] è colpita da colpi d'arma da fuoco. Muoiono 11 persone e decine restano ferite.\n\nLa banda di [[Salvatore Giuliano]] viene indicata come responsabile materiale.",
   "nel_mondo": "Nella primavera del 1947 l'Italia rientra negli equilibri nascenti della [[Guerra fredda]]: il 12 marzo la [[Dottrina Truman]] formalizza il contenimento antisovietico nel Mediterraneo e in maggio i partiti comunisti escono dai governi di coalizione sia in Francia sia in Italia.",
   "fonti": [
     {
@@ -106,7 +106,7 @@ Il database di Guazzabuglio Politico è stato progettato per essere estremamente
 - **`anno`** *(obbligatorio)*: Anno numerico dell'evento (es. `1947`).
 - **`titolo`** *(obbligatorio)*: Nome sintetico dell'evento.
 - **`data`** *(opzionale)*: Data specifica in formato stringa (es. `"1947-05-01"`). Se omessa, l'interfaccia mostrerà semplicemente l'anno.
-- **`descrizione`** *(obbligatorio)*: Descrizione sintetica dell'evento con link integrati nel testo, per integrare il link in una parola basterà usare le doppie quadre `[[nome_pagina]]`  oppure `[[nome_pagina|testo_alternativo]]`, in questo modo il link verrà creato automaticamente.
+- **`descrizione`** *(obbligatorio)*: Descrizione dell'evento in frasi brevi. Il primo capoverso riassume il fatto in 2-3 frasi; i capoversi si separano con una riga vuota (`\n\n`). I link sono integrati nel testo: per integrare il link in una parola basterà usare le doppie quadre `[[nome_pagina]]`  oppure `[[nome_pagina|testo_alternativo]]`, in questo modo il link verrà creato automaticamente.
 - **`nel_mondo`** *(opzionale)*: Contestualizzazione internazionale sintetica dell'evento (scenario geopolitico contemporaneo, influenze e ripercussioni internazionali; supporta `[[Wikilink]]`, link Markdown e paragrafi separati da `\n`).
 - **`fonti`** *(opzionale)*: Lista di oggetti con il nome della fonte e il relativo URL `[ { "Nome Fonte": "https://url.com" } ]`.
 - **`fonti_nel_mondo`** *(opzionale)*: Lista di oggetti con le fonti specifiche del contesto internazionale `[ { "Nome Fonte": "https://url.com" } ]`.
@@ -121,6 +121,7 @@ Il database di Guazzabuglio Politico è stato progettato per essere estremamente
   | `massoneria` | Massoneria | 🟣 viola |
   | `clero` | Clero | ⚪ bianco |
   | `re` | Re | 🟡 giallo |
+  | `cronaca` | Cronaca | 🟠 arancione |
 
   Nell'interfaccia le categorie si scelgono dal form di inserimento/modifica e si possono usare per filtrare la timeline.
 
