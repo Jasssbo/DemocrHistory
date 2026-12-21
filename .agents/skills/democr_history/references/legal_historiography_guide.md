@@ -32,7 +32,7 @@ Fino all'entrata in vigore del nuovo Codice di procedura penale (24 ottobre 1989
 
 ## 2. Formule Assolutorie, Proscioglimento e Prescrizione
 
-È obbligatorio distinguere con esattezza la formula terminativa del processo. Le formule della terza colonna indicano **che cosa** dire: si possono dividere in più frasi brevi, secondo la [guida di scrittura](writing_guide.md), senza togliere o cambiare il termine giuridico.
+È obbligatorio distinguere con esattezza la formula terminativa del processo. Le formule della terza colonna indicano **che cosa** dire: integrale in periodi chiari e coesi secondo la [guida di scrittura](writing_guide.md), senza spezzare l'unità logica dell'esito e senza togliere o cambiare il termine giuridico.
 
 | Formula Giuridica | Significato Storiografico e Processuale | Come riportarla nella scheda |
 |---|---|---|

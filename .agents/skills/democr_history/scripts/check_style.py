@@ -2,10 +2,15 @@
 """Leggibilità delle schede e confronto fra una riscrittura e la versione in Git.
 
 Uso: python3 .agents/skills/democr_history/scripts/check_style.py [--schede N] [--cerca TESTO]
+     python3 .agents/skills/democr_history/scripts/check_style.py --frammentate [--schede N]
+     python3 .agents/skills/democr_history/scripts/check_style.py --tutte [--schede N]
      python3 .agents/skills/democr_history/scripts/check_style.py --confronta HEAD
 
-Senza opzioni elenca le schede dalla meno leggibile. Con --confronta mostra, per ogni scheda
-modificata, che cosa è sparito o comparso: numeri, date, nomi, link, pagine, virgolettati, cautele.
+Senza opzioni elenca solo i testi con anomalie reali (Gulpease < 42, periodi > 40 parole di prosa,
+oppure ≥ 3 micro-frasi ≤ 8 parole). Con --frammentate ordina per eccesso di micro-frasi; con --tutte
+mostra la classifica completa per Gulpease crescente anche dei testi senza anomalie. Con --confronta
+mostra, per ogni scheda modificata, che cosa è sparito o comparso: numeri, date, nomi, link, pagine,
+virgolettati, cautele.
 
 Segnala, non giudica: un indice alto non rende vero un testo e un confronto senza differenze non
 dimostra che il senso sia rimasto uguale. La rilettura contro le fonti resta necessaria.
@@ -19,9 +24,14 @@ import subprocess
 from sample_claims import ARCHIVE, ROOT, readable
 
 FIELDS = ("descrizione", "nel_mondo")
-LONG_SENTENCE = 30
+LOW_GULPEASE = 42
+LONG_SENTENCE = 40
+SHORT_SENTENCE = 8
+MANY_SHORT = 3
 ABBREVIATIONS = {"art", "artt", "cfr", "col", "dott", "ecc", "gen", "n", "nn", "on", "p", "pp", "sen", "sez", "vol"}
 LINK = re.compile(r"\[([^\[\]]+)\]\(((?:[^()]|\([^()]*\))+)\)")
+_CITE_ITEM = r"\[[^\[\]]+\]\((?:[^()]|\([^()]*\))+\)[^();]*"
+PAREN_CITATION = re.compile(rf"\s*\(\s*{_CITE_ITEM}(?:;\s*{_CITE_ITEM})*\)")
 PAGES = re.compile(r",? ?\bpp?\. [\dIVXLC]+(?:-[\dIVXLC]+)?(?:(?:, | e )[\dIVXLC]+(?:-[\dIVXLC]+)?)*")
 MONTH = "gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre"
 WORD = re.compile(r"[^\W_]+")
@@ -36,6 +46,11 @@ def visible(text):
     """Il testo che legge il pubblico, senza indirizzi né numeri di pagina."""
     text = readable(LINK.sub(lambda m: m[1], text))
     return re.sub(r"\(\s*\)", "", PAGES.sub("", text))
+
+
+def prose_for_metrics(text):
+    """La prosa effettiva usata per leggibilità e lunghezze: esclude pure parentesi bibliografiche."""
+    return visible(PAREN_CITATION.sub("", text))
 
 
 def sentences(text):
@@ -53,7 +68,7 @@ def sentences(text):
 
 
 def metrics(text):
-    text = visible(text)
+    text = prose_for_metrics(text)
     words, parts = WORD.findall(text), sentences(text)
     if not words:
         return None
@@ -61,13 +76,26 @@ def metrics(text):
     return {
         "gulpease": 89 + (300 * len(parts) - 10 * sum(map(len, words))) / len(words),
         "parole": len(words), "media": len(words) / len(parts), "massima": max(lengths),
-        "lunghe": sum(n > LONG_SENTENCE for n in lengths), "capoversi": len([p for p in text.split("\n") if p.strip()]),
+        "lunghe": sum(n > LONG_SENTENCE for n in lengths),
+        "brevi": sum(n <= SHORT_SENTENCE for n in lengths),
+        "capoversi": len([p for p in text.split("\n") if p.strip()]),
     }
 
 
+def anomaly_flags(values):
+    flags = []
+    if values["brevi"] >= MANY_SHORT:
+        flags.append(f"frammentata ({values['brevi']} brevi ≤{SHORT_SENTENCE})")
+    if values["lunghe"] > 0:
+        flags.append(f"periodi lunghi ({values['lunghe']} >{LONG_SENTENCE})")
+    if values["gulpease"] < LOW_GULPEASE:
+        flags.append(f"Gulpease <{LOW_GULPEASE}")
+    return flags
+
+
 def show(values):
-    return ("Gulpease {gulpease:.0f}, {parole} parole, {media:.0f} per frase (massimo {massima}), "
-            "{lunghe} frasi lunghe, {capoversi} capoversi").format(**values)
+    return (f"Gulpease {{gulpease:.0f}}, {{parole}} parole, {{media:.0f}} per frase (massimo {{massima}}), "
+            f"{{lunghe}} lunghe (>{LONG_SENTENCE}), {{brevi}} brevi (≤{SHORT_SENTENCE}), {{capoversi}} capoversi").format(**values)
 
 
 def events(data):
@@ -117,6 +145,10 @@ def main():
     parser.add_argument("--confronta", metavar="REVISIONE")
     parser.add_argument("--schede", type=int, default=15, help="quante schede elencare (0 = tutte)")
     parser.add_argument("--cerca", default="", help="solo le schede con questo testo nel titolo")
+    parser.add_argument("--frammentate", action="store_true",
+                        help="ordina per eccesso di micro-frasi (≤8 parole) e media parole bassa")
+    parser.add_argument("--tutte", action="store_true",
+                        help="elenca tutti i testi per Gulpease crescente, anche senza anomalie")
     args = parser.parse_args()
     current = events(json.loads(ARCHIVE.read_text(encoding="utf-8")))
     chosen = {t: e for t, e in current.items() if args.cerca.lower() in t.lower()}
@@ -139,12 +171,22 @@ def main():
                 print(f"Schede {label}: " + " | ".join(sorted(titles)))
         return
 
-    rows = sorted(((m["gulpease"], f, t, m) for t, e in chosen.items() for f in FIELDS
-                   if (m := metrics(e.get(f) or ""))), key=lambda r: r[:3])
-    for _, field, title, values in rows[:args.schede or None]:
-        print(f"{title} [{field}]\n  {show(values)}")
-    if rows:
-        print(f"\n{len(rows)} testi, Gulpease mediano {sorted(r[0] for r in rows)[len(rows) // 2]:.0f}.")
+    all_rows = [(m["gulpease"], f, t, m, anomaly_flags(m)) for t, e in chosen.items() for f in FIELDS
+                if (m := metrics(e.get(f) or ""))]
+    if args.frammentate:
+        rows = sorted(all_rows, key=lambda r: (-r[3]["brevi"], r[3]["media"], r[2], r[1]))
+    elif args.tutte:
+        rows = sorted(all_rows, key=lambda r: r[:3])
+    else:
+        rows = sorted((r for r in all_rows if r[4]),
+                      key=lambda r: (-(r[3]["brevi"] if r[3]["brevi"] >= MANY_SHORT else 0),
+                                     -r[3]["lunghe"], r[0], r[2], r[1]))
+    for _, field, title, values, flags in rows[:args.schede or None]:
+        label = f" — {', '.join(flags)}" if flags else ""
+        print(f"{title} [{field}]{label}\n  {show(values)}")
+    if all_rows:
+        median = sorted(r[0] for r in all_rows)[len(all_rows) // 2]
+        print(f"\n{len(all_rows)} testi, Gulpease mediano {median:.0f}, {sum(bool(r[4]) for r in all_rows)} con anomalie.")
 
 
 if __name__ == "__main__":

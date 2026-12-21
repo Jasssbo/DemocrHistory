@@ -4,7 +4,16 @@
 
 ### Curiosità del giorno dalla cartella /funfacts da affiancare a «Oggi nella storia»
 
-### Schede più chiare (aggiornato al 20 dicembre 2026)
+### Schede più chiare (aggiornato al 21 dicembre 2026)
+
+**Fase 2 (schede frammentate segnalate da `check_style.py`; da 40 a 0 segnalazioni):**
+
+- [ ] Lotto 1, in attesa di revisione: Livatino, Alpi e Hrovatin, Impastato, Buscetta, Gronchi, età giolittiana, più Rauti 1956 e Avanguardia Nazionale 1970.
+- [ ] Lotto 2, in attesa di revisione: Togliatti, Rosa dei Venti, attentato al Papa, Pilastro, Prodi II, Avetrana.
+- [ ] Lotto 3, in attesa di revisione: Battipaglia, Erba, Garlasco, Cogne, Beolchini/SIFAR, Achille Lauro, Ambrosoli.
+- [ ] Lotto 4, in attesa di revisione: Piano Solo, «Notte dei fuochi», Mino, Nucleo di Dalla Chiesa, Pizzolungo, Verbano, Underworld, Trattativa.
+- [ ] Lotto 5, in attesa di revisione: Gioia Tauro, Edilnord, FIAT, G8, Prima guerra mondiale.
+- [ ] Lotto 6 (ultimo), in attesa di revisione: Brink's Securmark e Chichiarelli, Italicus, accordi SIFAR-CIA, Rapporto Pike, Spedizione dei Mille.
 
 **Obiettivo:** stessi fatti, fonti e cautele, in un testo comprensibile a chi ha la licenza media o il diploma. Regole in `.agents/skills/democr_history/references/writing_guide.md`.
 
@@ -51,7 +60,7 @@ Affermazioni del pilota senza riscontro nelle fonti aperte, lasciate com'erano:
 Affermazioni del lotto 1 senza riscontro nelle fonti aperte, lasciate com'erano:
 
 - [ ] **UDNR (1964):** Teatro Eliseo, Gino Ragno, sostegno di ambienti industriali.
-- [ ] **Edilnord (1963):** Renzo Rezzonico; Giovanni Ruggeri tra gli autori delle inchieste; la versione «liquidazione del padre e investitori lombardi e ticinesi», che la pagina Fininvest citata non contiene.
+- [ ] **Edilnord (1963):** Renzo Rezzonico (Wikipedia nomina solo il commercialista svizzero Carlo); la versione «liquidazione del padre e investitori lombardi e ticinesi», che la pagina Fininvest non contiene: ora è tra la documentazione mancante della scheda. Consulenza Giuffrida (1997) e accordo del 2007, solo Wikipedia: servono gli atti del processo Dell'Utri di primo grado.
 - [ ] **Paolo Rossi (1966):** sigla ORUR, FUAN «Caravella», studente di architettura, occupazione unitaria delle facoltà, dimissioni del rettore Papi.
 - [ ] **Elenchi P2 (1981):** due ministri in carica e una quarantina di parlamentari.
 - [ ] **Canepa (1945):** Giuliano colonnello dell'EVIS.
@@ -59,14 +68,14 @@ Affermazioni del lotto 1 senza riscontro nelle fonti aperte, lasciate com'erano:
 
 Affermazioni del lotto 2 senza riscontro nelle fonti aperte, lasciate com'erano:
 
-- [ ] **1915:** Giolitti convinto di ottenere «parecchio» dall'Austria; sostegno del Grande Oriente agli irredentisti. Le voci Treccani citate non sono state lette.
+- [x] **1915:** «parecchio» di Giolitti (lettera del 24 gennaio 1915, voce Treccani; nell'originale «molto») e sostegno del Grande Oriente all'intervento (sito del Grande Oriente; Novarino, Università di Torino, pp. 226-233) verificati e citati.
 - [ ] **Mattei (1962):** rimozione immediata dei relitti; relazione Savi del marzo 1963; sostegno all'FLN algerino; Cefis che orienta i gruppi pubblici verso intese con le multinazionali (le conferenze del 1972 parlano di multinazionali in generale).
 - [ ] **Svolta di Salerno (1944):** ruolo del diplomatico Aleksandr Bogomolov.
 - [ ] **Ciaccio Montalto (1983):** contatti con Chinnici e Falcone; riciclaggio tra Sicilia, Toscana e Milano; banche svizzere.
 - [ ] **Mario Amato (1980):** nomi dei condannati in via definitiva. La Rete degli archivi per non dimenticare dice solo che «gli autori e gli ideatori» sono stati «individuati e condannati».
 - [ ] **Avanguardia Nazionale (1960):** Michelini, Pisano, Campo e Perri fra i fondatori; ispirazione a Evola; legame dei manifesti «pro-cinesi» con Oltremare.
 - [ ] **Convegno Pollio (1965):** Giannettino Deacci presidente dell'istituto; Trinquier e Lacheroy. La cronologia Strano indica come presidenza del convegno Alagna, Nulli-Augusti e Magi Braschi.
-- [ ] **Gioia Tauro (1970):** distanza di circa trecento metri dalla stazione. Feriti discordanti: 54 per l'ordinanza Salvini, 77 per Wikipedia, 139 per la cronologia Strano.
+- [x] **Gioia Tauro (1970):** tolti i «trecento metri», mai trovati: l'elaborato Follieri, p. 79, e Wikipedia dicono circa 750.
 - [ ] **Salvo Lima (1992):** Arnaldo Valente presidente della sezione della Cassazione; «storico luogotenente» di Andreotti.
 - [ ] **Crisi della lira (1964):** fuga di capitali verso la Svizzera; nomi dei governi e dei ministri; pressioni della Commissione europea.
 - [x] **Priore (1999):** rogatorie internazionali citate su `SentenzaOrdinanzaPriore-Ustica-1999-Titolo1.pdf`, pp. 170-174; resta da verificare il contesto (guerra del Kosovo ed euro).
@@ -101,19 +110,129 @@ Punti notati nei lotti 5-10, lasciati com'erano perché la riscrittura riguardav
 
 - [x] **Alto Adige (1961):** corretto il riferimento all'elaborato di Bertoni, Bielli e altri commissari (che richiama le relazioni Boato e Bertoldi del 1992).
 - [x] **Calvi (1982):** corretta la formula assolutoria all'art. 530, comma 2, c.p.p. (Corte d'assise di Roma 2007, appello 2010, Cassazione 2011) con nota su documentazione mancante.
-- [ ] **Riconoscimento UGLE:** 1972 per la pagina del Grande Oriente, 1982 per la Relazione Anselmi (p. 11). Le due date sono già indicate nella scheda; la scheda su Palazzo Giustiniani (1944) e quella sulla GLRI (1993) usano solo il 1972.
+- [x] **Riconoscimento UGLE:** 1972 per la pagina del Grande Oriente, 1982 per la Relazione Anselmi (p. 11). La scheda del 1972 riporta le due date; quelle del 1944 e del 1993 non ne indicano nessuna.
 - [x] **Contrada (1992):** data di morte, 12 marzo 2026, verificata (presente anche nella voce Wikipedia già in `fonti`).
 - [x] **Acquisto di Palazzo Giustiniani (1911):** impostata `"data": "1911-02"`.
 
-### Fonti dell'archivio: cosa resta da verificare (aggiornato al 19 dicembre 2026)
+### Registro delle fonti: che cosa manca e dove si trova (aggiornato al 21 dicembre 2026)
+
+Si aggiorna **alla fine di ogni lotto**: regola in `.agents/rules/historiographical_and_repo_rules.md`, sezione 4.
+
+#### File ufficiali rimasti sul web
+
+- **Troppo grande per GitHub (limite 100 MB):** relazione di maggioranza sulla «Legge Truffa», Senato n. 2782-A, 5 marzo 1953, 144 MB: `https://www.parlamento.it/service/PDF/PDFServer/DF/366872.pdf` (citata p. 16).
+- **Il sito non li lascia scaricare in automatico** (aprirli con un browser):
+  - Quirinale, Statuto Albertino: `https://www.quirinale.it/allegati_statici/costituzione/Statutoalbertino.pdf`
+  - Quirinale, archivio storico, Scalfaro: `https://archivio.quirinale.it/aspr/presidente/oscar-luigi-scalfaro`
+  - Senato, interrogazione n. 4-01479 (2007) sulla Uno bianca: `https://senato.it/show-doc?id=254914&leg=15&tipodoc=Sindisp`. Il 21 dicembre 2026 la pagina risultava vuota.
+  - Senato, Commissione Antimafia, seduta del 9 gennaio 2013 sull'Addaura: `https://www.senato.it/show-doc?id=697248&leg=16&part=doc_dc&tipodoc=SommComm`
+  - CIA, intervista ad Angleton del 1976: `https://www.cia.gov/readingroom/docs/BORGHESE%2C%20JUNIO%20VALERIO_0040.pdf`
+- **Sentenze senza i nomi delle persone, da non salvare:**
+  - Avetrana, Cassazione n. 46566/2017, su un sito giuridico privato: `https://www.giurisprudenzapenale.com/wp-content/uploads/2017/11/cass-pen-2017-46566.pdf` (pp. 2-3 e 151)
+  - Erba, Cassazione n. 18064/2025, sul sito della Procura di Como: `https://procura-como.giustizia.it/resources/cms/documents/Sentenza_Cassazione__dopo_revisione_2025.pdf`
+- [ ] **Atti ufficiali in PDF citati dal web, di cui valutare la copia in `Documents/`:** Corte europea, Cestaro c. Italia (copia dell'Università di Cagliari); dossier CeSI n. 74 su Sigonella; opuscolo del Ministero dell'Interno su Barbara Rizzo; opuscolo della Protezione civile su Vermicino; Acta Apostolicae Sedis 1949; sentenza del Tribunale di Torino del 19 aprile 2011 legata a Cogne, oggi solo su `web.archive.org`: il PDF completo (211 pagine) si apre con gli indirizzi `web/2022id_/` e `web/2018id_/`, mentre quello precedente (`web/2020/`) rispondeva a volte con una pagina di errore. Il sito risponde in modo discontinuo.
+- **Peso di `Documents/`:** 546 MB. I file oltre 50 MB, per cui GitHub dà un avviso, sono la relazione Alessi (89 MB) e la relazione conclusiva Sindona (58 MB).
+
+#### Discordanze tra fonti
+
+La regola è riportare entrambe le versioni se il punto è fondamentale. Erano già nelle schede: morti del luglio 1948 (16 per De Gasperi, 15 per la cronologia della Camera), feriti di Italicus, Rapido 904 e Georgofili, distanza dello sparo a Ilaria Alpi, riapertura del caso Impastato, mandanti dell'attentato al Papa secondo i due documenti della Commissione Mitrokhin, riconoscimento inglese del Grande Oriente (1972 o 1982).
+
+- [x] **Controllo sistematico del 21 dicembre 2026 sulle 207 schede.** Metodo: confronto automatico di date e bilanci con le cronologie della Camera (20 legislature) e con il testo dei PDF di `Documents/`, poi lettura dei passi sospetti. Aggiunte le versioni taciute in 17 schede: Palazzo Barberini, Portella, Pisciotta, accordi SIFAR-CIA, Ciaculli, piazza Fontana, Pinelli, Gioia Tauro, inchiesta sul Golpe Borghese, piazza della Loggia, Ambrosoli, Bologna (2 schede), relazione P2, Gladio 1990, via Fauro, via Palestro.
+- [ ] **Limiti di quel controllo:** restano fuori le 5 scansioni senza testo e le schede per cui in `Documents/` c'è un solo atto. Date e numeri sono stati confrontati ovunque; le spiegazioni opposte (cause, autori) solo dove una lettura mirata le ha fatte emergere. Da riprendere a ogni lotto.
+- [ ] **Gioia Tauro (1970):** servono la sentenza del giudice istruttore di Palmi che proscioglie i ferrovieri (30 maggio 1974, solo Wikipedia) e quella della Corte d'assise di Palmi del 27 febbraio 2001 (oggi solo su Wikipedia, come il proscioglimento dei mandanti e l'esito per Lauro: reato prescritto nel 2006), per sciogliere bilancio e causa.
+- [ ] **Via Palestro (1993):** i sei morti della cronologia della Camera sono isolati; sentenza di Firenze e Antimafia ne contano cinque.
+- [ ] **Ambrosoli (1979):** serve la sentenza della Corte d'assise di Milano del 1986 per la data. L'Antimafia (XIV leg., Doc. XXIII n. 16, tomo II, p. 878) scrive 14 luglio.
+- [ ] **Bologna (1980):** l'esito dell'indagine della Procura sulla pista Kram non è negli atti in `Documents/`.
+- [ ] **Ustica (1980):** le schede riportano solo l'istruttoria del 1999. Mancano gli esiti del processo ai generali e delle cause civili: cercare le sentenze.
+
+Differenze secondarie, non riportate nelle schede:
+
+- [ ] **De Lorenzo al SIFAR:** 27 dicembre 1955 nella scheda, 28 dicembre nella relazione Alessi, p. 434.
+- [ ] **Addaura:** 21 giugno 1989 nella scheda, «20-21 giugno» nell'audizione antimafia del 26 marzo 2012, pp. 6 e 9.
+- [ ] **Elenchi P2:** 962 nomi per la relazione Anselmi; la relazione Teodori, p. 185, distingue 945 iscritti, 17 affiliandi e 18 sospesi. In un dibattito parlamentare si parla di 953 nomi.
+- [ ] **Bontate:** 23 aprile 1981 nella scheda, 25 aprile nella Commissione Stragi, tomo VI, p. 188.
+- [ ] **Pecorelli:** 20 marzo 1979 nella scheda, 21 marzo in un elaborato della Commissione Stragi, tomo I.
+- [ ] **Liggio:** la cronologia della Camera data l'ergastolo di Bari al 23 dicembre 1970, in contumacia; la scheda non lo dice.
+- [x] **G8:** riportati i quasi 600 feriti e oltre 200 arrestati della cronologia della Camera.
+- [ ] **Schedature FIAT:** 354.077 schede e sequestro del 5 agosto 1971 per lo studio dell'Università di Torino; Wikipedia scrive 345.000 e settembre 1970. La scheda segue lo studio.
+- [ ] **Neutralità del 1914:** 2 agosto per la cronologia della Camera, 3 agosto per la voce Treccani su Salandra.
+- [ ] **Sentenza Blair (Bolzaneto):** la sintesi della Camera la data 26 ottobre 2016, il Quaderno n. 14 della stessa Camera 26 ottobre 2017 (data giusta: refuso della prima).
+
+- [ ] **Battipaglia (1969):** la cronologia della Camera parla della chiusura del solo tabacchificio, Wikipedia anche dello zuccherificio; la scheda segue la seconda.
+- [ ] **Relazione Alessi:** comunicata alle Camere il 15 dicembre 1970 (frontespizio), stampata nel 1971. Le citazioni «Relazione Alessi (1971)» indicano l'anno di stampa; nel racconto va usato il 1970.
+
+- [ ] **Nucleo di Dalla Chiesa (1974):** il generale Bozzo (Commissione Stragi, vol. II, tomo II, p. 677) data la fine al luglio 1975 e la nascita al 22 o 23 maggio 1974; Wikipedia e Franceschini (Commissione Moro 2) indicano il 1976. La scheda riporta entrambe le date della fine. Serve l'ordine di scioglimento dell'Arma.
+- [ ] **Pizzolungo (1985):** per la cronologia della Camera Carlo Palermo «resta illeso», per il Ministero dell'Interno è ferito. La scheda segue il Ministero.
+- [ ] **Notte dei fuochi (1961):** la scheda diceva «37 cariche», numero mai trovato; Wikipedia dà 47 esplosioni in una voce, 42 tralicci e 350 ordigni in un'altra. Ora dice «decine». Serve un atto ufficiale (sentenza di Milano del 1964, relazioni Boato e Bertoldi del 1992).
+- [ ] **Trattativa (1992):** nel Doc. XXIII n. 16, tomo I, le pp. 378-390 sono l'intervento scritto dell'on. Garavini e le pp. 391-414 quello del sen. Lumia; solo le precedenti (da p. 329) sono le comunicazioni del presidente Pisanu. Non vanno citate come conclusioni della Commissione. Controllare la citazione di p. 395 nella scheda Salvo Lima.
+
+Refusi delle fonti, da non trattare come versioni: scioglimento di Ordine Nuovo al 17 novembre 1973 (cronologia della Camera), cioè prima della condanna del 21 da cui dipende; Scaglione all'8 maggio, Lima al 13 marzo, Sigonella «in provincia di Ragusa», Brusca al 21 maggio (cronologia della Camera o atti vari); Questura di Milano al 7 maggio 1973 (documento del centrosinistra Mitrokhin, p. 226).
+
+- [ ] **Rosa dei Venti (1973):** la cronologia della Camera data i primi arresti al 9 novembre; i mandati di cattura del 12, che danno la data alla scheda, vengono solo da Wikipedia. Serve un atto del Tribunale di Padova.
+- [ ] **Buscetta (1984):** l'inizio della collaborazione il 16 luglio è solo su Wikipedia; il primo verbale trovato negli atti è del 21 luglio.
+
+#### Emerso nella Fase 2: affermazioni senza riscontro ufficiale, lasciate nelle schede
+
+- [ ] **Livatino (1990):** speronamento dell'auto, origine di «giudice ragazzino», 13 anni a Benvenuto secondo altre ricostruzioni: solo Wikipedia.
+- [ ] **Alpi e Hrovatin (1994):** 26 anni a Hassan e quasi 17 di detenzione, solo Wikipedia; formula «per non aver commesso il fatto» (Perugia, 2016), solo stampa; nome del GIP Fanelli e parti mancanti nei nastri di Bosaso, senza riscontro. Servono la sentenza di revisione e le relazioni delle Commissioni rifiuti XVI e XVII. L'espressione «depistaggio di ampia portata», tolta dalla scheda, si trova solo sulla stampa. La relazione di maggioranza è ora in `Documents/` ma è una scansione: vanno lette le conclusioni.
+- [ ] **Impastato (1978):** condanne del 2001 e 2002, solo Wikipedia.
+- [ ] **Togliatti (1948):** pene di Pallante, solo Wikipedia (servono le sentenze della Corte d'assise e d'appello di Roma); 30 morti e 800 feriti, solo «Il Sole 24 Ore»; elenco delle città con vittime.
+- [ ] **Rosa dei Venti (1973):** scoperta a La Spezia tramite Porta Casucci, arresto di Spiazzi, assoluzione di Miceli (1978) e formula del 1984: solo Wikipedia. Servono le sentenze di Roma del 1978 e del 1984.
+- [ ] **Pilastro (1991):** arresto dei Santagata nel 1992 e ferimento di Roberto Savi nello scontro a fuoco, solo Wikipedia (la ferita di quella sera è anche nell'ordinanza del 24 gennaio 1995); armi usate, solo la mappa del Comune di Bologna, che è dinamica e va riletta con un browser. Servono la sentenza di assoluzione dei Santagata e quelle definitive sui Savi.
+- [ ] **Attentato al Papa (1981):** evasione dal carcere turco e omicidio İpekçi, da riscontrare negli atti. Le sentenze del 1981, 1986, 1987, 1988 e 1998 sono nell'archivio della Commissione Mitrokhin (doc. 189.1, 189.2, 190, 191 e 206).
+- [ ] **Prodi II (2007):** posizione dell'Italia dei Valori sull'indulto e missione in Afghanistan nel voto del 21 febbraio: da riscontrare nei resoconti del Senato.
+
+- [ ] **Battipaglia (1969):** numero dei feriti, seconda fabbrica, municipio incendiato e accordo finale, solo Wikipedia. Servono i resoconti della Camera dell'aprile 1969.
+- [ ] **Inchiesta Beolchini (1967):** la stima di 157.000 fascicoli è solo su Wikipedia; nel testo della relazione Alessi si trovano «150 mila» in un articolo riportato a p. 806 e «35 mila» eliminati per ordine di Tremelloni a p. 348. Serve la relazione Beolchini.
+- [ ] **Ambrosoli (1979):** dinamica del delitto, condanna di Sindona del 18 marzo 1986, minacce telefoniche e firma prevista per il 12 luglio, solo Wikipedia. Serve la sentenza della Corte d'assise di Milano.
+- [ ] **Achille Lauro (1985):** condanne del Tribunale di Genova (11 luglio 1986, confermate in appello il 23 maggio 1987) e colloquio tra Craxi e Reagan, solo Wikipedia. Servono le sentenze di Genova.
+- [ ] **Cogne (2002):** arresto, scarcerazione, tesi dell'accusa e della difesa e fine della pena nel 2018, solo Wikipedia.
+- [ ] **Garlasco (2007):** gradi di giudizio dal 2009 al 2014 e motivi dell'annullamento, solo Wikipedia: cercare la Cassazione del 2013 e del 2015.
+
+- [ ] **Piano Solo (1964):** contributo dell'ufficio REI alle liste degli arresti, senza riscontro e tolto dalla scheda (per la relazione Alessi, p. 1190, le liste vengono dalle rubriche del SIFAR); pressioni sui socialisti, solo inchiesta de «L'Espresso» riferita da Wikipedia; morti di Rocca e Manes, solo Wikipedia.
+- [ ] **Notte dei fuochi (1961):** processo di Milano, morte di Postal, stragi di Malga Sasso e Cima Vallona, sentenza di Firenze e assoluzioni in Austria, solo Wikipedia. Per Malga Sasso una parte degli storici parla di incidente e lo storico Speckner nega la responsabilità del BAS per Cima Vallona: valutare se dirlo nella scheda.
+- [ ] **Nucleo di Dalla Chiesa (1974):** scontro della cascina Spiotta, solo Wikipedia, che riferisce anche la condanna in primo grado di Lauro Azzolini a 6 anni (Alessandria, luglio 2026): cercare la sentenza.
+- [ ] **Verbano (1980):** dinamica, archivio e istruttoria del 1989, solo Wikipedia. Richiesta di archiviazione, rifiuto del giudice e perizie (2020-2021), solo Sky TG24 ed Ecoseven: l'esito non è stato trovato. Tolte la Banda della Magliana dal titolo e la categoria `mafia`, su decisione dell'utente: nessuna fonte aperta collega l'archivio alla banda.
+- [ ] **Operazione Underworld (1942):** ruolo di Lansky, solo Wikipedia e monografie non lette.
+- [ ] **Trattativa (1992):** «papello» e rapporto del 1993 sugli ufficiali del SISMI, solo Wikipedia. La Cassazione in `Documents/` è una scansione senza testo, letta a vista alle pp. 2-9 e 90-93.
+
+- [ ] **Schedature FIAT (1971):** nome Ceresa e data del 24 settembre 1970, senza riscontro nelle fonti aperte. Serve Guidetti Serra, «Le schedature Fiat» (1984).
+- [ ] **G8 (2001):** 82 feriti e 63 ricoverati alla Diaz, stima di trecentomila manifestanti, solo Wikipedia; nomi dei dirigenti condannati e totale di 25, solo «Il Fatto Quotidiano». La Cassazione n. 38085/2012 non è in `Documents/`.
+
+- [ ] **Brink's e Chichiarelli (1984):** sequestro della guardia giurata con la famiglia, legame del deposito con le banche di Sindona, catene, chiavi e schede lasciate sul posto, quartiere Talenti, solo Wikipedia (l'Antimafia, p. 884, riporta la definizione «banca sindoniana» come parole della rivendicazione). Data del borsello sul taxi: 14 aprile 1979 per l'Antimafia (p. 884), 21 marzo nell'audizione Macchia e su Wikipedia; la scheda scrive solo «1979». Tolta la frase sui «messaggi ricattatori» allo Stato: gli atti parlano di «oscuri messaggi» (elaborati 2001, p. 70).
+- [ ] **Italicus (1974):** ora, carrozza, composizione dell'ordigno, gesto di Sirotti e testo del volantino di Ordine Nero, solo Wikipedia; Moro fatto scendere dal treno, solo racconto della figlia Maria Fida riferito da Wikipedia.
+- [ ] **Accordi SIFAR-CIA (1956):** la firma di De Lorenzo non risulta dagli atti letti; la relazione su Gladio (p. 16) parla di approvazione comunicata da un rappresentante del SIFAR. La scheda dice che l'accordo è concluso dal servizio da lui diretto.
+- [ ] **Rapporto Pike (1976):** identificazione di Miceli da parte del «New York Times», solo Wikipedia. Le cifre vengono da una trascrizione del rapporto con i nomi cancellati; l'introduzione dell'edizione parla di 75 milioni dal 1948, compresi i 10 del 1972. Cercare la copia del Congresso.
+- [ ] **Spedizione dei Mille (1860-61):** partenza il 4 maggio per Treccani, notte tra il 5 e il 6 nella scheda. Garibaldi Gran Maestro nel 1864: eletto dall'assemblea di Firenze (21-24 maggio) per il sito del Grande Oriente, già a capo del Supremo Consiglio di Palermo per Treccani. Luogo dell'incontro con il re (Teano o Vairano), solo Wikipedia.
+
+#### Altre lacune segnalate in passato e mai annotate
+
+Ricavate dai resoconti del 19 e 20 dicembre 2026: prima di lavorarci, controllare se la scheda è già stata aggiornata.
+
+- [ ] **Libri citati ma non letti**, di cui servono le pagine: Di Bernardo, Campbell, Newark, Scarpellini, Calia-Oddo.
+- [ ] **Operazione Underworld:** fondo Dewey dell'Università di Rochester, non raggiunto.
+- [ ] **Borghese (1949):** giorno della condanna, 12 o 17 febbraio secondo le fonti.
+- [ ] **Ferraro (1995):** particolari del ritrovamento e delle indagini, in gran parte da Strano Network e Wikipedia.
+- [ ] **Chichiarelli (1984):** data esatta dell'omicidio: 28 settembre per la Commissione Stragi (elaborato De Luca, p. 189) e l'Antimafia (p. 885), 27 per Strano Network. Serve la sentenza della Corte d'assise di Perugia sul delitto Pecorelli.
+- [ ] **Seconda guerra di mafia:** stima di 400-1.000 morti senza fonte ufficiale.
+- [ ] **Testi integrali mai trovati:** sentenze su Pizzolungo (Galatolo, 2023), Rostagno (2020), Ruby (n. 22526/2015); decisione del GIP su Alpi del 4 ottobre 2019.
+
+#### Documenti già in `Documents/` e non ancora sfruttati
+
+- Sentenza di Palermo sui delitti politici (1995), parti 2-5: utile per Mattarella, La Torre, Reina e per la struttura di Cosa nostra.
+- Sentenza-ordinanza Priore su Ustica, capi 2-6, titoli 2a e 2b, posizioni singole: MiG di Castelsilano, inquinamenti, morti sospette, contesto internazionale.
+- Relazione di minoranza Teodori sulla P2, pp. 28-30: Rosa dei Venti, testimonianza di Spiazzi e «organismo segretissimo» del SID ammesso da Miceli (interrogatorio del 14 dicembre 1977).
+- Elaborato Bertoni, Bielli e altri, pp. 181-184: struttura di sicurezza legata alla NATO e fine dell'inchiesta padovana.
+
+### Fonti dell'archivio: cosa resta da verificare (aggiornato al 21 dicembre 2026)
 
 **Obiettivo:** ogni fatto poggia su un atto o un archivio ufficiale. La stampa privata resta solo dove non c'è altro, attribuita nel testo. Procedimento e regole sono in `.agents/skills/democr_history/SKILL.md`, sezione «Fonti».
 
 #### A che punto siamo
 
 - Revisione del 20 dicembre 2026: le pagine citate sono state confrontate in automatico con il testo dei PDF (nomi e numeri della frase), aprendo quelle sospette. Restano da controllare a occhio le circa 25 citazioni di scansioni senza testo leggibile: Rapporto Nester, Maxiprocesso, Capaci e via D'Amelio, stragi del 1993 (Cassazione e stralcio di Firenze), due atti del Comitato processi in tv.
-- Quattro schede hanno solo fonti enciclopediche: Memorandum di Londra (1954), Commissione interprovinciale (1975), Semerari (1982), Buscetta (1984).
-- 207 eventi, 92 documenti in `Documents/`, compresi gli atti ufficiali in PDF che prima erano citati dal web. Restano sul web quelli che il sito non lascia scaricare (Quirinale, due pagine del Senato), la relazione sulla «Legge Truffa» (144 MB, oltre il limite di GitHub) e la sentenza su Erba (chiede di omettere le generalità). Ultimi controlli: 0 errori di forma, 0 link rotti. Alcuni indirizzi non sono verificabili in automatico: Quirinale, Marina degli Stati Uniti e le sentenze su `italgiure.giustizia.it`, aperte e lette a mano (il sito non invia la catena completa dei certificati).
+- Tre schede hanno solo fonti enciclopediche: Memorandum di Londra (1954), Commissione interprovinciale (1975), Semerari (1982).
+- 207 eventi, 93 documenti in `Documents/`, compresi gli atti ufficiali in PDF che prima erano citati dal web. Restano sul web quelli che il sito non lascia scaricare (Quirinale, due pagine del Senato), la relazione sulla «Legge Truffa» (144 MB, oltre il limite di GitHub) e la sentenza su Erba (chiede di omettere le generalità). Ultimi controlli: 0 errori di forma, 0 link rotti. Alcuni indirizzi non sono verificabili in automatico: Quirinale, Marina degli Stati Uniti e le sentenze su `italgiure.giustizia.it`, aperte e lette a mano (il sito non invia la catena completa dei certificati).
 - Priorità 1, 2, 3 e 4 esaminate tutte. Le voci senza spunta sono quelle in cui manca ancora un atto ufficiale: accanto è scritto dove si è già cercato. Le schede corrispondenti si chiudono con un capoverso «Documentazione mancante»: quando si trova l'atto, aggiornare la scheda e togliere il capoverso.
 - 8 schede citano ancora giornali, agenzie o siti giuridici privati, quasi sempre accanto a fonti ufficiali: Togliatti, Graziani, Baracca, Rostagno (solo per il 2014), Diaz, Cogne, Avetrana e Banca Rasini (testo della Cassazione del 2014).
 - L'ultima revisione (priorità 4, attentato al treno Torino-Roma, Banca Rasini) va riletta con `git diff -- data` prima del commit.
@@ -148,7 +267,7 @@ Punti notati nei lotti 5-10, lasciati com'erano perché la riscrittura riguardav
 - [x] Peteano (volume della Pontificia Academia Mariana Internationalis)
 - [x] Sequestro Cirillo: la pagina riporta il testo integrale della sentenza della Corte d'assise di Roma del 29 luglio 1985, ora indicata nel nome della fonte
 - [x] Contrada e «Trattativa» (HUDOC e Sentenze Web)
-- [ ] Casi di cronaca: chiusi Erba (Cassazione n. 18064/2025), Garlasco e Yara. Per Cogne la condanna irrevocabile è in una sentenza del Tribunale di Torino, ma i sedici anni solo su un sito giuridico privato. Per Avetrana la Cassazione n. 10425/2022 ricorda la condanna di Sabrina Misseri, ma gli ergastoli e Cosima Serrano solo su un sito giuridico privato
+- [ ] Casi di cronaca: chiusi Erba (Cassazione n. 18064/2025), Garlasco e Yara. Per Cogne i 30 anni del primo grado e la condanna irrevocabile sono in una sentenza del Tribunale di Torino (pp. 4, 9 e 136), ma i sedici anni solo su un sito giuridico privato. Per Avetrana la Cassazione n. 46566/2017 conferma ergastoli e pene, ma con le sole iniziali e su un sito giuridico privato; la n. 10425/2022 nomina solo Sabrina Misseri. Cercare le copie ufficiali
 - [x] Liste P2: Filodiritto sostituito con un articolo della Protezione civile sulla diretta di Vermicino
 
 #### Priorità 3: versioni discordanti da sciogliere
