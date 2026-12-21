@@ -60,7 +60,7 @@ Affermazioni del pilota senza riscontro nelle fonti aperte, lasciate com'erano:
 Affermazioni del lotto 1 senza riscontro nelle fonti aperte, lasciate com'erano:
 
 - [ ] **UDNR (1964):** Teatro Eliseo, Gino Ragno, sostegno di ambienti industriali.
-- [ ] **Edilnord (1963):** Renzo Rezzonico (Wikipedia nomina solo il commercialista svizzero Carlo); la versione «liquidazione del padre e investitori lombardi e ticinesi», che la pagina Fininvest non contiene: ora è tra la documentazione mancante della scheda. Consulenza Giuffrida (1997) e accordo del 2007, solo Wikipedia: servono gli atti del processo Dell'Utri di primo grado.
+- [ ] **Edilnord (1963):** serve l'atto costitutivo (Camera di commercio di Milano) per sapere chi rappresentava la finanziaria di Lugano: Carlo Rezzonico per Wikipedia, Renzo per altri siti. Per il «Fatto Quotidiano» (3 febbraio 2010) Renzo rappresenta la finanziaria della seconda Edilnord, del 1968. La scheda riporta tutto questo. La versione «liquidazione del padre e investitori lombardi e ticinesi» è tra la documentazione mancante. Consulenza Giuffrida (1997) e accordo del 2007, solo Wikipedia: servono gli atti del processo Dell'Utri di primo grado.
 - [ ] **Paolo Rossi (1966):** sigla ORUR, FUAN «Caravella», studente di architettura, occupazione unitaria delle facoltà, dimissioni del rettore Papi.
 - [ ] **Elenchi P2 (1981):** due ministri in carica e una quarantina di parlamentari.
 - [ ] **Canepa (1945):** Giuliano colonnello dell'EVIS.
@@ -74,9 +74,9 @@ Affermazioni del lotto 2 senza riscontro nelle fonti aperte, lasciate com'erano:
 - [ ] **Ciaccio Montalto (1983):** contatti con Chinnici e Falcone; riciclaggio tra Sicilia, Toscana e Milano; banche svizzere.
 - [ ] **Mario Amato (1980):** nomi dei condannati in via definitiva. La Rete degli archivi per non dimenticare dice solo che «gli autori e gli ideatori» sono stati «individuati e condannati».
 - [ ] **Avanguardia Nazionale (1960):** Michelini, Pisano, Campo e Perri fra i fondatori; ispirazione a Evola; legame dei manifesti «pro-cinesi» con Oltremare.
-- [ ] **Convegno Pollio (1965):** Giannettino Deacci presidente dell'istituto; Trinquier e Lacheroy. La cronologia Strano indica come presidenza del convegno Alagna, Nulli-Augusti e Magi Braschi.
+- [ ] **Convegno Pollio (1965), lotto successivo:** Giannettino Deacci presidente dell'istituto; Trinquier e Lacheroy. La cronologia Strano indica come presidenza del convegno Alagna, Nulli-Augusti e Magi Braschi.
 - [x] **Gioia Tauro (1970):** tolti i «trecento metri», mai trovati: l'elaborato Follieri, p. 79, e Wikipedia dicono circa 750.
-- [ ] **Salvo Lima (1992):** Arnaldo Valente presidente della sezione della Cassazione; «storico luogotenente» di Andreotti.
+- [ ] **Salvo Lima (1992):** servono la sentenza della Corte d'assise di Palermo del luglio 1998 e quelle d'appello (29 marzo 2000 e 10 maggio 2002): numero degli ergastoli e pene dei collaboratori vengono solo da Wikipedia. Da ricontrollare la posizione finale di Geraci e Michelangelo La Barbera, confermati nel 2002 e non ricorrenti nel 2003. Tolto Antonino Gioè dal commando: non è nella Cassazione del 2003 (pagine lette: 1-6 e 19-23), né nella sentenza di Firenze, p. 897, né nella voce Wikipedia su Lima.
 - [ ] **Crisi della lira (1964):** fuga di capitali verso la Svizzera; nomi dei governi e dei ministri; pressioni della Commissione europea.
 - [x] **Priore (1999):** rogatorie internazionali citate su `SentenzaOrdinanzaPriore-Ustica-1999-Titolo1.pdf`, pp. 170-174; resta da verificare il contesto (guerra del Kosovo ed euro).
 - [ ] **Occorsio (1976):** Delle Chiaie e l'Operazione Condor.
@@ -84,27 +84,27 @@ Affermazioni del lotto 2 senza riscontro nelle fonti aperte, lasciate com'erano:
 
 Affermazioni del lotto 3 senza riscontro nelle fonti aperte, lasciate com'erano:
 
-- [ ] **Gigliotti (1960):** pastore protestante, date di nascita e morte, dignitario del Rito scozzese; ascesa di Gelli favorita dalla sua rete (attribuita a Di Bernardo, libri non letti); valore politico anticomunista attribuito alla Relazione Anselmi, p. 11. La relazione chiama Cortini «allora Gran Maestro», Wikipedia elenca Giorgio Tron dal 29 maggio 1960.
-- [ ] **Castellano (1944):** la frase sulla «vecchia e rispettata mafia». Gli atti della Commissione Antimafia (VI leg.) riproducono del rapporto Nester solo le pp. 1121-1122 (allegato n. 1 alla relazione Niccolai, fotocopia dal «Borghese» del 1972), e lì la frase non c'è; non c'è neppure nella relazione Niccolai. Il dispaccio n. 405 prosegue oltre la p. 1122 («Together…»): il seguito è negli archivi del Dipartimento di Stato (fascicolo 865.01/11-2744). Trovata la fonte, citarla con la pagina.
+- [ ] **Gigliotti (1960):** pastore protestante, date 1896-1975, dignitario del Rito scozzese: nessun riscontro trovato (cercato in rete; la voce Wikipedia italiana non esiste), detto nella scheda. Tolte le tesi attribuite ai libri di Di Bernardo, mai letti. La relazione Anselmi chiama Cortini «allora Gran Maestro», Wikipedia elenca Giorgio Tron dal 29 maggio 1960: la scheda riporta le due versioni.
+- [ ] **Castellano (1944):** la frase sulla «vecchia e rispettata mafia» viene da un altro dispaccio di Nester, del gennaio 1945 secondo la cronologia Strano; la voce inglese di Wikipedia rinvia a Finkelstein, p. 120. La scheda lo dice, ma il testo del dispaccio non è stato letto: cercarlo negli archivi del Dipartimento di Stato. Anche il dispaccio n. 405 prosegue oltre la p. 1122 riprodotta dall'Antimafia («Together…», fascicolo 865.01/11-2744).
 - [ ] **Gladio (1990):** autorizzazione a Casson nel luglio 1990 e Forte Braschi; data del 22 novembre 1990 per la risoluzione del Parlamento europeo (la risoluzione esiste); Allied Clandestine Committee.
 - [ ] **Giuliano (1950):** casa dell'avvocato Gregorio De Maria; uccisione «nel sonno».
-- [ ] **Grecia (1968):** fine del viaggio il 21 aprile; Oltremare tra gli organizzatori; Graziani e Giannettini tra i partecipanti; piano Prometheus «della NATO»; contatti di Plevris con Ordine Nuovo. La cronologia Strano parla di 52 partecipanti e di un viaggio nato dalla collaborazione tra SID e KYP.
+- [ ] **Grecia (1968), lotto successivo:** nessun atto nomina Graziani o Giannettini fra i partecipanti. Passi già trovati: elaborato Bertoni, Bielli e altri (Doc. XXIII n. 64, vol. I, tomo II), p. 213, indica come guide Rauti, Delle Chiaie e Facchinetti; Delle Chiaie nega di esserci andato e mostra la lista d'imbarco (Commissione Stragi, vol. II, tomo II, p. 455 del PDF); ordinanza Salvini, p. 231, nomina Merlino, Tilgher e Guido Paglia. Da verificare anche fine del viaggio il 21 aprile, Oltremare tra gli organizzatori (agenzia di Giorgio Torchia: tomo IV, p. 122), piano Prometheus «della NATO», contatti di Plevris con Ordine Nuovo. La cronologia Strano parla di 52 partecipanti e di un viaggio nato dalla collaborazione tra SID e KYP.
 - [ ] **Elezioni del 1948:** direttive NSC 4-A e NSC 1/3. Il sito del Ministero dell'Interno blocca la lettura automatica.
 - [ ] **OSS (1945):** reti di Angleton; data del 18 settembre 1947 per la CIA.
-- [ ] **Palme (1957):** presenza di Trafficante, Badalamenti e Buscetta (Wikipedia elenca altri nomi e dà Greco solo come presenza sospetta).
 - [ ] **Carnevale (1955):** Francesca Serio «prima donna» parte civile in un processo di mafia; il cognome dell'avvocato è «Sorgi» per Wikipedia e «Sorci» negli atti del convegno.
 - [ ] **CPM (1969):** confluenza del «Superclan» in Hyperion «nel 1977» (Wikipedia data al 1977 la scuola, non la confluenza).
 
 Affermazioni del lotto 4 senza riscontro nelle fonti aperte, lasciate com'erano:
 
-- [ ] **Boris Giuliano (1979):** Quantico (Wikipedia dice «FBI National Academy»); raffinerie di Carini; covo di via Marchese Ugo (Wikipedia cita un appartamento in via Pecori Giraldi).
+- [ ] **Hotel delle Palme (1957), lotto successivo:** Trafficante, Badalamenti e Buscetta all'hotel non sono attestati. Wikipedia elenca altri nomi e dà Greco solo come presenza sospetta. Elenchi ufficiali: relazione Carraro, pp. 249, 329 e 466; Antimafia XIII leg., Doc. XXIII n. 50, pp. 19-20 (dove Buscetta colloca l'incontro al ristorante Spanò e nega che si parlasse di droga); Antimafia XIV leg., tomo II, p. 501.
+- [ ] **Boris Giuliano (1979), lotto successivo:** il covo è in via Pecori Giraldi n. 56 per l'Antimafia (XIV leg., Doc. XXIII n. 16, tomo II, pp. 684-685); via Marchese Ugo non compare in nessun PDF. Sulle banche di Sindona: relazione Matteoli-Florino, p. 47. Da verificare Quantico (Wikipedia dice «FBI National Academy») e le raffinerie di Carini.
 - [ ] **Demagnetize (1952):** missione di William Colby a Roma nel 1953; impegno del generale Broccoli del 14 maggio 1952 (cronologia Strano, non riletta); «Paix et Liberté» come modello.
 - [ ] **Golpe Borghese (1970):** circa 180 mitra MAB 38 sottratti (Wikipedia non dà il numero).
 - [ ] **Verbano (1980):** contenuto dell'archivio (Wikipedia parla di circa 900 nomi di attivisti di estrema destra, non di trafficanti d'armi né della Banda della Magliana); rientro da scuola.
-- [ ] **Porzûs (1945):** «Gruppi Tricoloristi», assenti a p. 84 dell'elaborato.
+- [ ] **Porzûs (1945):** «Gruppi Tricoloristi» solo nella cronologia Strano del 1945, assenti in tutti i PDF: tolti dal titolo e attribuiti nel testo. Le sentenze di Lucca (1952), Firenze (1954), Cassazione (1957) e Perugia (1960) sono note solo da Wikipedia: servono gli atti. Vittime: 17 per Wikipedia, 19 per la cronologia Strano.
 - [x] **Mattarella (1980):** formula «per non averli commessi» (art. 530 c.p.p.) verificata su `CorteAssisePalermo-DelittiPolitici-1995-Parte6.pdf`, pp. 400 e 405 e citata nella scheda.
 - [ ] **Italia nel 1942:** nascita nel 1942 del Partito d'Azione e della DC.
-- [ ] **Pecorelli (1979):** accuse verso i NAR per l'esecuzione (la sentenza parla di Carminati, legato alla destra eversiva e alla Banda della Magliana).
+- [x] **Pecorelli (1979):** l'accusa sui NAR è attribuita al collaboratore Maurizio Abbatino (Cassazione 2003, p. 4); aggiunto il primo grado del 24 settembre 1999. La Barbera è Michelangelo (pp. 6 e 12): «Angelo» a p. 1 e «Gioacchino» alle pp. 10 e 14 sono refusi della sentenza.
 
 Punti notati nei lotti 5-10, lasciati com'erano perché la riscrittura riguardava solo la forma:
 
@@ -130,6 +130,7 @@ Si aggiorna **alla fine di ogni lotto**: regola in `.agents/rules/historiographi
 - **Sentenze senza i nomi delle persone, da non salvare:**
   - Avetrana, Cassazione n. 46566/2017, su un sito giuridico privato: `https://www.giurisprudenzapenale.com/wp-content/uploads/2017/11/cass-pen-2017-46566.pdf` (pp. 2-3 e 151)
   - Erba, Cassazione n. 18064/2025, sul sito della Procura di Como: `https://procura-como.giustizia.it/resources/cms/documents/Sentenza_Cassazione__dopo_revisione_2025.pdf`
+- **Atti su Ustica con dati personali di privati (indirizzi, codici fiscali, date di nascita), da non salvare**, su `https://www.stragi80.it/documenti/`: sentenza d'appello del 15 dicembre 2005 (`processo/appello/motiviappello.pdf`, scarto 2), Tribunale di Palermo del 10 settembre 2011 (`civile/palermo11.pdf`), Cassazione civile n. 1871/2013 (`civile/cassazione13.pdf`), richiesta di archiviazione del 2024 (`pm-2024/Amelio-arc01.pdf`), ordinanza del GIP del 2 ottobre 2026 (`pm-2024/revocaarchi26.pdf`).
 - [ ] **Atti ufficiali in PDF citati dal web, di cui valutare la copia in `Documents/`:** Corte europea, Cestaro c. Italia (copia dell'Università di Cagliari); dossier CeSI n. 74 su Sigonella; opuscolo del Ministero dell'Interno su Barbara Rizzo; opuscolo della Protezione civile su Vermicino; Acta Apostolicae Sedis 1949; sentenza del Tribunale di Torino del 19 aprile 2011 legata a Cogne, oggi solo su `web.archive.org`: il PDF completo (211 pagine) si apre con gli indirizzi `web/2022id_/` e `web/2018id_/`, mentre quello precedente (`web/2020/`) rispondeva a volte con una pagina di errore. Il sito risponde in modo discontinuo.
 - **Peso di `Documents/`:** 546 MB. I file oltre 50 MB, per cui GitHub dà un avviso, sono la relazione Alessi (89 MB) e la relazione conclusiva Sindona (58 MB).
 
@@ -143,7 +144,8 @@ La regola è riportare entrambe le versioni se il punto è fondamentale. Erano g
 - [ ] **Via Palestro (1993):** i sei morti della cronologia della Camera sono isolati; sentenza di Firenze e Antimafia ne contano cinque.
 - [ ] **Ambrosoli (1979):** serve la sentenza della Corte d'assise di Milano del 1986 per la data. L'Antimafia (XIV leg., Doc. XXIII n. 16, tomo II, p. 878) scrive 14 luglio.
 - [ ] **Bologna (1980):** l'esito dell'indagine della Procura sulla pista Kram non è negli atti in `Documents/`.
-- [ ] **Ustica (1980):** le schede riportano solo l'istruttoria del 1999. Mancano gli esiti del processo ai generali e delle cause civili: cercare le sentenze.
+- [x] **Ustica (1980 e 1999):** aggiunti i tre gradi del processo ai generali (2004, 2005, 2007), le cause civili e l'inchiesta riaperta. Giudici penali e civili divergono sulla causa: la scheda del 1980 riporta entrambe le versioni.
+- [ ] **Ustica, inchiesta in corso:** il GIP di Roma ha restituito gli atti al pubblico ministero il 2 ottobre 2026. Ricontrollare l'esito. Le sentenze d'appello di Palermo del 2015 e del 2019 e quella di Cassazione del 2018 su Itavia sono note solo dalla cronologia di stragi80.it.
 
 Differenze secondarie, non riportate nelle schede:
 
@@ -164,7 +166,7 @@ Differenze secondarie, non riportate nelle schede:
 - [ ] **Nucleo di Dalla Chiesa (1974):** il generale Bozzo (Commissione Stragi, vol. II, tomo II, p. 677) data la fine al luglio 1975 e la nascita al 22 o 23 maggio 1974; Wikipedia e Franceschini (Commissione Moro 2) indicano il 1976. La scheda riporta entrambe le date della fine. Serve l'ordine di scioglimento dell'Arma.
 - [ ] **Pizzolungo (1985):** per la cronologia della Camera Carlo Palermo «resta illeso», per il Ministero dell'Interno è ferito. La scheda segue il Ministero.
 - [ ] **Notte dei fuochi (1961):** la scheda diceva «37 cariche», numero mai trovato; Wikipedia dà 47 esplosioni in una voce, 42 tralicci e 350 ordigni in un'altra. Ora dice «decine». Serve un atto ufficiale (sentenza di Milano del 1964, relazioni Boato e Bertoldi del 1992).
-- [ ] **Trattativa (1992):** nel Doc. XXIII n. 16, tomo I, le pp. 378-390 sono l'intervento scritto dell'on. Garavini e le pp. 391-414 quello del sen. Lumia; solo le precedenti (da p. 329) sono le comunicazioni del presidente Pisanu. Non vanno citate come conclusioni della Commissione. Controllare la citazione di p. 395 nella scheda Salvo Lima.
+- [x] **Trattativa (1992):** nel Doc. XXIII n. 16, tomo I, le pp. 378-390 sono l'intervento scritto dell'on. Garavini e le pp. 391-414 quello del sen. Lumia; solo le precedenti (da p. 329) sono le comunicazioni del presidente Pisanu. Non vanno citate come conclusioni della Commissione. Nella scheda Salvo Lima p. 395 è ora attribuita al senatore; tolta p. 335, che riguarda l'attentato all'Addaura.
 
 Refusi delle fonti, da non trattare come versioni: scioglimento di Ordine Nuovo al 17 novembre 1973 (cronologia della Camera), cioè prima della condanna del 21 da cui dipende; Scaglione all'8 maggio, Lima al 13 marzo, Sigonella «in provincia di Ragusa», Brusca al 21 maggio (cronologia della Camera o atti vari); Questura di Milano al 7 maggio 1973 (documento del centrosinistra Mitrokhin, p. 226).
 
@@ -209,7 +211,7 @@ Refusi delle fonti, da non trattare come versioni: scioglimento di Ordine Nuovo 
 
 Ricavate dai resoconti del 19 e 20 dicembre 2026: prima di lavorarci, controllare se la scheda è già stata aggiornata.
 
-- [ ] **Libri citati ma non letti**, di cui servono le pagine: Di Bernardo, Campbell, Newark, Scarpellini, Calia-Oddo.
+- [ ] **Libri citati ma non letti**, di cui servono le pagine: Di Bernardo (tolto dalla scheda Gigliotti, ancora nella scheda del riconoscimento inglese del 1972), Campbell, Newark, Scarpellini, Calia-Oddo.
 - [ ] **Operazione Underworld:** fondo Dewey dell'Università di Rochester, non raggiunto.
 - [ ] **Borghese (1949):** giorno della condanna, 12 o 17 febbraio secondo le fonti.
 - [ ] **Ferraro (1995):** particolari del ritrovamento e delle indagini, in gran parte da Strano Network e Wikipedia.
@@ -232,7 +234,7 @@ Ricavate dai resoconti del 19 e 20 dicembre 2026: prima di lavorarci, controllar
 
 - Revisione del 20 dicembre 2026: le pagine citate sono state confrontate in automatico con il testo dei PDF (nomi e numeri della frase), aprendo quelle sospette. Restano da controllare a occhio le circa 25 citazioni di scansioni senza testo leggibile: Rapporto Nester, Maxiprocesso, Capaci e via D'Amelio, stragi del 1993 (Cassazione e stralcio di Firenze), due atti del Comitato processi in tv.
 - Tre schede hanno solo fonti enciclopediche: Memorandum di Londra (1954), Commissione interprovinciale (1975), Semerari (1982).
-- 207 eventi, 93 documenti in `Documents/`, compresi gli atti ufficiali in PDF che prima erano citati dal web. Restano sul web quelli che il sito non lascia scaricare (Quirinale, due pagine del Senato), la relazione sulla «Legge Truffa» (144 MB, oltre il limite di GitHub) e la sentenza su Erba (chiede di omettere le generalità). Ultimi controlli: 0 errori di forma, 0 link rotti. Alcuni indirizzi non sono verificabili in automatico: Quirinale, Marina degli Stati Uniti e le sentenze su `italgiure.giustizia.it`, aperte e lette a mano (il sito non invia la catena completa dei certificati).
+- 207 eventi, 96 documenti in `Documents/`, compresi gli atti ufficiali in PDF che prima erano citati dal web. Restano sul web quelli che il sito non lascia scaricare (Quirinale, due pagine del Senato), la relazione sulla «Legge Truffa» (144 MB, oltre il limite di GitHub) e la sentenza su Erba (chiede di omettere le generalità). Ultimi controlli: 0 errori di forma, 0 link rotti. Alcuni indirizzi non sono verificabili in automatico: Quirinale, Marina degli Stati Uniti e le sentenze su `italgiure.giustizia.it`, aperte e lette a mano (il sito non invia la catena completa dei certificati).
 - Priorità 1, 2, 3 e 4 esaminate tutte. Le voci senza spunta sono quelle in cui manca ancora un atto ufficiale: accanto è scritto dove si è già cercato. Le schede corrispondenti si chiudono con un capoverso «Documentazione mancante»: quando si trova l'atto, aggiornare la scheda e togliere il capoverso.
 - 8 schede citano ancora giornali, agenzie o siti giuridici privati, quasi sempre accanto a fonti ufficiali: Togliatti, Graziani, Baracca, Rostagno (solo per il 2014), Diaz, Cogne, Avetrana e Banca Rasini (testo della Cassazione del 2014).
 - L'ultima revisione (priorità 4, attentato al treno Torino-Roma, Banca Rasini) va riletta con `git diff -- data` prima del commit.
