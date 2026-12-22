@@ -4,6 +4,16 @@
 
 ### Curiosità del giorno dalla cartella /funfacts da affiancare a «Oggi nella storia»
 
+### Gioco «L'impiccato» (aggiunto il 22 dicembre 2026)
+
+Le persone del gioco sono generate da `.agents/skills/democr_history/scripts/update_hangman_people.py`: lo script legge i link `[[...]]` dell'archivio, chiede a Wikipedia dove portano (così unisce gli alias, per esempio «Salvatore Riina» e «Totò Riina») e a Wikidata chi è una persona, poi scrive in `OpenChronichles.html`, tra i marcatori «INIZIO/FINE ELENCO GENERATO», le persone citate in almeno due schede (oggi 100 su 165). Il gioco ricalcola i primi 50 a ogni caricamento.
+
+- [ ] Dopo ogni lotto di schede nuove rilanciare `update_hangman_people.py --scrivi`: le persone che entrano nell'archivio senza un link `[[...]]`, o con un link a una voce inesistente, non vengono riconosciute.
+- [ ] Gli alias presi da Wikidata comprendono soprannomi ed epiteti («La Belva», «Il Duce», «Re Soldato»): contano per la classifica e si oscurano. Finora non falsano i conteggi, ma vanno controllati nella classifica stampata dallo script.
+- [ ] Il cognome si oscura ovunque compaia, anche quando indica altro: «Borghese» copre anche il settimanale *Il Borghese*, «Giuliano» anche Boris Giuliano, «Madonia» sia Antonino sia Francesco. Il gioco così nasconde troppo, mai troppo poco.
+- [ ] Guido Salvini è 3° perché la sua ordinanza del 1995 è citata come fonte in molte schede, non come protagonista. Valutare se escluderlo o se contare solo le schede in cui è il soggetto.
+- [ ] Possibile automazione: un passo settimanale nel workflow dei link che lanci lo script e segnali se l'elenco nel gioco non è aggiornato.
+
 ### Schede più chiare (aggiornato al 21 dicembre 2026)
 
 **Fase 2 (schede frammentate segnalate da `check_style.py`; da 40 a 0 segnalazioni):**

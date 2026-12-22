@@ -1653,15 +1653,15 @@
       border-top: 1px solid var(--line);
     }
     .game-current {
-      margin: 6px 0 10px;
+      margin: 10px 0 14px;
       font-weight: 600;
       letter-spacing: -0.015em;
-      line-height: 1.25;
+      line-height: 1.3;
       color: var(--ink);
     }
 
     .game-result {
-      margin: 6px 0 8px;
+      margin: 0 0 10px;
       font-size: 26px;
       font-weight: 600;
       letter-spacing: -0.02em;
@@ -1675,6 +1675,7 @@
     }
 
     .game-score {
+      margin: 0;
       color: var(--muted);
       font-size: 11px;
       font-weight: 500;
@@ -1764,6 +1765,14 @@
       line-height: 1.35;
     }
 
+    /* Nel gioco giorno e mese contano quanto l'anno: stesso colore, peso appena inferiore */
+    .game-card .date {
+      margin-left: 2px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
     .game-tag {
       display: block;
       margin-bottom: 4px;
@@ -1798,8 +1807,15 @@
     }
 
     .game-choice {
+      gap: 8px;
+      border-style: solid;
       border-color: var(--ink);
       color: var(--ink);
+    }
+
+    /* Fine partita: un filo scuro in cima al pannello, senza colori nuovi */
+    .game-panel.is-over {
+      border-top: 3px solid var(--ink);
     }
 
     .game-slot:focus-visible {
@@ -1880,12 +1896,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding: 18px max(24px, calc((100% - 1120px) / 2));
+      padding: 22px max(24px, calc((100% - 1120px) / 2)) 20px;
       border-bottom: 1px solid var(--line);
     }
 
     .game-dialog .game-subtitle {
-      margin: 4px 0 0;
+      margin: 6px 0 0;
       color: var(--ink-secondary);
       font-size: 14px;
       line-height: 1.4;
@@ -1913,7 +1929,7 @@
     .game-dialog .game-panel {
       position: sticky;
       top: 0;
-      padding: 22px;
+      padding: 24px;
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -1921,8 +1937,8 @@
 
     .game-dialog .game-panel .game-score {
       display: block;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--line);
     }
 
@@ -1931,7 +1947,7 @@
     }
 
     .game-dialog .game-panel .cat-chips {
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     @media (max-width: 850px) {
@@ -1943,10 +1959,16 @@
 
       .game-dialog .game-panel {
         z-index: 2;
-        padding: 14px 16px;
+        padding: 16px 18px;
+      }
+
+      .game-dialog .game-panel .game-score {
+        margin-bottom: 12px;
+        padding-bottom: 10px;
       }
 
       .game-dialog .game-current {
+        margin: 8px 0 10px;
         font-size: 17px;
       }
     }
@@ -1964,16 +1986,29 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      margin: 0 -16px 12px;
-      padding: 12px 16px;
+      margin: 0 -16px 14px;
+      padding: 14px 16px 16px;
       background: var(--panel);
       border-bottom: 1px solid var(--line);
+    }
+
+    #tab-game .game-panel.is-over {
+      border-top: 3px solid var(--ink);
+    }
+
+    #tab-game .game-panel.is-over .game-score {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    #tab-game .game-result {
+      font-size: 21px;
     }
 
     /* Sopra il riquadro fisso: scorre via con la pagina */
     #tab-game .game-subtitle {
       margin: -16px -16px 0;
-      padding: 12px 16px 0;
+      padding: 14px 16px 2px;
       color: var(--ink-secondary);
       background: var(--panel);
       font-size: 14px;
@@ -1989,7 +2024,8 @@
     }
 
     #tab-game .game-current {
-      min-height: 3.75em;
+      min-height: 2.6em;
+      margin: 10px 0 12px;
       font-size: 16px;
     }
 
@@ -2005,7 +2041,452 @@
 
     /* Compensa il riquadro fisso quando la carta viene portata al centro */
     #tab-game .game-line .game-card {
-      scroll-margin-top: 130px;
+      scroll-margin-top: 145px;
+    }
+
+    /* ===== Selettore dei giochi ===== */
+    .games-switch {
+      display: inline-flex;
+      gap: 2px;
+      padding: 2px;
+      background: var(--subtle);
+      border: 1px solid var(--line);
+    }
+
+    .games-btn {
+      min-height: 32px;
+      padding: 4px 14px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color .15s ease, color .15s ease;
+    }
+
+    .games-btn:hover {
+      color: var(--ink);
+    }
+
+    .games-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .games-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .games .game[hidden] {
+      display: none !important;
+    }
+
+    .game-dialog .games {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-dialog .games-bar {
+      flex: none;
+      padding: 16px max(24px, calc((100% - 1120px) / 2)) 0;
+    }
+
+    #tab-game .games-bar {
+      margin: 0 -16px;
+      padding: 10px 16px 12px;
+      background: var(--panel);
+    }
+
+    #tab-game .games-switch {
+      display: flex;
+    }
+
+    #tab-game .games-btn {
+      flex: 1;
+      min-height: 38px;
+    }
+
+    /* ===== Gioco «L'impiccato» ===== */
+    .hang-board {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin: 12px 0;
+    }
+
+    .hang-word {
+      display: inline-flex;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .hang-slot {
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-width: .9em;
+      height: 1.45em;
+      border-bottom: 2px solid var(--ink);
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .hang-slot.is-punct {
+      min-width: .35em;
+      border-bottom-color: transparent;
+    }
+
+    /* Lettere mai trovate, mostrate a fine partita */
+    .hang-slot.is-missed {
+      color: var(--muted);
+      border-bottom-style: dashed;
+    }
+
+    .hang-keys {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin-top: 16px;
+    }
+
+    .hang-keys:empty,
+    .hang-keys[hidden] {
+      display: none;
+    }
+
+    .hang-key {
+      min-height: 36px;
+      padding: 0;
+      border: 1px solid var(--line-hover);
+      background: transparent;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+
+    @media (hover: hover) {
+      .hang-key:not(:disabled):hover {
+        border-color: var(--ink);
+        background: var(--subtle);
+      }
+    }
+
+    .hang-key:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .hang-key:disabled {
+      cursor: default;
+    }
+
+    .hang-key.is-hit {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* Lettera assente: barrata e tratteggiata, non solo più chiara */
+    .hang-key.is-miss {
+      border-style: dashed;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    @media (pointer: coarse) {
+      .hang-key {
+        min-height: 42px;
+      }
+    }
+
+    /* Nome oscurato nel testo degli indizi: le lettere trovate compaiono anche qui */
+    .hang-mask {
+      white-space: nowrap;
+    }
+
+    .hang-ch {
+      display: inline-block;
+      min-width: .62em;
+      margin: 0 .07em;
+      border-bottom: 1.5px solid currentColor;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    .hang-ch.is-blank::before {
+      content: "\00a0";
+    }
+
+    .hang-ch.is-missed {
+      color: var(--muted);
+      border-bottom-style: dashed;
+    }
+
+    .hang-sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .hang-clue .cat-chips {
+      margin-top: 8px;
+    }
+
+    .hang-desc p {
+      margin: 10px 0 0;
+      color: var(--ink-secondary);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .hang-locked {
+      margin: 10px 0 0;
+      padding: 8px 12px;
+      border: 1px dashed var(--line-hover);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .hang-clue .game-actions {
+      margin-top: 12px;
+    }
+
+    .hang-pending {
+      display: flex;
+      align-items: center;
+      min-height: 36px;
+      margin: 8px 0;
+      padding: 6px 16px;
+      border: 1px dashed var(--line-hover);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Disegno a linea continua: un solo tratto scuro, nessun riempimento */
+    .hang-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .hang-svg path,
+    .hang-svg circle {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hang-svg .hang-eye {
+      fill: var(--ink);
+      stroke: none;
+    }
+
+    .hang-svg g {
+      transform-box: view-box;
+    }
+
+    .hang-draw {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+    }
+
+    .hang-stage.is-drawing .hang-draw {
+      animation: hang-draw 1s cubic-bezier(.4, 0, .2, 1) both;
+    }
+
+    .hang-stage.is-drawing .hang-draw-2 {
+      animation-delay: .35s;
+    }
+
+    .hang-stage.is-drawing .hang-draw-3 {
+      animation-delay: .7s;
+    }
+
+    .hang-stage.is-drawing .hang-body,
+    .hang-stage.is-drawing .hang-stool {
+      animation: hang-fade .5s .9s both;
+    }
+
+    @keyframes hang-draw {
+      from { stroke-dashoffset: 1; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes hang-fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .hang-leg-back path {
+      stroke-opacity: .5;
+    }
+
+    .hang-svg .hang-crack {
+      opacity: 0;
+      stroke-width: 1.5;
+      transition: opacity .2s ease;
+    }
+
+    .hang-leg {
+      transform-origin: var(--bx) var(--by);
+      transition: transform .55s cubic-bezier(.55, 0, .85, .35);
+    }
+
+    .hang-leg.is-cracked {
+      transform: rotate(var(--tilt));
+    }
+
+    .hang-leg.is-cracked .hang-crack,
+    .hang-leg.is-fallen .hang-crack {
+      opacity: 1;
+    }
+
+    .hang-leg.is-fallen {
+      transform: translateY(var(--drop, 0px)) rotate(var(--fall));
+    }
+
+    .hang-stool {
+      --lean: 0deg;
+      transform-origin: 150px 198px;
+      transform: rotate(var(--lean));
+      transition: transform .4s ease;
+    }
+
+    /* Ogni errore fa traballare lo sgabello, più forte a ogni gamba perduta */
+    .hang-stage.is-shaking .hang-stool {
+      animation: hang-shake .8s ease-in-out;
+    }
+
+    @keyframes hang-shake {
+      0%, 100% { transform: rotate(var(--lean)); }
+      20% { transform: rotate(calc(var(--lean) - var(--amp))); }
+      45% { transform: rotate(calc(var(--lean) + var(--amp))); }
+      70% { transform: rotate(calc(var(--lean) - var(--amp) / 2)); }
+    }
+
+    .hang-seat {
+      transform-origin: 150px 155px;
+      transition: transform .45s cubic-bezier(.55, 0, 1, .45);
+    }
+
+    .hang-body {
+      transform-origin: 150px 22px;
+    }
+
+    .hang-head {
+      transform-origin: 150px 82px;
+      transition: transform .5s .8s ease;
+    }
+
+    .hang-eyes-dead,
+    .hang-legs-hang {
+      opacity: 0;
+    }
+
+    .hang-stage.is-dead .hang-stool {
+      transform: none;
+    }
+
+    .hang-stage.is-dead .hang-seat {
+      transform: translateY(42px) rotate(-5deg);
+      transition-delay: .5s;
+    }
+
+    .hang-stage.is-dead .hang-body {
+      animation: hang-swing 2.6s ease-in-out .95s infinite alternate;
+    }
+
+    .hang-stage.is-dead .hang-head {
+      transform: rotate(16deg);
+    }
+
+    .hang-stage.is-dead .hang-eyes-dead,
+    .hang-stage.is-dead .hang-legs-hang {
+      opacity: 1;
+    }
+
+    .hang-stage.is-dead .hang-eyes-alive,
+    .hang-stage.is-dead .hang-legs-stand {
+      opacity: 0;
+    }
+
+    @keyframes hang-swing {
+      from { transform: rotate(-2.5deg); }
+      to { transform: rotate(2.5deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hang-svg *,
+      .hang-stage.is-drawing *,
+      .hang-stage.is-shaking * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Colonna stretta: disegno accanto al nome, tastiera sotto */
+    @media (max-width: 850px) {
+      .hang-panel {
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1fr);
+        column-gap: 16px;
+        align-items: center;
+      }
+
+      .hang-keys {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+        margin-top: 12px;
+      }
+
+      .hang-slot {
+        font-size: 17px;
+      }
+
+      .hang-board {
+        margin: 8px 0;
+      }
+    }
+
+    #tab-game .hang-panel {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      column-gap: 14px;
+      align-items: center;
+    }
+
+    #tab-game .hang-keys {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      margin-top: 10px;
+    }
+
+    #tab-game .hang-slot {
+      font-size: 16px;
+    }
+
+    #tab-game .hang-board {
+      gap: 6px 12px;
+      margin: 8px 0;
     }
 
 
@@ -2161,7 +2642,7 @@
         </div>
       </aside>
 
-      <!-- TAB 4 GIOCO «PRIMA O DOPO» (Mobile): syncLayoutNodes vi sposta #game -->
+      <!-- TAB 4 GIOCHI (Mobile): syncLayoutNodes vi sposta #games -->
       <div id="tab-game" class="tab-content mobile-only">
         <p class="game-subtitle">Potere di Ieri, Potere di Oggi...</p>
       </div>
@@ -2177,10 +2658,29 @@
       </div>
       <button id="btn-close-game" class="btn btn-secondary btn-sm" type="button">Torna all'archivio</button>
     </div>
-    <div id="game" class="game">
-      <section id="game-panel" class="game-panel" aria-label="Evento da collocare"></section>
-      <div id="game-line" class="game-line" role="group" aria-label="Linea del tempo"></div>
-      <div id="game-live" class="game-live" role="status"></div>
+    <!-- #games contiene i due giochi; syncLayoutNodes lo sposta qui (desktop) o in #tab-game (mobile) -->
+    <div id="games" class="games">
+      <div class="games-bar">
+        <div class="games-switch" role="group" aria-label="Scegli il gioco">
+          <button type="button" class="games-btn active" data-games="order" aria-pressed="true">Prima o dopo</button>
+          <button type="button" class="games-btn" data-games="hang" aria-pressed="false">L'impiccato</button>
+        </div>
+      </div>
+      <div id="game" class="game">
+        <section id="game-panel" class="game-panel" aria-label="Evento da collocare"></section>
+        <div id="game-line" class="game-line" role="group" aria-label="Linea del tempo"></div>
+        <div id="game-live" class="game-live" role="status"></div>
+      </div>
+      <!-- Gioco «L'impiccato» (contenuto generato da hangStart e renderHang) -->
+      <div id="hang" class="game hang" hidden>
+        <section id="hang-panel" class="game-panel hang-panel" aria-label="Personaggio da indovinare">
+          <div id="hang-stage" class="hang-stage"></div>
+          <div id="hang-info" class="hang-info"></div>
+          <div id="hang-keys" class="hang-keys" role="group" aria-label="Lettere"></div>
+        </section>
+        <div id="hang-clues" class="game-line hang-clues" role="group" aria-label="Indizi"></div>
+        <div id="hang-live" class="game-live" role="status"></div>
+      </div>
     </div>
   </dialog>
 
@@ -2204,7 +2704,7 @@
       <span class="nav-icon"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M2.5 2.5h11M2.5 13.5h11M8 5.5v5M5.5 8h5" />
         </svg></span>
-      <span class="tab-label-2">Prima<br>o dopo</span>
+      <span>Giochi</span>
     </button>
     <button type="button" id="tab-btn-manage" class="tab-btn" onclick="switchTab('tab-manage')">
       <span class="nav-icon"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11M5.5 2.5v4M10.5 6v4M6.5 9.5v4"/></svg></span>
@@ -2369,9 +2869,9 @@
         }
       }
       const gameHome = mode === 'mobile' ? $('tab-game') : $('game-dialog');
-      if ($('game').parentElement !== gameHome) {
+      if ($('games').parentElement !== gameHome) {
         if ($('game-dialog').open) $('game-dialog').close();
-        gameHome.appendChild($('game'));
+        gameHome.appendChild($('games'));
       }
       if (prevMode !== mode && typeof state !== 'undefined' && state.selectedEventId) {
         const sel = findEventById(state.selectedEventId);
@@ -2981,7 +3481,7 @@
       if (targetTab) targetTab.classList.add('active');
       const btnId = 'tab-btn-' + tabId.replace('tab-', '');
       if ($(btnId)) $(btnId).classList.add('active');
-      if (tabId === 'tab-game') gameOpen();
+      if (tabId === 'tab-game') gamesOpen();
 
       if (tabId === 'tab-timeline') {
         const scrollToTarget = () => {
@@ -3300,6 +3800,7 @@
       render();
       selectFirstEvent();
       gameReset();
+      hangReset();
     }
 
     function updateHeaderUI() {
@@ -4457,7 +4958,7 @@
       const line = $('game-line');
       if (game.status === 'playing') {
         line.querySelector('.is-last').focus({ preventScroll: true });
-        $('game-live').textContent = `Giusto: ${gameDate(ev)}. Prossimo evento: ${gameMaskYears(gameTitle(game.current))}`;
+        $('game-live').textContent = `Posizione esatta, ${gameDate(ev)}. Prossimo evento: ${gameMaskYears(gameTitle(game.current))}`;
       } else {
         $('game-live').textContent = '';
         $('game-panel').querySelector('.game-result').focus({ preventScroll: true });
@@ -4470,9 +4971,9 @@
         return `<p class="game-note">Per giocare servono almeno ${GAME_MIN_EVENTS} eventi con anno e titolo nell'archivio selezionato.</p>`;
       }
       if (game.status === 'playing') {
-        // Su mobile lo spazio è poco e la data si legge già sulla carta evidenziata
+        // Dopo la prima mossa la data dell'evento appena collocato si legge sulla carta evidenziata
         const note = game.last
-          ? (isMobileLayout() ? '' : `Giusto: ${gameDate(game.last)}.`)
+          ? ''
           : "Scegli dove collocarlo nella linea del tempo. Al primo errore la partita finisce; a parità di anno l'ordine non conta.";
         return `
           <div class="game-panel-top">
@@ -4485,11 +4986,11 @@
       }
       const lost = game.status === 'lost';
       const note = lost
-        ? `«${gameTitle(game.last)}»: la data è ${gameDate(game.last)}. Avevi scelto: ${game.choice.label.toLowerCase()}.`
+        ? `Risposta sbagliata: l'evento «${gameTitle(game.last)}» è del ${gameDate(game.last)}, mentre tu l'avevi collocato ${game.choice.label.toLowerCase()}.`
         : "Hai messo in ordine tutti gli eventi dell'archivio.";
       return `
-        <div class="eyebrow">${lost ? 'Partita finita' : 'Archivio completato'}</div>
-        <h3 class="game-result" tabindex="-1">Punteggio: ${game.score}</h3>
+        <p class="game-score">Punteggio finale <strong>${game.score}</strong></p>
+        <h3 class="game-result" tabindex="-1">${lost ? 'Partita finita' : 'Archivio completato'}</h3>
         <p class="game-note">${escapeHtml(note)}</p>
         <div class="game-actions">
           <button type="button" class="btn btn-sm" data-game="restart">Nuova partita</button>
@@ -4505,7 +5006,7 @@
         if (playing) {
           parts.push(`<button type="button" class="game-slot" data-slot="${i}">${escapeHtml(gameSlotLabel(i))}</button>`);
         } else if (game.choice && game.choice.before === i) {
-          parts.push(`<div class="game-choice">La tua scelta: ${escapeHtml(game.choice.label.toLowerCase())}</div>`);
+          parts.push(`<div class="game-choice"><span aria-hidden="true">✕</span> La tua scelta, sbagliata: ${escapeHtml(game.choice.label.toLowerCase())}</div>`);
         }
         const ev = game.placed[i];
         if (!ev) continue;
@@ -4524,6 +5025,7 @@
 
     function renderGame() {
       $('game-panel').innerHTML = gamePanelHtml();
+      $('game-panel').classList.toggle('is-over', Boolean(game) && game.status !== 'playing');
       $('game-line').innerHTML = gameLineHtml();
     }
 
@@ -4564,7 +5066,7 @@
 
     function gameScrollTop() {
       if (isMobileLayout()) window.scrollTo(0, 0);
-      else $('game').scrollTop = 0;
+      else $(gamesActive === 'hang' ? 'hang' : 'game').scrollTop = 0;
     }
 
     function gameShowEvent(evt) {
@@ -4580,9 +5082,567 @@
 
     $('btn-open-game').addEventListener('click', () => {
       $('game-dialog').showModal();
-      gameOpen();
+      gamesOpen();
     });
     $('btn-close-game').addEventListener('click', () => $('game-dialog').close());
+
+    // ===== Selettore dei giochi =====
+    const GAMES_INFO = {
+      order: { title: 'Prima o dopo', subtitle: null },
+      hang: { title: "L'impiccato", subtitle: 'Indovina il personaggio, una lettera alla volta' }
+    };
+    let gamesActive = 'order';
+    // I sottotitoli di «Prima o dopo» restano quelli scritti nel markup
+    document.querySelectorAll('.game-subtitle').forEach((el) => { el.dataset.order = el.textContent; });
+
+    function gamesOpen() {
+      if (gamesActive === 'hang') hangOpen();
+      else gameOpen();
+    }
+
+    function gamesSelect(name) {
+      gamesActive = name === 'hang' ? 'hang' : 'order';
+      document.querySelectorAll('.games-btn').forEach((btn) => {
+        const on = btn.dataset.games === gamesActive;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      $('game').hidden = gamesActive !== 'order';
+      $('hang').hidden = gamesActive !== 'hang';
+      const info = GAMES_INFO[gamesActive];
+      $('game-heading').textContent = info.title;
+      document.querySelectorAll('.game-subtitle').forEach((el) => {
+        el.textContent = info.subtitle || el.dataset.order;
+      });
+      gamesOpen();
+      gameScrollTop();
+    }
+
+    document.querySelector('.games-switch').addEventListener('click', (e) => {
+      const btn = e.target.closest('.games-btn');
+      if (btn) gamesSelect(btn.dataset.games);
+    });
+
+    // ===== Gioco «L'impiccato» =====
+    // Si indovina, una lettera alla volta, una delle persone più citate nell'archivio caricato.
+    // Lo sgabello ha quattro gambe, una per errore: a ogni errore una gamba si incrina e subito dopo cade.
+    // Indizi: all'inizio data, categorie e titolo di un evento; al 1° errore la sua descrizione;
+    // al 3° errore un secondo evento intero. Come «Prima o dopo» vive solo in memoria.
+    const HANG_MAX_ERRORS = 4;
+    const HANG_TOP = 50;
+    const HANG_CLUE_FULL = 1;
+    const HANG_CLUE_SECOND = 3;
+    const HANG_CRACK_MS = 450;
+    // Persone riconosciute dal gioco, generate da .agents/skills/democr_history/scripts/update_hangman_people.py
+    // (Wikidata dice chi è una persona e ne unisce gli alias). Per aggiornarle, dopo aver cambiato l'archivio:
+    //   python3 .agents/skills/democr_history/scripts/update_hangman_people.py --scrivi
+    // La classifica dei 50 si ricalcola comunque sull'archivio caricato. Campi:
+    //   nome: il nome da indovinare; link: bersagli [[...]] che indicano la persona;
+    //   altri: altre forme del nome intero (contano per la classifica e si oscurano);
+    //   cognome: forma breve usata nel testo (si oscura soltanto).
+    // I testi visibili dei link alla persona ([[Bersaglio|testo]]) si aggiungono da soli alle forme oscurate.
+    const HANG_PEOPLE = [
+      // INIZIO ELENCO GENERATO da update_hangman_people.py su DiacroniaDellaRepubblicaItaliana.json (100 persone): non modificare a mano
+      { nome: "Totò Riina", link: ["Salvatore Riina", "Totò Riina"], altri: ["La Belva", "Salvatore Riina"], cognome: "Riina" },
+      { nome: "Licio Gelli", link: ["Licio Gelli"], cognome: "Gelli" },
+      { nome: "Guido Salvini", link: ["Guido Salvini (giudice)"], cognome: "Salvini" },
+      { nome: "Aldo Moro", link: ["Aldo Moro"], cognome: "Moro" },
+      { nome: "Giulio Andreotti", link: ["Giulio Andreotti"], cognome: "Andreotti" },
+      { nome: "Bernardo Provenzano", link: ["Bernardo Provenzano"], cognome: "Provenzano" },
+      { nome: "Pippo Calò", link: ["Giuseppe Calò", "Pippo Calò"], altri: ["Giuseppe Calo", "Giuseppe Calò", "Pippo Calo"], cognome: "Calò" },
+      { nome: "Giovanni De Lorenzo", link: ["Giovanni De Lorenzo"], altri: ["Giovanni de Lorenzo"], cognome: "De Lorenzo" },
+      { nome: "Giovanni Falcone", link: ["Giovanni Falcone"], cognome: "Falcone" },
+      { nome: "Stefano Delle Chiaie", link: ["Stefano Delle Chiaie (politico)"], altri: ["Stefano Delle Chiaje"], cognome: "Delle Chiaie" },
+      { nome: "Tommaso Buscetta", link: ["Tommaso Buscetta"], cognome: "Buscetta" },
+      { nome: "Alcide De Gasperi", link: ["Alcide De Gasperi"], altri: ["Alcide Amedeo Francesco De Gasperi", "Alcide Amedeo Francesco Degasperi", "Alcide Degasperi", "De Gasperi"], cognome: "De Gasperi" },
+      { nome: "Junio Valerio Borghese", link: ["Junio Valerio Borghese"], altri: ["Valerio Borghese"], cognome: "Borghese" },
+      { nome: "Benito Mussolini", link: ["Benito Mussolini"], altri: ["Benito Amilcare Andrea Mussolini", "Duce del Fascismo", "Il Duce"], cognome: "Mussolini" },
+      { nome: "Stefano Bontate", link: ["Stefano Bontate"], altri: ["Stefano Bontade"], cognome: "Bontate" },
+      { nome: "Michele Sindona", link: ["Michele Sindona"], cognome: "Sindona" },
+      { nome: "Gaetano Badalamenti", link: ["Gaetano Badalamenti"], altri: ["Tano Badalamenti"], cognome: "Badalamenti" },
+      { nome: "Giovanni Brusca", link: ["Giovanni Brusca"], cognome: "Brusca" },
+      { nome: "Vittorio Emanuele III", link: ["Vittorio Emanuele III di Savoia"], altri: ["Re Soldato", "Vittorio Emanuele III di Savoia"] },
+      { nome: "Silvio Berlusconi", link: ["Edilnord", "Silvio Berlusconi"], cognome: "Berlusconi" },
+      { nome: "Pino Rauti", link: ["Pino Rauti"], altri: ["Giuseppe Umberto Rauti"], cognome: "Rauti" },
+      { nome: "Giuseppe Saragat", link: ["Giuseppe Saragat"], altri: ["Giuseppe Efisio Giovanni Saragat"], cognome: "Saragat" },
+      { nome: "Carlo Alberto dalla Chiesa", link: ["Carlo Alberto dalla Chiesa"], altri: ["Generale Dalla Chiesa"], cognome: "dalla Chiesa" },
+      { nome: "Leoluca Bagarella", link: ["Leoluca Bagarella"], cognome: "Bagarella" },
+      { nome: "Antonino Madonia", link: ["Antonino Madonia", "Nino Madonia"], altri: ["Nino Madonia"], cognome: "Madonia" },
+      { nome: "Gian Adelio Maletti", link: ["Gianadelio Maletti"], altri: ["Gianadelio Maletti"], cognome: "Maletti" },
+      { nome: "Michele Greco", link: ["Michele Greco"], cognome: "Greco" },
+      { nome: "Valerio Fioravanti", link: ["Valerio Fioravanti"], altri: ["Giuseppe Valerio Fioravanti", "Giusva Fioravanti"], cognome: "Fioravanti" },
+      { nome: "Salvatore Giuliano", link: ["Salvatore Giuliano"], altri: ["Bandito Giuliano", "Re di Montelepre"], cognome: "Giuliano" },
+      { nome: "Randolfo Pacciardi", link: ["Randolfo Pacciardi", "Unione Democratica per la Nuova Repubblica"], cognome: "Pacciardi" },
+      { nome: "Giorgio Ambrosoli", link: ["Giorgio Ambrosoli"], cognome: "Ambrosoli" },
+      { nome: "Luciano Liggio", link: ["Luciano Liggio"], altri: ["Luciano Leggio"], cognome: "Liggio" },
+      { nome: "Enrico Mattei", link: ["Enrico Mattei"], cognome: "Mattei" },
+      { nome: "Marcello Dell'Utri", link: ["Marcello Dell'Utri"], cognome: "Dell'Utri" },
+      { nome: "Clemente Graziani", link: ["Clemente Graziani"], cognome: "Graziani" },
+      { nome: "Salvo Lima", link: ["Salvo Lima"], altri: ["Salvatore Lima"], cognome: "Lima" },
+      { nome: "Arturo Michelini", link: ["Arturo Michelini"], cognome: "Michelini" },
+      { nome: "Gilberto Cavallini", link: ["Gilberto Cavallini"], altri: ["Gigi Cavallini", "Il Negro"], cognome: "Cavallini" },
+      { nome: "Nitto Santapaola", link: ["Nitto Santapaola"], altri: ["Benedetto Santapaola"], cognome: "Santapaola" },
+      { nome: "Federico Umberto D'Amato", link: ["Federico Umberto D'Amato"], altri: ["Umberto Federico D'Amato"], cognome: "D'Amato" },
+      { nome: "Francesco Madonia", link: ["Francesco Madonia"], altri: ["Ciccio Madonia"], cognome: "Madonia" },
+      { nome: "Paolo Borsellino", link: ["Paolo Borsellino"], cognome: "Borsellino" },
+      { nome: "Vito Miceli", link: ["Vito Miceli"], cognome: "Miceli" },
+      { nome: "Giuseppe Garibaldi", link: ["Giuseppe Garibaldi"], cognome: "Garibaldi" },
+      { nome: "Ilaria Alpi", link: ["Ilaria Alpi"], cognome: "Alpi" },
+      { nome: "Mino Pecorelli", link: ["Mino Pecorelli"], altri: ["Carmine Pecorelli"], cognome: "Pecorelli" },
+      { nome: "Palmiro Togliatti", link: ["Palmiro Togliatti"], cognome: "Togliatti" },
+      { nome: "Edgardo Sogno", link: ["Edgardo Sogno"], altri: ["Edgardo Sogno Rata del Vallino", "Edgardo Sogno dei Rata del Vallino"], cognome: "Sogno" },
+      { nome: "Pierluigi Concutelli", link: ["Pierluigi Concutelli"], cognome: "Concutelli" },
+      { nome: "Pio La Torre", link: ["Pio La Torre"], cognome: "La Torre" },
+      { nome: "Renzo Rocca", link: ["Renzo Rocca (colonnello)"], cognome: "Rocca" },
+      { nome: "Filippo Graviano", link: ["Filippo Graviano"], cognome: "Graviano" },
+      { nome: "Giuseppe Graviano", link: ["Giuseppe Graviano"], cognome: "Graviano" },
+      { nome: "Giuseppe Mazzini", link: ["Giuseppe Mazzini"], cognome: "Mazzini" },
+      { nome: "Lucky Luciano", link: ["Lucky Luciano"], altri: ["Charles Luciano", "Charlie Luciano", "Salvatore Lucania"], cognome: "Luciano" },
+      { nome: "Tina Anselmi", link: ["Tina Anselmi"], cognome: "Anselmi" },
+      { nome: "Giovanni Leone", link: ["Giovanni Leone"], cognome: "Leone" },
+      { nome: "Giuseppe Pinelli", link: ["Giuseppe Pinelli"], altri: ["Pino Pinelli"], cognome: "Pinelli" },
+      { nome: "Vittorio Occorsio", link: ["Vittorio Occorsio"], cognome: "Occorsio" },
+      { nome: "Alberto Franceschini", link: ["Alberto Franceschini"], cognome: "Franceschini" },
+      { nome: "Antonino Calderone", link: ["Antonino Calderone"], cognome: "Calderone" },
+      { nome: "Mario Merlino", link: ["Mario Merlino"], cognome: "Merlino" },
+      { nome: "Bettino Craxi", link: ["Bettino Craxi"], altri: ["Benedetto Craxi"], cognome: "Craxi" },
+      { nome: "Boris Giuliano", link: ["Boris Giuliano"], cognome: "Giuliano" },
+      { nome: "Camillo Benso, conte di Cavour", link: ["Camillo Benso, conte di Cavour"], altri: ["Camillo Benso", "Camillo Benso di Cavour", "Camillo Cavour", "Camillo di Cavour", "Conte di Cavour"], cognome: "Cavour" },
+      { nome: "Francesca Mambro", link: ["Francesca Mambro"], cognome: "Mambro" },
+      { nome: "Franco Freda", link: ["Franco Freda"], altri: ["Franco Giorgio Freda", "Giorgio Freda"], cognome: "Freda" },
+      { nome: "Giovanni Ventura", link: ["Giovanni Ventura"], cognome: "Ventura" },
+      { nome: "Guido Giannettini", link: ["Guido Giannettini"], altri: ["Agente Zeta"], cognome: "Giannettini" },
+      { nome: "Mario Tuti", link: ["Mario Tuti"], cognome: "Tuti" },
+      { nome: "Pino Greco", link: ["Pino Greco"], altri: ["Giuseppe Greco"], cognome: "Greco" },
+      { nome: "Amintore Fanfani", link: ["Amintore Fanfani"], cognome: "Fanfani" },
+      { nome: "Amos Spiazzi", link: ["Amos Spiazzi"], altri: ["Amos Spiazzi di Corte Regia"], cognome: "Spiazzi" },
+      { nome: "Balduccio Di Maggio", link: ["Baldassare Di Maggio"], altri: ["Baldassare Di Maggio"], cognome: "Di Maggio" },
+      { nome: "Felice Casson", link: ["Felice Casson"], cognome: "Casson" },
+      { nome: "La Barbera", link: ["Angelo La Barbera"], altri: ["Angelo La Barbera"], cognome: "Barbera" },
+      { nome: "Luigi Ciavardini", link: ["Luigi Ciavardini"], cognome: "Ciavardini" },
+      { nome: "Rosario Priore", link: ["Rosario Priore"], cognome: "Priore" },
+      { nome: "Adriano Tilgher", link: ["Adriano Tilgher (politico)"], cognome: "Tilgher" },
+      { nome: "Angelo Vicari", link: ["Angelo Vicari"], cognome: "Vicari" },
+      { nome: "Antonino Caponnetto", link: ["Antonino Caponnetto"], altri: ["Nino Caponnetto"], cognome: "Caponnetto" },
+      { nome: "Bernardo Brusca", link: ["Bernardo Brusca"], cognome: "Brusca" },
+      { nome: "Luigi Longo", link: ["Luigi Longo"], cognome: "Longo" },
+      { nome: "Pietro Aglieri", link: ["Pietro Aglieri"], cognome: "Aglieri" },
+      { nome: "Pietro Musumeci", link: ["Pietro Musumeci"], cognome: "Musumeci" },
+      { nome: "Rosario Spatola", link: ["Rosario Spatola (1949)"], cognome: "Spatola" },
+      { nome: "Giovanni Giolitti", link: ["Giovanni Giolitti"], cognome: "Giolitti" },
+      { nome: "Antonio Canepa", link: ["Antonio Canepa (politico 1908)"], altri: ["Mario Turri"], cognome: "Canepa" },
+      { nome: "Eugenio Cefis", link: ["Eugenio Cefis"], cognome: "Cefis" },
+      { nome: "Fernando Tambroni", link: ["Fernando Tambroni"], altri: ["Fernando Tambroni Armaroli"], cognome: "Tambroni" },
+      { nome: "Gaspare Pisciotta", link: ["Gaspare Pisciotta"], altri: ["Aspanu Pisciotta"], cognome: "Pisciotta" },
+      { nome: "Giuseppe Castellano", link: ["Giuseppe Castellano"], cognome: "Castellano" },
+      { nome: "Giuseppe Santovito", link: ["Giuseppe Santovito"], cognome: "Santovito" },
+      { nome: "Luigi Calabresi", link: ["Luigi Calabresi"], cognome: "Calabresi" },
+      { nome: "Mario Mori", link: ["Mario Mori"], altri: ["Colonnello Mori"], cognome: "Mori" },
+      { nome: "Pier Paolo Pasolini", link: ["Pier Paolo Pasolini"], altri: ["Pierpaolo Pasolini"], cognome: "Pasolini" },
+      { nome: "Raffaele Cutolo", link: ["Raffaele Cutolo"], cognome: "Cutolo" },
+      { nome: "Roberto Calvi", link: ["Roberto Calvi"], cognome: "Calvi" },
+      { nome: "Giulio Grassini", link: ["Giulio Grassini"], cognome: "Grassini" },
+      { nome: "Giuseppe Calderone", link: ["Giuseppe Calderone"], altri: ["Pippo Calderone"], cognome: "Calderone" }
+      // FINE ELENCO GENERATO
+    ];
+    const HANG_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    const HANG_LINK_RE = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
+
+    let hang = null;
+    let hangRank = null;
+    const hangUsed = new Set();
+    const hangTally = { won: 0, played: 0 };
+
+    // Lettera senza accenti e in maiuscolo; stringa vuota se non è una lettera A-Z
+    function hangLetter(ch) {
+      const base = ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+      return /^[A-Z]$/.test(base) ? base : '';
+    }
+
+    // Testo semplice: nel gioco niente link, perché l'indirizzo di Wikipedia tradirebbe il nome
+    function hangPlain(raw) {
+      return String(raw || '')
+        .replace(/\[([^\]]+)\]\(((?:[^()]|\([^()]*\))+)\)/g, '$1')
+        .replace(HANG_LINK_RE, (m, target, label) => label || target);
+    }
+
+    function hangRegexSource(form) {
+      return form.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['’]/g, "['’]");
+    }
+
+    // Forme intere, dalla più lunga, con confini di parola Unicode e maiuscole rispettate
+    // Una forma che comincia con una particella minuscola («dalla Chiesa») vale anche a inizio frase
+    function hangFormsRegex(forms) {
+      const all = forms.filter(Boolean).flatMap((f) => [f, f.charAt(0).toUpperCase() + f.slice(1)]);
+      const list = [...new Set(all)].sort((a, b) => b.length - a.length);
+      return new RegExp(`(?<![\\p{L}\\p{N}])(?:${list.map(hangRegexSource).join('|')})(?![\\p{L}\\p{N}])`, 'gu');
+    }
+
+    function hangCount(regex, text) {
+      regex.lastIndex = 0;
+      return (text.match(regex) || []).length;
+    }
+
+    // Classifica delle persone più citate: schede con un link alla persona o con il suo nome intero
+    // nel titolo o nella descrizione (nel_mondo escluso), poi menzioni totali, poi ordine alfabetico
+    function hangRanking() {
+      const scanned = allEvents().filter((ev) => gameTitle(ev)).map((ev) => {
+        const raw = `${ev.titolo || ''}\n${ev.descrizione || ''}`;
+        const links = [];
+        for (const m of raw.matchAll(HANG_LINK_RE)) links.push({ target: m[1].trim(), label: (m[2] || '').trim() });
+        return { ev, links, plain: hangPlain(raw), title: hangPlain(ev.titolo) };
+      });
+      const ranking = [];
+      for (const person of HANG_PEOPLE) {
+        const targets = new Set(person.link);
+        const full = [person.nome, ...(person.altri || [])];
+        const labels = [];
+        for (const s of scanned) {
+          for (const l of s.links) if (targets.has(l.target) && l.label) labels.push(l.label);
+        }
+        const fullRe = hangFormsRegex(full);
+        const maskRe = hangFormsRegex([
+          ...full, person.cognome, ...labels,
+          ...person.link.map((t) => t.replace(/\s*\([^)]*\)\s*$/, ''))
+        ]);
+        const events = [];
+        for (const s of scanned) {
+          const linked = s.links.some((l) => targets.has(l.target));
+          if (!linked && !hangCount(fullRe, s.plain)) continue;
+          events.push({ ev: s.ev, mentions: hangCount(maskRe, s.plain), inTitle: hangCount(maskRe, s.title) > 0 });
+        }
+        if (events.length < 2) continue;
+        ranking.push({ person, maskRe, events, mentions: events.reduce((n, e) => n + e.mentions, 0) });
+      }
+      ranking.sort((a, b) => b.events.length - a.events.length || b.mentions - a.mentions || a.person.nome.localeCompare(b.person.nome, 'it'));
+      return ranking.slice(0, HANG_TOP);
+    }
+
+    function hangPick(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    // Primo indizio: una scheda con la persona nel titolo, altrimenti tra quelle che la citano di più
+    function hangChooseEvents(entry) {
+      const titled = entry.events.filter((e) => e.inTitle);
+      const most = Math.max(...entry.events.map((e) => e.mentions));
+      const first = hangPick(titled.length ? titled : entry.events.filter((e) => e.mentions === most));
+      const second = hangPick(entry.events.filter((e) => e !== first));
+      return [first.ev, second.ev];
+    }
+
+    function hangStart() {
+      if (!hangRank) hangRank = hangRanking();
+      if (!hangRank.length) {
+        hang = null;
+        $('hang-stage').innerHTML = '';
+        $('hang-keys').innerHTML = '';
+        renderHang();
+        return;
+      }
+      let pool = hangRank.filter((r) => !hangUsed.has(r.person.nome));
+      if (!pool.length) {
+        // Giocati tutti: si ricomincia, evitando di riproporre subito l'ultimo
+        const last = hang && hang.entry.person.nome;
+        hangUsed.clear();
+        pool = hangRank.filter((r) => r.person.nome !== last);
+        if (!pool.length) pool = hangRank.slice();
+      }
+      const entry = hangPick(pool);
+      hangUsed.add(entry.person.nome);
+      const letters = new Set([...entry.person.nome].map(hangLetter).filter(Boolean));
+      hang = { entry, letters, events: hangChooseEvents(entry), guessed: new Set(), errors: 0, status: 'playing' };
+      $('hang-stage').innerHTML = hangSvg();
+      $('hang-keys').innerHTML = HANG_LETTERS.map((l) =>
+        `<button type="button" class="hang-key" data-letter="${l}" aria-label="Lettera ${l}">${l}</button>`).join('');
+      const stage = $('hang-stage');
+      stage.classList.remove('is-dead', 'is-shaking');
+      stage.classList.add('is-drawing');
+      setTimeout(() => stage.classList.remove('is-drawing'), 1600);
+      $('hang-live').textContent = '';
+      renderHang();
+    }
+
+    function hangOpen() {
+      if (!hang) hangStart();
+    }
+
+    // Archivio cambiato: classifica e partita riguardavano altri eventi
+    function hangReset() {
+      hang = null;
+      hangRank = null;
+      hangUsed.clear();
+      if (gamesActive === 'hang' && gameIsVisible()) hangStart();
+    }
+
+    function hangIsVisible() {
+      return gamesActive === 'hang' && gameIsVisible();
+    }
+
+    function hangGuess(letter) {
+      if (!hang || hang.status !== 'playing' || hang.guessed.has(letter)) return;
+      hang.guessed.add(letter);
+      const hit = hang.letters.has(letter);
+      let message;
+      if (hit) {
+        message = `Lettera ${letter} presente.`;
+        if ([...hang.letters].every((l) => hang.guessed.has(l))) {
+          hang.status = 'won';
+          hangTally.won += 1;
+          hangTally.played += 1;
+        }
+      } else {
+        hang.errors += 1;
+        message = `Lettera ${letter} assente. Errori ${hang.errors} su ${HANG_MAX_ERRORS}.`;
+        if (hang.errors === HANG_CLUE_FULL) message += " Ora si legge la descrizione dell'evento.";
+        if (hang.errors === HANG_CLUE_SECOND) message += ' È comparso un secondo evento.';
+        if (hang.errors >= HANG_MAX_ERRORS) {
+          hang.status = 'lost';
+          hangTally.played += 1;
+        }
+      }
+      renderHang(!hit);
+      if (hang.status === 'playing') {
+        $('hang-live').textContent = message;
+      } else {
+        $('hang-live').textContent = '';
+        $('hang-info').querySelector('.game-result').focus({ preventScroll: true });
+      }
+    }
+
+    // Il nome oscurato: lettere trovate visibili, le altre sostituite da uno spazio sottolineato.
+    // A fine partita compare intero e le lettere mai trovate restano distinte.
+    function hangCharHtml(ch, cls) {
+      const letter = hangLetter(ch);
+      if (!letter) return { html: escapeHtml(ch), punct: true };
+      if (hang.guessed.has(letter)) return { html: `<span class="${cls}">${escapeHtml(ch)}</span>` };
+      if (hang.status !== 'playing') return { html: `<span class="${cls} is-missed">${escapeHtml(ch)}</span>` };
+      return { html: `<span class="${cls} is-blank"></span>` };
+    }
+
+    function hangMaskWord(text) {
+      const chars = [...text].map((ch) => hangCharHtml(ch, 'hang-ch').html).join('');
+      const label = hang.status === 'playing' ? '[nome nascosto]' : text;
+      return `<span class="hang-mask"><span class="hang-sr">${escapeHtml(label)}</span><span aria-hidden="true">${chars}</span></span>`;
+    }
+
+    function hangMaskHtml(text) {
+      const re = hang.entry.maskRe;
+      re.lastIndex = 0;
+      let out = '';
+      let last = 0;
+      for (const m of text.matchAll(re)) {
+        out += escapeHtml(text.slice(last, m.index)) + hangMaskWord(m[0]);
+        last = m.index + m[0].length;
+      }
+      return out + escapeHtml(text.slice(last));
+    }
+
+    function hangParagraphs(raw) {
+      return hangPlain(raw).split(/\n+/).map((p) => p.trim()).filter(Boolean)
+        .map((p) => `<p>${hangMaskHtml(p)}</p>`).join('');
+    }
+
+    function hangBoardHtml() {
+      const words = hang.entry.person.nome.split(/\s+/).map((word) => {
+        const slots = [...word].map((ch) => {
+          const { html, punct } = hangCharHtml(ch, 'hang-slot-ch');
+          return `<span class="hang-slot${punct ? ' is-punct' : ''}${html.includes('is-missed') ? ' is-missed' : ''}">${html}</span>`;
+        }).join('');
+        return `<span class="hang-word">${slots}</span>`;
+      });
+      const shown = [...hang.entry.person.nome].map((ch) => {
+        const l = hangLetter(ch);
+        return !l || hang.guessed.has(l) || hang.status !== 'playing' ? ch : '_';
+      }).join('');
+      return `<div class="hang-board" role="img" aria-label="Nome da indovinare: ${escapeHtml(shown)}">${words.join('')}</div>`;
+    }
+
+    function hangInfoHtml() {
+      if (!hang) {
+        return `<p class="game-note">Per giocare servono, nell'archivio selezionato, persone dell'elenco del gioco citate in almeno due schede.</p>`;
+      }
+      if (hang.status === 'playing') {
+        const left = HANG_MAX_ERRORS - hang.errors;
+        let note;
+        if (hang.errors < HANG_CLUE_FULL) note = "Al primo errore compare la descrizione dell'evento.";
+        else if (hang.errors < HANG_CLUE_SECOND) note = `Al terzo errore compare un secondo evento. Errori ancora possibili: ${left}.`;
+        else note = left === 1 ? "Resta un solo errore: l'ultima gamba sta per cedere." : `Errori ancora possibili: ${left}.`;
+        return `
+          <div class="game-panel-top">
+            <span class="game-score">Errori <strong>${hang.errors}</strong> su ${HANG_MAX_ERRORS}</span>
+            <span class="eyebrow">Chi è?</span>
+          </div>
+          ${hangBoardHtml()}
+          <p class="game-note">${escapeHtml(note)}</p>`;
+      }
+      const won = hang.status === 'won';
+      const count = hang.entry.events.length;
+      return `
+        <p class="game-score">Salvati <strong>${hangTally.won}</strong> su ${hangTally.played}</p>
+        <h3 class="game-result" tabindex="-1">${won ? 'Salvo!' : 'Impiccato'}</h3>
+        ${hangBoardHtml()}
+        <p class="game-note">${escapeHtml(`${won ? 'Hai indovinato' : 'Il personaggio era'} ${hang.entry.person.nome}, citato in ${count} schede dell'archivio.`)}</p>
+        <div class="game-actions">
+          <button type="button" class="btn btn-sm" data-hang="restart">Nuova partita</button>
+        </div>`;
+    }
+
+    function hangClueHtml(ev, label, withText) {
+      const parsed = otdParseDate(ev.data);
+      const over = hang.status !== 'playing';
+      return `
+        <article class="game-card hang-clue"${categoryStyleAttr(ev)}>
+          <span class="game-tag">${escapeHtml(label)}</span>
+          <span class="year">${escapeHtml(ev.anno)}</span>
+          ${parsed ? `<span class="date">${escapeHtml(otdFormatDay(parsed.month, parsed.day))}</span>` : ''}
+          <p class="game-card-title">${hangMaskHtml(hangPlain(ev.titolo))}</p>
+          ${categoryChipsHtml(ev)}
+          ${withText ? `<div class="hang-desc">${hangParagraphs(ev.descrizione)}</div>` : '<p class="hang-locked">La descrizione compare al primo errore.</p>'}
+          ${over ? `<div class="game-actions"><button type="button" class="btn btn-secondary btn-sm" data-hang-open="${escapeHtml(ev._id)}">Apri la scheda</button></div>` : ''}
+        </article>`;
+    }
+
+    // A fine partita si vedono entrambi gli eventi per intero, con il nome scoperto
+    function hangCluesHtml() {
+      if (!hang) return '';
+      const over = hang.status !== 'playing';
+      const [first, second] = hang.events;
+      const parts = [hangClueHtml(first, 'Primo evento', over || hang.errors >= HANG_CLUE_FULL)];
+      if (over || hang.errors >= HANG_CLUE_SECOND) parts.push(hangClueHtml(second, 'Secondo evento', true));
+      else parts.push('<div class="hang-pending">Al terzo errore compare un secondo evento.</div>');
+      return parts.join('');
+    }
+
+    function hangSvg() {
+      // Gambe: 1 e 2 dietro (più corte e chiare), 3 e 4 davanti; cedono in quest'ordine
+      const leg = (n, x1, x2, y2, fall, tilt, back) => `
+          <g class="hang-leg${back ? ' hang-leg-back' : ''}" data-leg="${n}" style="--bx:${x2}px;--by:${y2}px;--fall:${fall}deg;--tilt:${tilt}deg;--drop:${198 - y2}px">
+            <path d="M${x1} 155 L${x2} ${y2}"/>
+            <path class="hang-crack" d="M${(x1 + x2) / 2 - 4} ${(155 + y2) / 2 - 3} l4 2 l-3 2 l5 2"/>
+          </g>`;
+      return `
+        <svg class="hang-svg" viewBox="0 0 240 210" role="img" aria-labelledby="hang-svg-title">
+          <title id="hang-svg-title">Impiccato</title>
+          <path class="hang-draw" pathLength="1" d="M4 198 H44 V22 H150"/>
+          <path class="hang-draw hang-draw-2" pathLength="1" d="M44 198 H236"/>
+          <path class="hang-draw hang-draw-3" pathLength="1" d="M44 50 L72 22"/>
+          <g class="hang-stool">
+            ${leg(1, 139, 137, 192, -84, -3, true)}
+            ${leg(2, 161, 163, 192, 84, 3, true)}
+            ${leg(3, 124, 120, 198, -84, -3, false)}
+            ${leg(4, 176, 180, 198, 84, 3, false)}
+            <g class="hang-seat"><path d="M118 150 H182 M122 150 V155 H178 V150"/></g>
+          </g>
+          <g class="hang-body">
+            <path d="M150 22 V60 C161 62 161 84 150 84"/>
+            <g class="hang-head">
+              <circle cx="150" cy="72" r="10"/>
+              <g class="hang-eyes-alive"><circle class="hang-eye" cx="146.5" cy="71" r="1.3"/><circle class="hang-eye" cx="153.5" cy="71" r="1.3"/></g>
+              <path class="hang-eyes-dead" d="M144.5 69.5 l3 3 M147.5 69.5 l-3 3 M152.5 69.5 l3 3 M155.5 69.5 l-3 3"/>
+            </g>
+            <path d="M150 84 V118 M150 92 L141 112 M150 92 L159 112"/>
+            <path class="hang-legs-stand" d="M150 118 L144 150 M150 118 L156 150"/>
+            <path class="hang-legs-hang" d="M150 118 L148 153 M150 118 L153 153"/>
+          </g>
+        </svg>`;
+    }
+
+    // Aggiorna lo sgabello senza ridisegnare, così le transizioni partono dallo stato precedente
+    function hangStageUpdate(shake) {
+      const stage = $('hang-stage');
+      const svg = stage.querySelector('.hang-svg');
+      if (!svg || !hang) return;
+      const repaired = hang.status === 'won';
+      const fallen = repaired ? 0 : hang.errors;
+      clearTimeout(hangStageUpdate.timer);
+      for (let n = 1; n <= 4; n++) {
+        const legEl = svg.querySelector(`[data-leg="${n}"]`);
+        // La gamba dell'ultimo errore prima si incrina e fa traballare lo sgabello, poi cade
+        const breaking = shake && n === fallen;
+        legEl.classList.toggle('is-cracked', breaking);
+        legEl.classList.toggle('is-fallen', !breaking && n <= fallen);
+      }
+      if (shake && fallen) {
+        const legEl = svg.querySelector(`[data-leg="${fallen}"]`);
+        hangStageUpdate.timer = setTimeout(() => {
+          legEl.classList.remove('is-cracked');
+          legEl.classList.add('is-fallen');
+        }, HANG_CRACK_MS);
+      }
+      const stool = svg.querySelector('.hang-stool');
+      stool.style.setProperty('--lean', `${fallen * 2}deg`);
+      stool.style.setProperty('--amp', `${1.2 + hang.errors * 1.2}deg`);
+      stage.classList.toggle('is-dead', hang.status === 'lost');
+      svg.querySelector('title').textContent = hang.status === 'lost'
+        ? "Impiccato: lo sgabello è caduto"
+        : `Impiccato: errori ${hang.errors} su ${HANG_MAX_ERRORS}, gambe dello sgabello rimaste ${4 - fallen} su 4`;
+      if (shake) {
+        stage.classList.remove('is-shaking');
+        void stage.offsetWidth;
+        stage.classList.add('is-shaking');
+      }
+    }
+
+    function renderHang(shake = false) {
+      $('hang-info').innerHTML = hangInfoHtml();
+      $('hang-clues').innerHTML = hangCluesHtml();
+      $('hang-panel').classList.toggle('is-over', Boolean(hang) && hang.status !== 'playing');
+      $('hang-keys').hidden = !hang || hang.status !== 'playing';
+      if (!hang) return;
+      $('hang-keys').querySelectorAll('.hang-key').forEach((btn) => {
+        const l = btn.dataset.letter;
+        const tried = hang.guessed.has(l);
+        const hit = tried && hang.letters.has(l);
+        btn.classList.toggle('is-hit', hit);
+        btn.classList.toggle('is-miss', tried && !hit);
+        btn.disabled = tried;
+        btn.setAttribute('aria-label', tried ? `Lettera ${l}, ${hit ? 'presente' : 'assente'}` : `Lettera ${l}`);
+      });
+      hangStageUpdate(shake);
+    }
+
+    $('hang-stage').addEventListener('animationend', (e) => {
+      if (e.animationName === 'hang-shake') $('hang-stage').classList.remove('is-shaking');
+    });
+
+    $('hang-keys').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-letter]');
+      if (!btn || btn.disabled) return;
+      // Il tasto appena usato si disattiva: il fuoco passa al tasto libero successivo
+      const keys = [...$('hang-keys').querySelectorAll('.hang-key')];
+      const hadFocus = document.activeElement === btn;
+      hangGuess(btn.dataset.letter);
+      if (hadFocus && hang && hang.status === 'playing') {
+        const start = keys.indexOf(btn);
+        const next = keys.slice(start + 1).concat(keys.slice(0, start)).find((k) => !k.disabled);
+        if (next) next.focus({ preventScroll: true });
+      }
+    });
+
+    $('hang').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-hang], button[data-hang-open]');
+      if (!btn) return;
+      if (btn.dataset.hang === 'restart') {
+        hangStart();
+        gameScrollTop();
+        const first = $('hang-keys').querySelector('.hang-key');
+        if (first) first.focus({ preventScroll: true });
+      } else if (btn.dataset.hangOpen) {
+        const evt = findEventById(btn.dataset.hangOpen);
+        if (evt) gameShowEvent(evt);
+      }
+    });
+
+    // Tastiera fisica, solo con il gioco visibile e fuori dai campi di testo
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !hangIsVisible() || !hang) return;
+      if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      const letter = hangLetter(e.key || '');
+      if (!letter || e.key.length !== 1 || hang.status !== 'playing') return;
+      e.preventDefault();
+      hangGuess(letter);
+    });
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {

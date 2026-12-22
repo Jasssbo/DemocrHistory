@@ -34,6 +34,7 @@ Nelle revisioni su più schede procedi per lotti di **5-8 schede per turno**, co
    `--require-nel-mondo` vale per l'archivio principale.
    `check_style.py` segnala le anomalie di leggibilità e frammentazione (`--frammentate` ordina per eccesso di micro-frasi); con `--confronta HEAD` mostra che cosa è sparito o comparso in una riscrittura.
    `sample_claims.py` estrae alcune citazioni a caso da confrontare con il documento: usalo per le revisioni, non come prova che il resto sia corretto.
+   `update_hangman_people.py --scrivi` aggiorna le persone del gioco «L'impiccato» in `OpenChronichles.html` (serve la rete: interroga Wikipedia e Wikidata); senza `--scrivi` stampa solo la classifica.
 8. **Aggiorna `Implementazioni Future.md`** con atti non trovati, file troppo grandi o non scaricabili, affermazioni senza riscontro ufficiale, discordanze e altre informazioni utili in futuro.
 9. **Consegna** all'utente il riepilogo delle modifiche, l'elenco del punto 3 e tutto ciò che non hai potuto verificare. Non fare commit.
 
