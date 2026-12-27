@@ -2489,6 +2489,318 @@
       margin: 8px 0;
     }
 
+    /* ===== Gioco «Passo falso»: disegno e riquadro riprendono quelli dell'Impiccato ===== */
+    .step-answers {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-answers:empty {
+      display: none;
+    }
+
+    .step-answer {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 4px 12px;
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 16px;
+      border: 1px solid var(--line-hover);
+      border-radius: var(--radius-sm);
+      background: var(--panel);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.45;
+      text-align: left;
+      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+
+    button.step-answer {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .step-num {
+      color: var(--muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-answer small {
+      grid-column: 2;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+
+    @media (hover: hover) {
+      button.step-answer:not(:disabled):not(.picked):hover {
+        border-color: var(--ink);
+        background: var(--subtle);
+      }
+    }
+
+    .step-answer:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .step-answer.picked,
+    .step-answer.is-right {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .step-answer.picked .step-num,
+    .step-answer.picked small,
+    .step-answer.is-right .step-num,
+    .step-answer.is-right small {
+      color: var(--paper);
+    }
+
+    /* Risposta sbagliata: segno, tratteggio e testo barrato, non solo un colore più chiaro */
+    .step-answer.is-wrong {
+      border-style: dashed;
+      background: transparent;
+      color: var(--muted);
+      cursor: default;
+    }
+
+    .step-answer.is-wrong .step-text {
+      text-decoration: line-through;
+    }
+
+    .step-answer.is-idle {
+      background: transparent;
+      color: var(--ink-secondary);
+    }
+
+    .step-solution p {
+      margin: 10px 0 0;
+      color: var(--ink-secondary);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .step-solution .step-source {
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .step-solution .cat-chips {
+      margin-top: 8px;
+    }
+
+    .step-solution .game-actions {
+      margin-top: 12px;
+    }
+
+    /* L'omino è disegnato intorno al proprio centro: translate lo posa sul gradino, rotate lo fa rotolare */
+    .step-walker {
+      transform: translate(62px, 36px);
+    }
+
+    .step-eyes-dead {
+      opacity: 0;
+    }
+
+    .step-stage.is-entering .step-walker {
+      animation: step-enter .9s linear;
+    }
+
+    .step-stage.is-entering .step-limb-a {
+      animation: step-swing .3s ease-in-out 3;
+    }
+
+    .step-stage.is-entering .step-limb-b {
+      animation: step-swing-back .3s ease-in-out 3;
+    }
+
+    @keyframes step-enter {
+      from { transform: translate(14px, 36px); }
+    }
+
+    @keyframes step-swing {
+      50% { transform: rotate(38deg); }
+    }
+
+    @keyframes step-swing-back {
+      50% { transform: rotate(-38deg); }
+    }
+
+    /* Primo errore: manca il gradino e resta in bilico su quello sotto */
+    .step-stage.is-stumbling .step-walker {
+      transform: translate(100px, 57px) rotate(24deg);
+      animation: step-trip .9s ease-out;
+    }
+
+    .step-stage.is-stumbling .step-leg.step-limb-a,
+    .step-stage.is-dead .step-leg.step-limb-a {
+      transform: rotate(48deg);
+    }
+
+    .step-stage.is-stumbling .step-leg.step-limb-b {
+      transform: rotate(-10deg);
+    }
+
+    .step-stage.is-stumbling .step-arm.step-limb-a {
+      transform: rotate(75deg);
+    }
+
+    .step-stage.is-stumbling .step-arm.step-limb-b {
+      transform: rotate(-85deg);
+    }
+
+    .step-stage.is-stumbling .step-limb-a,
+    .step-stage.is-stumbling .step-limb-b {
+      transition: transform .3s ease-out;
+    }
+
+    @keyframes step-trip {
+      0% { transform: translate(62px, 36px); }
+      30% { transform: translate(82px, 32px) rotate(16deg); }
+      55% { transform: translate(101px, 58px) rotate(46deg); }
+      78% { transform: translate(99px, 57px) rotate(12deg); }
+      100% { transform: translate(100px, 57px) rotate(24deg); }
+    }
+
+    /* Risposta giusta: scende le scale; se aveva inciampato, prima si rimette in piedi */
+    .step-stage.is-safe .step-walker {
+      transform: translate(198px, 116px);
+      animation: step-descend 1.6s linear;
+    }
+
+    .step-stage.is-safe.is-recovered .step-walker {
+      animation: step-recover 2s linear;
+    }
+
+    .step-stage.is-safe .step-arm.step-limb-a {
+      transform: rotate(76deg);
+      transition: transform .3s 1.5s ease-out;
+    }
+
+    .step-stage.is-safe .step-arm.step-limb-b {
+      transform: rotate(-76deg);
+      transition: transform .3s 1.5s ease-out;
+    }
+
+    .step-stage.is-safe .step-leg.step-limb-a {
+      animation: step-swing .32s ease-in-out 5;
+    }
+
+    .step-stage.is-safe .step-leg.step-limb-b {
+      animation: step-swing-back .32s ease-in-out 5;
+    }
+
+    .step-stage.is-safe.is-recovered .step-arm {
+      transition-delay: 1.9s;
+    }
+
+    .step-stage.is-safe.is-recovered .step-leg {
+      animation-delay: .4s;
+    }
+
+    @keyframes step-descend {
+      0% { transform: translate(62px, 36px); }
+      14% { transform: translate(78px, 36px); }
+      20% { transform: translate(88px, 33px); }
+      30% { transform: translate(98px, 56px); }
+      36% { transform: translate(112px, 53px); }
+      46% { transform: translate(124px, 76px); }
+      52% { transform: translate(138px, 73px); }
+      62% { transform: translate(150px, 96px); }
+      68% { transform: translate(163px, 93px); }
+      78% { transform: translate(174px, 116px); }
+      100% { transform: translate(198px, 116px); }
+    }
+
+    @keyframes step-recover {
+      0% { transform: translate(100px, 57px) rotate(24deg); }
+      10% { transform: translate(98px, 56px) rotate(-10deg); }
+      20%, 28% { transform: translate(98px, 56px); }
+      36% { transform: translate(112px, 53px); }
+      48% { transform: translate(124px, 76px); }
+      55% { transform: translate(138px, 73px); }
+      67% { transform: translate(150px, 96px); }
+      74% { transform: translate(163px, 93px); }
+      84% { transform: translate(174px, 116px); }
+      100% { transform: translate(198px, 116px); }
+    }
+
+    /* Secondo errore: rotola giù, un colpo per gradino, e resta a terra */
+    .step-stage.is-dead .step-walker {
+      transform: translate(196px, 136px) rotate(442deg);
+      animation: step-tumble 1.7s linear;
+    }
+
+    .step-stage.is-dead .step-leg.step-limb-b {
+      transform: rotate(18deg);
+    }
+
+    .step-stage.is-dead .step-arm.step-limb-a {
+      transform: rotate(60deg);
+    }
+
+    .step-stage.is-dead .step-arm.step-limb-b {
+      transform: rotate(50deg);
+    }
+
+    @keyframes step-tumble {
+      0% { transform: translate(100px, 57px) rotate(24deg); }
+      4% { transform: translate(105px, 41px) rotate(50deg); }
+      9% { transform: translate(110px, 45px) rotate(76deg); }
+      13% { transform: translate(114px, 54px) rotate(101deg); }
+      17% { transform: translate(119px, 63px) rotate(126deg); }
+      22% { transform: translate(124px, 72px) rotate(150deg); }
+      26% { transform: translate(129px, 73px) rotate(174deg); }
+      30% { transform: translate(134px, 73px) rotate(198deg); }
+      34% { transform: translate(138px, 74px) rotate(221deg); }
+      39% { transform: translate(143px, 78px) rotate(244deg); }
+      43% { transform: translate(148px, 84px) rotate(266deg); }
+      47% { transform: translate(153px, 92px) rotate(288deg); }
+      52% { transform: translate(158px, 98px) rotate(309deg); }
+      56% { transform: translate(162px, 98px) rotate(329deg); }
+      60% { transform: translate(167px, 99px) rotate(349deg); }
+      64% { transform: translate(172px, 102px) rotate(368deg); }
+      69% { transform: translate(177px, 101px) rotate(386deg); }
+      73% { transform: translate(182px, 101px) rotate(403deg); }
+      77% { transform: translate(186px, 102px) rotate(418deg); }
+      82% { transform: translate(191px, 109px) rotate(432deg); }
+      86% { transform: translate(196px, 118px) rotate(442deg); }
+      92% { transform: translate(196px, 136px) rotate(442deg); }
+      96% { transform: translate(196px, 132px) rotate(439deg); }
+      100% { transform: translate(196px, 136px) rotate(442deg); }
+    }
+
+    .step-stage.is-dead .step-eyes-dead {
+      opacity: 1;
+      transition: opacity .1s 1.5s;
+    }
+
+    .step-stage.is-dead .step-eyes-alive {
+      opacity: 0;
+      transition: opacity .1s 1.5s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .step-stage * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 400px) {
+      #tab-game .games-btn {
+        padding-inline: 4px;
+      }
+    }
 
     .cat-filter-btn.active:not(.cat-filter-all)::before {
       content: "✓";
@@ -2658,12 +2970,13 @@
       </div>
       <button id="btn-close-game" class="btn btn-secondary btn-sm" type="button">Torna all'archivio</button>
     </div>
-    <!-- #games contiene i due giochi; syncLayoutNodes lo sposta qui (desktop) o in #tab-game (mobile) -->
+    <!-- #games contiene i tre giochi; syncLayoutNodes lo sposta qui (desktop) o in #tab-game (mobile) -->
     <div id="games" class="games">
       <div class="games-bar">
         <div class="games-switch" role="group" aria-label="Scegli il gioco">
           <button type="button" class="games-btn active" data-games="order" aria-pressed="true">Prima o dopo</button>
           <button type="button" class="games-btn" data-games="hang" aria-pressed="false">L'impiccato</button>
+          <button type="button" class="games-btn" data-games="step" aria-pressed="false">Passo falso</button>
         </div>
       </div>
       <div id="game" class="game">
@@ -2680,6 +2993,18 @@
         </section>
         <div id="hang-clues" class="game-line hang-clues" role="group" aria-label="Indizi"></div>
         <div id="hang-live" class="game-live" role="status"></div>
+      </div>
+      <!-- Gioco «Passo falso» (contenuto generato da stepStart e renderStep) -->
+      <div id="step" class="game step" hidden>
+        <section id="step-panel" class="game-panel hang-panel" aria-label="Domanda">
+          <div id="step-stage" class="step-stage"></div>
+          <div id="step-info" class="step-info"></div>
+        </section>
+        <div class="game-line">
+          <div id="step-answers" class="step-answers" role="group" aria-label="Risposte"></div>
+          <div id="step-solution"></div>
+        </div>
+        <div id="step-live" class="game-live" role="status"></div>
       </div>
     </div>
   </dialog>
@@ -3801,6 +4126,7 @@
       selectFirstEvent();
       gameReset();
       hangReset();
+      stepReset();
     }
 
     function updateHeaderUI() {
@@ -5066,7 +5392,7 @@
 
     function gameScrollTop() {
       if (isMobileLayout()) window.scrollTo(0, 0);
-      else $(gamesActive === 'hang' ? 'hang' : 'game').scrollTop = 0;
+      else $(GAMES_INFO[gamesActive].panel).scrollTop = 0;
     }
 
     function gameShowEvent(evt) {
@@ -5088,27 +5414,26 @@
 
     // ===== Selettore dei giochi =====
     const GAMES_INFO = {
-      order: { title: 'Prima o dopo', subtitle: null },
-      hang: { title: "L'impiccato", subtitle: 'Indovina il personaggio, una lettera alla volta' }
+      order: { title: 'Prima o dopo', subtitle: null, panel: 'game', open: gameOpen },
+      hang: { title: "L'impiccato", subtitle: 'Indovina il personaggio, una lettera alla volta', panel: 'hang', open: hangOpen },
+      step: { title: 'Passo falso', subtitle: 'Come è successo? Il secondo errore è fatale', panel: 'step', open: stepOpen }
     };
     let gamesActive = 'order';
     // I sottotitoli di «Prima o dopo» restano quelli scritti nel markup
     document.querySelectorAll('.game-subtitle').forEach((el) => { el.dataset.order = el.textContent; });
 
     function gamesOpen() {
-      if (gamesActive === 'hang') hangOpen();
-      else gameOpen();
+      GAMES_INFO[gamesActive].open();
     }
 
     function gamesSelect(name) {
-      gamesActive = name === 'hang' ? 'hang' : 'order';
+      gamesActive = GAMES_INFO[name] ? name : 'order';
       document.querySelectorAll('.games-btn').forEach((btn) => {
         const on = btn.dataset.games === gamesActive;
         btn.classList.toggle('active', on);
         btn.setAttribute('aria-pressed', String(on));
       });
-      $('game').hidden = gamesActive !== 'order';
-      $('hang').hidden = gamesActive !== 'hang';
+      for (const [key, { panel }] of Object.entries(GAMES_INFO)) $(panel).hidden = key !== gamesActive;
       const info = GAMES_INFO[gamesActive];
       $('game-heading').textContent = info.title;
       document.querySelectorAll('.game-subtitle').forEach((el) => {
@@ -5642,6 +5967,1621 @@
       if (!letter || e.key.length !== 1 || hang.status !== 'playing') return;
       e.preventDefault();
       hangGuess(letter);
+    });
+
+    // ===== Gioco «Passo falso» =====
+    // Come è successo? Un evento a caso e quattro risposte. Per ogni evento il primo errore si perdona,
+    // il secondo chiude la partita. Come gli altri giochi vive solo in memoria.
+    // Le domande stanno qui e non in data/, dove ogni JSON è un archivio: le risposte false non vanno
+    // mescolate ai fatti verificati. Campi:
+    //   data, titolo: individuano la scheda (se manca nell'archivio caricato, la domanda si salta);
+    //   tipo: le risposte giuste si prestano come false solo fra domande dello stesso tipo;
+    //   giusta: senza nomi, luoghi o date, che smaschererebbero il prestito;
+    //   false: due alternative scritte apposta, false secondo le fonti della scheda;
+    //   evita: titoli la cui risposta giusta sarebbe vera o ambigua anche per questo evento.
+    // Regole e controllo: SKILL.md e scripts/check_passo_falso.py. Il blocco dev'essere JSON valido.
+    const STEP_QUESTIONS =
+    // INIZIO DOMANDE PASSO FALSO
+    [
+      {
+        "data": "1946-12-26",
+        "titolo": "Fondazione del Movimento Sociale Italiano",
+        "tipo": "partito",
+        "domanda": "Come nasce il Movimento Sociale Italiano?",
+        "giusta": "Piccoli gruppi separati si accordano in una riunione e danno vita a un partito unico",
+        "false": [
+          "Un giornale di grande successo trasforma i circoli dei propri lettori in un partito politico",
+          "Alcuni deputati lasciano i loro partiti e formano prima un gruppo in Parlamento"
+        ],
+        "spiegazione": "Il 3 dicembre 1946 si riuniscono i rappresentanti di vari gruppi neofascisti e nazionalisti. Il 26 dicembre il partito viene fondato ufficialmente nello studio del padre di Arturo Michelini.",
+        "fonte": "Wikipedia, voce «Movimento Sociale Italiano», che per la riunione del 3 dicembre cita la scheda sul partito dell'archivio online del Senato; per il 26 dicembre anche Treccani, Dizionario Biografico, «Giorgio Almirante»",
+        "evita": [
+          "Fine del Non expedit e nascita del Partito Popolare Italiano"
+        ]
+      },
+      {
+        "data": "1947-01-11",
+        "titolo": "Scissione di Palazzo Barberini: Saragat lascia il Partito socialista",
+        "tipo": "partito",
+        "domanda": "Come nasce il nuovo partito socialista di Giuseppe Saragat?",
+        "giusta": "Una minoranza si stacca durante il congresso, si riunisce altrove e fonda un nuovo partito",
+        "false": [
+          "Il congresso espelle una corrente troppo critica, che viene accolta in un partito già esistente",
+          "Due partiti già presenti in Parlamento si fondono dopo una sconfitta elettorale"
+        ],
+        "spiegazione": "Durante il congresso socialista Saragat annuncia il distacco della minoranza, che si riunisce a Palazzo Barberini e fonda il Partito Socialista dei Lavoratori Italiani. Lo scontro riguarda i rapporti con i comunisti.",
+        "fonte": "Camera dei deputati, Portale storico, cronologia dell'Assemblea costituente, 9 gennaio 1947",
+        "evita": [
+          "Scissione dal MSI e fondazione di Avanguardia Nazionale Giovanile di Stefano Delle Chiaie",
+          "Scissione dal MSI e nascita del Centro Studi Ordine Nuovo di Pino Rauti",
+          "Fondazione dell'«Unione Democratica per la Nuova Repubblica» di Randolfo Pacciardi"
+        ]
+      },
+      {
+        "data": "1991-02-03",
+        "titolo": "Scioglimento del PCI e svolta della Bolognina con la nascita del PDS",
+        "tipo": "partito",
+        "domanda": "Come nasce il Partito Democratico della Sinistra?",
+        "giusta": "Un partito vota in congresso il proprio scioglimento e rinasce con un nome nuovo",
+        "false": [
+          "Due partiti fino ad allora rivali si uniscono in vista delle elezioni politiche",
+          "Il segretario di un partito si dimette e ne fonda un altro con pochi fedelissimi"
+        ],
+        "spiegazione": "A Rimini, nel suo XX e ultimo congresso, il Partito Comunista Italiano approva a maggioranza la nascita di una nuova formazione politica, il Partito Democratico della Sinistra.",
+        "fonte": "Camera dei deputati, Portale storico, cronologia della X legislatura, 31 gennaio 1991; per il voto sullo scioglimento Wikipedia, voce «Svolta della Bolognina», che cita Ilaria Romeo, «C'era una volta il Pci», Collettiva, 12 novembre 2022",
+        "evita": []
+      },
+      {
+        "data": "1972-05-31",
+        "titolo": "Strage di Peteano e depistaggi nelle indagini",
+        "tipo": "attentato",
+        "domanda": "Come vengono uccisi i tre carabinieri a Peteano?",
+        "giusta": "Una telefonata anonima segnala un'auto imbottita di esplosivo, che scoppia quando si apre il cofano",
+        "false": [
+          "Una bomba a orologeria, nascosta in una borsa da viaggio, scoppia all'ingresso di una caserma affollata",
+          "Una mina, sepolta al margine della strada, scoppia sotto le ruote di una pattuglia"
+        ],
+        "spiegazione": "Una telefonata anonima richiama una pattuglia vicino a una Fiat 500 abbandonata, con il parabrezza forato da colpi di pistola. Quando i militari aprono il cofano, la bomba esplode.",
+        "fonte": "Elaborato Bertoni, Bielli e altri, Commissione Stragi, Doc. XXIII n. 64 (2000), p. 171",
+        "evita": [
+          "Strage di Ciaculli e prima guerra di mafia"
+        ]
+      },
+      {
+        "data": "1980-01-06",
+        "titolo": "Omicidio del presidente della Regione Siciliana Piersanti Mattarella",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso Piersanti Mattarella?",
+        "giusta": "Un killer a piedi si avvicina all'auto ferma vicino a casa e spara più volte a chi è al volante",
+        "false": [
+          "Un finto fattorino suona alla porta di casa e spara appena qualcuno viene ad aprire",
+          "Un tiratore, appostato alla finestra di un palazzo vicino, spara un solo colpo con un fucile di precisione"
+        ],
+        "spiegazione": "Mattarella è al volante, fermo sul passo carrabile, mentre i familiari salgono in auto per andare a messa. Un giovane si avvicina, spara, riceve un'altra arma da un complice e torna a sparare.",
+        "fonte": "Corte d'assise di Palermo, sentenza del 12 aprile 1995 sui delitti politici, parte 1, pp. 17-18",
+        "evita": [
+          "Assassinio a Milano del commissario liquidatore Giorgio Ambrosoli e finto sequestro di Michele Sindona",
+          "Omicidio del giornalista d'inchiesta Mino Pecorelli a Roma",
+          "Assassinio del magistrato Vittorio Occorsio a Roma da parte di Ordine Nuovo",
+          "Omicidio del giornalista Giuseppe Fava a Catania",
+          "Uccisione di Stefano Bontate e inizio della seconda guerra di mafia",
+          "Omicidio mafioso a Valderice del sostituto procuratore di Trapani Giangiacomo Ciaccio Montalto",
+          "Strage del Pilastro a Bologna: la banda della Uno Bianca uccide tre giovani carabinieri"
+        ]
+      },
+      {
+        "data": "1982-09-03",
+        "titolo": "Strage di via Carini: uccisione del prefetto Carlo Alberto dalla Chiesa",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso il prefetto Carlo Alberto dalla Chiesa?",
+        "giusta": "Un commando affianca le auto in marcia e apre il fuoco con fucili d'assalto",
+        "false": [
+          "Un finto posto di blocco ferma l'auto e alcuni uomini in divisa aprono il fuoco",
+          "Una bomba, nascosta in un cassonetto, scoppia al passaggio dell'auto"
+        ],
+        "spiegazione": "In via Carini gli assassini, su una moto e un'auto, raggiungono la A112 guidata dalla moglie Emanuela Setti Carraro e l'auto dell'agente di scorta Domenico Russo, poi sparano con i kalashnikov.",
+        "fonte": "Wikipedia, voce «Strage di via Carini», che cita «la Repubblica», 26 febbraio 2002; moto e kalashnikov anche in un'audizione della Commissione Stragi, Doc. XXIII n. 64, vol. II, tomo II, p. 680",
+        "evita": [
+          "Omicidio del giudice Rosario Livatino ad Agrigento",
+          "Omicidio del segretario regionale del PCI Pio La Torre a Palermo",
+          "Assassinio del magistrato Vittorio Occorsio a Roma da parte di Ordine Nuovo",
+          "Omicidio dell'onorevole Salvo Lima a Palermo",
+          "Omicidio a Valderice del giornalista e sociologo Mauro Rostagno",
+          "Assassinio del procuratore Pietro Scaglione e dell'agente Antonio Lorusso a Palermo",
+          "Uccisione di Stefano Bontate e inizio della seconda guerra di mafia",
+          "Omicidio mafioso a Valderice del sostituto procuratore di Trapani Giangiacomo Ciaccio Montalto",
+          "Strage del Pilastro a Bologna: la banda della Uno Bianca uccide tre giovani carabinieri"
+        ]
+      },
+      {
+        "data": "1983-07-29",
+        "titolo": "Strage di via Pipitone Federico: omicidio del giudice Rocco Chinnici",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso il giudice Rocco Chinnici?",
+        "giusta": "Un'auto carica di esplosivo, parcheggiata davanti a casa, scoppia all'uscita dal portone",
+        "false": [
+          "Un pacco bomba, arrivato in ufficio con la posta del mattino, scoppia al momento dell'apertura",
+          "Un ordigno, fissato sotto l'auto di servizio, scoppia all'accensione del motore"
+        ],
+        "spiegazione": "Una Fiat 126 con 75 chili di tritolo, parcheggiata all'altezza del portone, esplode mentre Chinnici esce e va verso l'auto blindata. Muoiono anche due carabinieri della scorta e il portiere.",
+        "fonte": "F. Iadeluca (a cura di), Storia di Rocco Chinnici, pp. 4-5",
+        "evita": [
+          "Strage di Pizzolungo a Trapani: attentato mafioso contro il giudice Carlo Palermo",
+          "Strage di via D'Amelio: uccisione di Paolo Borsellino e dei cinque agenti della scorta"
+        ]
+      },
+      {
+        "data": "1992-05-23",
+        "titolo": "Strage di Capaci: uccisione di Giovanni Falcone, Francesca Morvillo e agenti di scorta",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso il giudice Giovanni Falcone?",
+        "giusta": "Una carica, nascosta in un cunicolo sotto la strada, scoppia al passaggio delle auto",
+        "false": [
+          "Un camion carico di tritolo, fermo sulla corsia di emergenza, scoppia accanto alle auto",
+          "Un razzo, lanciato da un'altura vicina, colpisce la prima auto della scorta"
+        ],
+        "spiegazione": "L'esplosivo è nel cunicolo sotto l'autostrada, come riferisce il collaboratore di giustizia Calogero Ganci. Per la Cassazione lo scoppio apre un cratere largo oltre 10 metri e profondo 4.",
+        "fonte": "Corte d'assise di Firenze, sentenza del 6 giugno 1998, p. 896; Cassazione, sentenza n. 1157/08, p. 2",
+        "evita": []
+      },
+      {
+        "data": "1919-01-18",
+        "titolo": "Fine del Non expedit e nascita del Partito Popolare Italiano",
+        "tipo": "partito",
+        "domanda": "Come nasce il Partito Popolare Italiano?",
+        "giusta": "Una commissione pubblica un appello a tutto il Paese insieme al programma del partito",
+        "false": [
+          "Un sindacato, dopo un grande sciopero, si trasforma in un partito politico",
+          "Alcuni deputati appena eletti escono dalla maggioranza e si danno un nome e un simbolo comuni"
+        ],
+        "spiegazione": "Il 18 gennaio 1919 una commissione di dirigenti cattolici, ispirata da don Luigi Sturzo, pubblica il programma e l'appello «A tutti gli uomini liberi e forti». Si era riunita a dicembre con l'assenso della Santa Sede.",
+        "fonte": "Camera dei deputati, Portale storico, cronologia della XXIV legislatura del Regno, 18 gennaio 1919; per il testo dell'appello Istituto Luigi Sturzo, «Ai liberi e forti: un secolo dopo»",
+        "evita": [
+          "Fondazione del Movimento Sociale Italiano",
+          "Nascita del Movimento Indipendentista Siciliano (MIS)"
+        ]
+      },
+      {
+        "data": "1979-07-11",
+        "titolo": "Assassinio a Milano del commissario liquidatore Giorgio Ambrosoli e finto sequestro di Michele Sindona",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso l'avvocato Giorgio Ambrosoli?",
+        "giusta": "Uno sconosciuto avvicina la vittima sotto casa, si scusa e subito dopo spara",
+        "false": [
+          "Una bomba, collegata alla porta dell'ufficio, scoppia quando qualcuno la apre",
+          "Un killer, nascosto nell'androne, colpisce con un coltello e fugge a piedi"
+        ],
+        "spiegazione": "Ambrosoli rientra dopo una serata con amici. Davanti al portone il sicario William Joseph Aricò lo avvicina, si scusa e gli spara quattro colpi. Nel 1986 il banchiere Michele Sindona è condannato in primo grado all'ergastolo come mandante.",
+        "fonte": "Wikipedia, voce «Giorgio Ambrosoli», che per il sicario cita «la Repubblica», 20 maggio 1984, e il «Corriere della Sera», 10 luglio 2016; la scena sotto casa e la condanna di Sindona non hanno una nota",
+        "evita": [
+          "Omicidio del presidente della Regione Siciliana Piersanti Mattarella",
+          "Omicidio del giornalista d'inchiesta Mino Pecorelli a Roma"
+        ]
+      },
+      {
+        "data": "1990-09-21",
+        "titolo": "Omicidio del giudice Rosario Livatino ad Agrigento",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso il giudice Rosario Livatino?",
+        "giusta": "L'auto viene raggiunta in viaggio e la vittima, in fuga a piedi, è inseguita in una scarpata",
+        "false": [
+          "Una bomba, nascosta sotto un viadotto e collegata a un lungo cavo, scoppia al passaggio dell'auto",
+          "Un sicario, travestito da guardia, aspetta nei corridoi del tribunale e spara"
+        ],
+        "spiegazione": "Livatino va in tribunale senza scorta, seguito da una moto. La sua Ford Fiesta viene colpita sulla statale 640; il giudice cerca scampo nella scarpata, dove un killer lo raggiunge e lo uccide.",
+        "fonte": "F. Iadeluca e altri (a cura di), Storia di Rosario Livatino, pp. 3-5",
+        "evita": [
+          "Strage di via Carini: uccisione del prefetto Carlo Alberto dalla Chiesa",
+          "Omicidio del segretario regionale del PCI Pio La Torre a Palermo",
+          "Assassinio del magistrato Vittorio Occorsio a Roma da parte di Ordine Nuovo",
+          "Omicidio dell'onorevole Salvo Lima a Palermo",
+          "Omicidio a Valderice del giornalista e sociologo Mauro Rostagno",
+          "Uccisione di Stefano Bontate e inizio della seconda guerra di mafia",
+          "Omicidio mafioso a Valderice del sostituto procuratore di Trapani Giangiacomo Ciaccio Montalto",
+          "Strage del Pilastro a Bologna: la banda della Uno Bianca uccide tre giovani carabinieri"
+        ]
+      },
+      {
+        "data": "1971-08-05",
+        "titolo": "Inchiesta sulle 350.000 schedature illegali della FIAT a Torino",
+        "tipo": "scoperta",
+        "domanda": "Come viene scoperto l'archivio delle schedature della FIAT?",
+        "giusta": "La causa di lavoro di un dipendente licenziato mette un magistrato sulla pista giusta",
+        "false": [
+          "Un sindacalista entra di notte negli uffici, fotografa le carte di nascosto e le porta in Parlamento",
+          "Un dirigente in lite con l'azienda spedisce le carte a un quotidiano"
+        ],
+        "spiegazione": "Un fattorino licenziato in tronco racconta in tribunale che il suo vero compito era raccogliere informazioni sui dipendenti. Il fascicolo passa alla pretura penale e il pretore perquisisce gli uffici.",
+        "fonte": "Università di Torino, studio sull'archivio di Bianca Guidetti Serra, p. 132",
+        "evita": [
+          "Scoperta degli elenchi della loggia massonica segreta P2 a Castiglion Fibocchi"
+        ]
+      },
+      {
+        "data": "1972-02-24",
+        "titolo": "Scoperta del deposito NASCO di Gladio ad Aurisina e occultamento degli arsenali da parte del SID",
+        "tipo": "scoperta",
+        "domanda": "Come viene scoperto il deposito segreto di armi di Aurisina?",
+        "giusta": "I carabinieri del posto si imbattono per caso in un nascondiglio",
+        "false": [
+          "Un informatore indica il punto preciso in cambio di uno sconto di pena",
+          "Un'esplosione accidentale rivela che cosa si nasconde sotto terra"
+        ],
+        "spiegazione": "I carabinieri di Aurisina trovano casualmente uno dei depositi della rete Gladio. Il servizio segreto militare interviene per non farsi collegare al materiale e ottiene l'archiviazione dell'inchiesta.",
+        "fonte": "Commissione Stragi, relazione su Gladio, Doc. XXIII n. 51 (1992), p. 23; elaborato Bertoni, Bielli e altri (2000), p. 80",
+        "evita": []
+      },
+      {
+        "data": "1981-03-17",
+        "titolo": "Scoperta degli elenchi della loggia massonica segreta P2 a Castiglion Fibocchi",
+        "tipo": "scoperta",
+        "domanda": "Come vengono trovati gli elenchi della loggia P2?",
+        "giusta": "Una perquisizione, ordinata per l'inchiesta su un'altra vicenda, porta a un elenco di nomi",
+        "false": [
+          "Un iscritto pentito si presenta ai giudici e consegna la propria copia dell'elenco, tenuta in cassaforte",
+          "Un giornale pubblica i nomi, ricevuti in redazione dentro una busta anonima"
+        ],
+        "spiegazione": "I giudici milanesi Turone e Colombo, che indagano sul caso Sindona, fanno perquisire dalla Guardia di Finanza gli uffici e la residenza di Licio Gelli. Lì vengono sequestrate le liste degli iscritti.",
+        "fonte": "Commissione P2, relazione conclusiva Anselmi (1984), pp. 33-34",
+        "evita": [
+          "Inchiesta di Padova sull'organizzazione clandestina «Rosa dei Venti»"
+        ]
+      },
+      {
+        "data": "1990-10-24",
+        "titolo": "Giulio Andreotti rivela in Parlamento l'esistenza della rete Gladio",
+        "tipo": "scoperta",
+        "domanda": "Come viene scoperta la rete clandestina Gladio?",
+        "giusta": "Un giudice che indaga su una strage ottiene di consultare gli archivi dei servizi segreti",
+        "false": [
+          "Un governo alleato pubblica per errore un documento riservato dei propri archivi militari",
+          "Un incendio in una caserma abbandonata fa affiorare un registro con i nomi di tutti gli aderenti"
+        ],
+        "spiegazione": "Il giudice veneziano Felice Casson, che indaga sulla strage di Peteano, è autorizzato dal presidente del Consiglio Andreotti ad accedere agli archivi del SISMI. In ottobre Andreotti ammette l'esistenza della rete davanti al Parlamento.",
+        "fonte": "Wikipedia, voce «Operazione Gladio», che non indica una fonte per l'accesso di Casson agli archivi; per l'ammissione di Andreotti elaborato De Luca, Commissione Stragi, Doc. XXIII n. 64, vol. I, tomo IV, p. 23",
+        "evita": [
+          "Scoperta dell'archivio dell'Ufficio affari riservati in circonvallazione Appia"
+        ]
+      },
+      {
+        "data": "1996-11-20",
+        "titolo": "Scoperta dell'archivio dell'Ufficio affari riservati in circonvallazione Appia",
+        "tipo": "scoperta",
+        "domanda": "Come viene scoperto l'archivio di circonvallazione Appia?",
+        "giusta": "Un ricercatore nota che negli archivi mancano carte attese e fa partire una ricerca a mano",
+        "false": [
+          "Un operaio, durante un trasloco, nota alcune casse senza etichetta e avverte subito un giornalista",
+          "Un funzionario in pensione rivela in un libro dove si trovano le carte"
+        ],
+        "spiegazione": "Lo storico Aldo Giannuli, consulente del giudice Salvini, segnala incongruenze nell'archivio informatizzato della polizia di prevenzione. Il personale cerca allora a mano in tutti i depositi e l'8 ottobre 1996 trova un fascicolo mai catalogato.",
+        "fonte": "Audizione del ministro Napolitano, Commissione Stragi, Doc. XXIII n. 64, vol. II, tomo I, p. 54",
+        "evita": [
+          "Giulio Andreotti rivela in Parlamento l'esistenza della rete Gladio"
+        ]
+      },
+      {
+        "data": "1960-04-25",
+        "titolo": "Scissione dal MSI e fondazione di Avanguardia Nazionale Giovanile di Stefano Delle Chiaie",
+        "tipo": "partito",
+        "domanda": "Come nasce Avanguardia Nazionale Giovanile?",
+        "giusta": "Alcuni militanti lasciano un gruppo più teorico e ne creano uno votato all'azione immediata",
+        "false": [
+          "Un'associazione di reduci apre una sezione per i giovani e, dopo pochi anni, le concede l'autonomia",
+          "Due circoli universitari si fondono dopo aver perso le stesse elezioni studentesche"
+        ],
+        "spiegazione": "Stefano Delle Chiaie si allontana da Ordine Nuovo, il movimento neofascista di Pino Rauti, e fonda Avanguardia Nazionale. Ordine Nuovo punta sulla teoria e sui tempi lunghi, il nuovo gruppo sull'azione immediata.",
+        "fonte": "Elaborato Bertoni, Bielli e altri, Commissione Stragi, Doc. XXIII n. 64 (2000), pp. 122 e 125",
+        "evita": [
+          "Scissione di Palazzo Barberini: Saragat lascia il Partito socialista",
+          "Scissione dal MSI e nascita del Centro Studi Ordine Nuovo di Pino Rauti",
+          "Rauti rientra nel MSI e nasce il Movimento Politico Ordine Nuovo"
+        ]
+      },
+      {
+        "data": "1973-05-17",
+        "titolo": "Strage della Questura di Milano compiuta da Gianfranco Bertoli",
+        "tipo": "attentato",
+        "domanda": "Come avviene la strage della Questura di Milano?",
+        "giusta": "Un uomo lancia una bomba a mano, che finisce tra la folla ferma davanti a un edificio",
+        "false": [
+          "Un ordigno a tempo, nascosto in un cestino dei rifiuti, scoppia nel mezzo di una cerimonia",
+          "Un'auto imbottita di esplosivo sfonda un cancello e scoppia nel cortile"
+        ],
+        "spiegazione": "Gianfranco Bertoli lancia una bomba a mano di tipo militare tra la folla davanti alla Questura. Muoiono quattro persone e quarantacinque sono ferite. Secondo l'accusa il bersaglio era il ministro dell'Interno Mariano Rumor.",
+        "fonte": "Ordinanza-sentenza del consigliere istruttore Antonio Lombardi (18 luglio 1998), p. 5",
+        "evita": [
+          "Strage di Piazza della Loggia a Brescia"
+        ]
+      },
+      {
+        "data": "1979-03-20",
+        "titolo": "Omicidio del giornalista d'inchiesta Mino Pecorelli a Roma",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso il giornalista Mino Pecorelli?",
+        "giusta": "Un sicario spara da distanza ravvicinata con una pistola munita di silenziatore",
+        "false": [
+          "Un'auto investe di proposito la vittima, che sta attraversando la strada",
+          "Un veleno, sciolto in un caffè preso al bar sotto l'ufficio, uccide la vittima in poche ore"
+        ],
+        "spiegazione": "La sera del 20 marzo 1979 Pecorelli è ucciso con quattro colpi calibro 7,65, sparati da vicino con una pistola automatica silenziata. Tutti gli imputati sono stati assolti.",
+        "fonte": "Cassazione, Sezioni Unite penali, sentenza sul delitto Pecorelli (2003), p. 1",
+        "evita": [
+          "Omicidio del presidente della Regione Siciliana Piersanti Mattarella",
+          "Assassinio a Milano del commissario liquidatore Giorgio Ambrosoli e finto sequestro di Michele Sindona",
+          "Omicidio del vicequestore Boris Giuliano a Palermo",
+          "Omicidio del magistrato Mario Amato a Roma da parte dei NAR",
+          "Omicidio del procuratore capo di Palermo Gaetano Costa",
+          "Omicidio del giornalista Giuseppe Fava a Catania",
+          "Omicidio del commissario Luigi Calabresi a Milano"
+        ]
+      },
+      {
+        "data": "1980-08-02",
+        "titolo": "Strage di Bologna",
+        "tipo": "attentato",
+        "domanda": "Come avviene la strage alla stazione di Bologna?",
+        "giusta": "Un ordigno, lasciato in una sala affollata, scoppia in mezzo alle persone in attesa",
+        "false": [
+          "Una carica, nascosta lungo i binari, scoppia all'arrivo di un treno",
+          "Un'autobomba, parcheggiata accanto ai taxi in attesa, scoppia davanti all'ingresso principale"
+        ],
+        "spiegazione": "Un potente ordigno, collocato nella sala d'attesa, esplode la mattina del 2 agosto 1980 e uccide ottantacinque persone. Le perizie vi trovano il T4, un esplosivo di grande potenza già usato nella Seconda guerra mondiale.",
+        "fonte": "Cassazione, Sezioni Unite penali, sentenza n. 21 del 23 novembre 1995, pp. 3 e 48",
+        "evita": [
+          "Strage di Piazza Fontana e avvio della strategia della tensione"
+        ]
+      },
+      {
+        "data": "1982-04-30",
+        "titolo": "Omicidio del segretario regionale del PCI Pio La Torre a Palermo",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso il segretario regionale del PCI Pio La Torre?",
+        "giusta": "Un'auto sbarra la strada e ne scendono uomini armati, aiutati da altri due in moto",
+        "false": [
+          "Una bomba, nascosta sotto il palco la notte prima, scoppia all'inizio di un comizio in piazza",
+          "Un cecchino, salito sul tetto di una caserma vicina, spara e poi si dilegua"
+        ],
+        "spiegazione": "Una Fiat Ritmo blocca l'auto di La Torre, guidata da Rosario Di Salvo. Due uomini scendono e sparano, poi ne arrivano altri due in moto. Di Salvo risponde con cinque colpi, ma muore insieme a La Torre.",
+        "fonte": "Corte d'assise di Palermo, sentenza del 12 aprile 1995 sui delitti politici, parte 1, pp. 22-23",
+        "evita": [
+          "Strage di via Carini: uccisione del prefetto Carlo Alberto dalla Chiesa",
+          "Omicidio del giudice Rosario Livatino ad Agrigento",
+          "Assassinio del magistrato Vittorio Occorsio a Roma da parte di Ordine Nuovo",
+          "Omicidio dell'onorevole Salvo Lima a Palermo",
+          "Omicidio a Valderice del giornalista e sociologo Mauro Rostagno",
+          "Assassinio del procuratore Pietro Scaglione e dell'agente Antonio Lorusso a Palermo",
+          "Uccisione di Stefano Bontate e inizio della seconda guerra di mafia",
+          "Omicidio mafioso a Valderice del sostituto procuratore di Trapani Giangiacomo Ciaccio Montalto",
+          "Strage del Pilastro a Bologna: la banda della Uno Bianca uccide tre giovani carabinieri"
+        ]
+      },
+      {
+        "data": "1943-09-12",
+        "titolo": "Liberazione di Mussolini sul Gran Sasso (Operazione Quercia) e nascita della Repubblica di Salò",
+        "tipo": "fuga",
+        "domanda": "Come viene liberato Benito Mussolini sul Gran Sasso?",
+        "giusta": "Un reparto arriva a sorpresa dal cielo e le guardie dell'edificio non oppongono resistenza",
+        "false": [
+          "Un commando, travestito da operai, entra dal retro e corrompe le guardie",
+          "Il prigioniero viene scambiato con un gruppo di ostaggi dopo una lunga trattativa tra i due governi"
+        ],
+        "spiegazione": "Un reparto tedesco atterra con gli alianti accanto all'albergo dove Mussolini è prigioniero. Le guardie italiane non oppongono resistenza e Mussolini viene portato via con un piccolo aereo.",
+        "fonte": "US Army in World War II, Sicily and the Surrender of Italy, cap. 28, p. 537",
+        "evita": []
+      },
+      {
+        "data": "1945-03-04",
+        "titolo": "Evasione del generale Mario Roatta durante il processo per i delitti del SIM e dei fratelli Rosselli",
+        "tipo": "fuga",
+        "domanda": "Come evade il generale Mario Roatta, sotto processo a Roma?",
+        "giusta": "Il prigioniero, ricoverato per motivi di salute, scompare di notte dall'ospedale",
+        "false": [
+          "Un gruppo armato assalta il furgone diretto in tribunale e libera il prigioniero",
+          "Un falso ordine di scarcerazione inganna le guardie, che aprono la cella"
+        ],
+        "spiegazione": "Roatta fugge nella notte fra il 4 e il 5 marzo 1945 dall'ospedale militare in cui è ricoverato. Che qualcuno lo abbia aiutato apparve evidente. Si nasconde nel senese e poi ripara in Spagna.",
+        "fonte": "Relazione di minoranza Carli, Commissione sui crimini nazifascisti (2006), p. 103, nota 154",
+        "evita": []
+      },
+      {
+        "data": "1945-04-26",
+        "titolo": "Salvataggio di Junio Valerio Borghese da parte di James Angleton (OSS) e reti post-belliche RSI",
+        "tipo": "fuga",
+        "domanda": "Secondo il racconto di James Angleton, come viene messo in salvo Junio Valerio Borghese?",
+        "giusta": "Un ufficiale straniero traveste il ricercato da soldato alleato e parte con lui in jeep",
+        "false": [
+          "Un convento ospita il ricercato sotto falso nome e poi lo fa imbarcare di notte",
+          "Un medico compiacente dichiara morto il ricercato, che lascia la città nascosto in un'ambulanza"
+        ],
+        "spiegazione": "In un'intervista del 1976 Angleton, allora ufficiale dei servizi statunitensi, racconta di aver nascosto Borghese a Milano, di avergli fatto indossare un'uniforme americana e di averlo portato a Roma in jeep, per sottrarlo all'esecuzione.",
+        "fonte": "Intervista a James Angleton, «Epoca», 11 febbraio 1976, traduzione della CIA, pp. 2-5",
+        "evita": []
+      },
+      {
+        "data": "1943-07-25",
+        "titolo": "Caduta del fascismo, arresto di Mussolini e prigionia sul Gran Sasso",
+        "tipo": "cattura",
+        "domanda": "Come viene arrestato Benito Mussolini dopo il colloquio con il re?",
+        "giusta": "Un ufficiale gli offre aiuto e lo fa salire su un'ambulanza, che lo porta via",
+        "false": [
+          "Alcuni agenti entrano di notte nella sua casa e lo sorprendono mentre brucia le carte",
+          "Due ufficiali fermano il suo treno in aperta campagna e lo fanno scendere"
+        ],
+        "spiegazione": "Il re gli comunica che deve lasciare il governo. All'uscita Mussolini non trova la sua auto, accetta l'aiuto di un ufficiale dei Carabinieri e sale su un'ambulanza. Solo più tardi capisce di essere in arresto.",
+        "fonte": "US Army in World War II, Sicily and the Surrender of Italy, cap. 14, p. 268",
+        "evita": []
+      },
+      {
+        "data": "1945-04-28",
+        "titolo": "Fuga e cattura di Mussolini, fucilazione a Giulino di Mezzegra e questione dell'«Oro di Dongo»",
+        "tipo": "cattura",
+        "domanda": "Come viene catturato Benito Mussolini in fuga da Milano?",
+        "giusta": "Durante il controllo di una colonna militare viene scoperto dentro un camion",
+        "false": [
+          "Un albergatore si insospettisce per i documenti falsi e lo chiude a chiave nella stanza",
+          "Un barcaiolo lo riconosce a metà della traversata e torna subito a riva"
+        ],
+        "spiegazione": "I partigiani fermano una colonna tedesca vicino al lago di Como e la ispezionano a Dongo. Mussolini è nascosto in un camion di soldati tedeschi. Il giorno dopo viene fucilato.",
+        "fonte": "Treccani, Dizionario Biografico degli Italiani, voce «Mussolini, Benito»; Camera dei deputati, Cronologia, 27 aprile 1945; per l'ispezione Wikipedia, voce «Benito Mussolini», che cita Pier Luigi Bellini delle Stelle e Urbano Lazzaro, «Dongo: la fine di Mussolini», Mondadori, 1962, p. 117",
+        "evita": []
+      },
+      {
+        "data": "1974-05-16",
+        "titolo": "Cattura a Milano del capomafia corleonese Luciano Liggio",
+        "tipo": "cattura",
+        "domanda": "Come arriva la Guardia di Finanza al capomafia latitante Luciano Liggio?",
+        "giusta": "Un'inchiesta su alcuni sequestri di persona porta gli agenti fino al suo appartamento",
+        "false": [
+          "Un agente fuori servizio lo riconosce allo stadio e lo segue fino al parcheggio",
+          "Un controllo alla frontiera scopre il suo passaporto falso e lo fa scendere dal treno"
+        ],
+        "spiegazione": "La Guardia di Finanza indaga sull'Anonima sequestri per i magistrati milanesi Turone e Caizzi. Trova Liggio in un appartamento di via Ripamonti, a Milano, dopo quasi cinque anni di latitanza.",
+        "fonte": "Commissione antimafia, Relazione Carraro (1976), p. 286; relazione di minoranza, parte del senatore Pisanò, p. 1022",
+        "evita": []
+      },
+      {
+        "data": "1992-02-17",
+        "titolo": "Arresto di Mario Chiesa e avvio dell'inchiesta Mani Pulite a Milano",
+        "tipo": "cattura",
+        "domanda": "Come viene colto in flagrante Mario Chiesa, presidente del Pio Albergo Trivulzio?",
+        "giusta": "La vittima di un ricatto, d'accordo con gli inquirenti, gli consegna il denaro richiesto",
+        "false": [
+          "Un impiegato trova per caso un registro di pagamenti e lo porta di nascosto agli inquirenti",
+          "Una perquisizione per una frode fiscale scopre nel suo ufficio una cassaforte piena"
+        ],
+        "spiegazione": "L'imprenditore Luca Magni, stanco di pagare, denuncia Chiesa ai Carabinieri. Si presenta da lui con sette milioni di lire e con un microfono nascosto. L'arresto dà inizio all'inchiesta Mani pulite.",
+        "fonte": "Wikipedia, voce «Mani pulite», che cita Marco Travaglio, «Promemoria», Corvino Meda, 2009; Treccani, voce «Tangentopoli», per l'arresto",
+        "evita": []
+      },
+      {
+        "data": "1993-01-15",
+        "titolo": "Arresto del capo dei capi di Cosa Nostra Salvatore Riina a Palermo",
+        "tipo": "cattura",
+        "domanda": "Come viene catturato a Palermo il capo di Cosa nostra Salvatore Riina?",
+        "giusta": "Un ex complice lo riconosce mentre esce di casa e la sua auto viene bloccata poco dopo",
+        "false": [
+          "Un medico, chiamato per una visita urgente, lo riconosce e avverte i carabinieri",
+          "Una pattuglia lo ferma per eccesso di velocità e scopre la sua vera identità in caserma"
+        ],
+        "spiegazione": "Baldassare Di Maggio, che da pochi giorni collabora con i Carabinieri, riconosce Riina mentre esce in auto dal complesso di via Bernini. Il ROS lo ferma lungo la strada senza sparare.",
+        "fonte": "Commissione antimafia, audizione del 26 marzo 2012, p. 26, e audizione di Mario Mori del 19 giugno 2025; per il blocco dell'auto Wikipedia, voce «Salvatore Riina», che cita Maurizio Torrealta, «Ultimo», Feltrinelli, 2001, e Pino Buongiorno, «Totò Riina», Rizzoli, 1993",
+        "evita": []
+      },
+      {
+        "data": "1996-05-20",
+        "titolo": "Cattura del boss stragista Giovanni Brusca a Cannatello",
+        "tipo": "cattura",
+        "domanda": "Come individua la polizia la casa in cui si nasconde Giovanni Brusca?",
+        "giusta": "Il rumore di una moto, sentito in una telefonata intercettata, indica la casa giusta",
+        "false": [
+          "Un cane addestrato segue le sue tracce dalla spiaggia fino alla porta della casa",
+          "Una bolletta della luce troppo alta attira l'attenzione su una casa disabitata"
+        ],
+        "spiegazione": "Le villette della via sono tutte vicine. Un poliziotto passa davanti ai cancelli con una moto rumorosa, mentre i colleghi ascoltano la telefonata di Brusca: dove il rombo è più forte, lì è la casa.",
+        "fonte": "Per la moto Wikipedia, voce «Giovanni Brusca», che cita Adnkronos, 1º giugno 2021; per la casa di Cannatello Commissione antimafia, XIV legislatura, Doc. XXIII n. 3, p. 54",
+        "evita": []
+      },
+      {
+        "data": "1943-09-03",
+        "titolo": "Armistizio Italia-USA e riorganizzazione politica",
+        "tipo": "fuga",
+        "domanda": "Dopo l'annuncio dell'armistizio, come si allontanano da Roma il re e il capo del governo Badoglio?",
+        "giusta": "Un gruppo numeroso lascia la città in auto all'alba e poi prosegue su una nave militare",
+        "false": [
+          "Un aereo, decollato di notte da un campo segreto, porta tutti oltre le linee nemiche",
+          "Un treno speciale, con le luci spente e le insegne coperte, raggiunge le truppe alleate"
+        ],
+        "spiegazione": "All'alba del 9 settembre 1943 il re, Badoglio e gli alti comandi lasciano Roma verso Pescara. Poco dopo la mezzanotte si imbarcano su una nave della Marina e raggiungono Brindisi, mentre l'esercito resta senza ordini chiari.",
+        "fonte": "US Army in World War II, Sicily and the Surrender of Italy, cap. 28, p. 532; Treccani, Dizionario Biografico degli Italiani, voce «Badoglio, Pietro»",
+        "evita": []
+      },
+      {
+        "data": "1985-04-02",
+        "titolo": "Strage di Pizzolungo a Trapani: attentato mafioso contro il giudice Carlo Palermo",
+        "tipo": "attentato",
+        "domanda": "Come avviene la strage di Pizzolungo, diretta contro il giudice Carlo Palermo?",
+        "giusta": "Un'auto piena di esplosivo, ferma sul bordo della strada, scoppia durante un sorpasso",
+        "false": [
+          "Una carica, nascosta in un tombino, scoppia sotto la prima auto del convoglio",
+          "Due uomini in moto lanciano alcune bombe a mano contro l'auto blindata, ferma a un incrocio"
+        ],
+        "spiegazione": "L'auto blindata del giudice sta superando quella di Barbara Rizzo quando l'autobomba esplode. L'auto della donna fa da scudo al magistrato, che resta ferito. Muoiono Barbara Rizzo e i suoi gemelli di sei anni.",
+        "fonte": "Ministero dell'Interno, Barbara Rizzo e i suoi figli; Senato, seduta del 2 aprile 2025, p. 29",
+        "evita": [
+          "Strage di via Pipitone Federico: omicidio del giudice Rocco Chinnici",
+          "Strage di via D'Amelio: uccisione di Paolo Borsellino e dei cinque agenti della scorta"
+        ]
+      },
+      {
+        "data": "1963-06-30",
+        "titolo": "Strage di Ciaculli e prima guerra di mafia",
+        "tipo": "attentato",
+        "domanda": "Come avviene la strage di Ciaculli?",
+        "giusta": "Un'auto abbandonata per una gomma a terra scoppia mentre viene controllata dagli artificieri",
+        "false": [
+          "Una carica, nascosta nel carretto di un venditore ambulante, scoppia in un mercato pieno di gente",
+          "Una bomba, gettata da un'auto in corsa, scoppia davanti a una caserma"
+        ],
+        "spiegazione": "L'Alfa Romeo Giulietta piena di tritolo è destinata alla famiglia mafiosa dei Greco, ma viene lasciata per strada perché ha una gomma forata. Esplode durante la bonifica e uccide sette uomini delle forze dell'ordine e dell'Esercito.",
+        "fonte": "Commissione antimafia, XIV legislatura, Doc. XXIII n. 16, tomo II, p. 528",
+        "evita": [
+          "Strage di Peteano e depistaggi nelle indagini",
+          "Strage di via Palestro a Milano e attentati alle basiliche storiche di Roma"
+        ]
+      },
+      {
+        "data": "1970-09-16",
+        "titolo": "Scomparsa del giornalista d'inchiesta Mauro De Mauro a Palermo",
+        "tipo": "sequestro",
+        "domanda": "Come viene rapito a Palermo il giornalista Mauro De Mauro?",
+        "giusta": "Alcuni uomini salgono sull'auto della vittima sotto casa e la fanno ripartire",
+        "false": [
+          "Due finti infermieri portano via la vittima in ambulanza dopo un malore al ristorante",
+          "Un commando ferma il treno in una stazione deserta e fa scendere la vittima"
+        ],
+        "spiegazione": "De Mauro ha appena parcheggiato davanti a casa. La figlia Franca lo vede ripartire con alcuni sconosciuti e sente uno di loro dire «amuninni», cioè «andiamocene». L'auto viene ritrovata la sera dopo, il giornalista mai più.",
+        "fonte": "Commissione antimafia, Relazione Carraro (1976), p. 240",
+        "evita": []
+      },
+      {
+        "data": "1978-03-16",
+        "titolo": "Sequestro e uccisione di Aldo Moro",
+        "tipo": "sequestro",
+        "domanda": "Come avviene il rapimento di Aldo Moro?",
+        "giusta": "Un'auto blocca le vetture della vittima a un incrocio e un commando spara sulla scorta",
+        "false": [
+          "Un gruppo armato entra in chiesa durante la messa e porta via la vittima da una porta laterale",
+          "Un finto autista prende il posto di quello vero e porta la vittima in un magazzino"
+        ],
+        "spiegazione": "In via Fani una Fiat 128 guidata dalle Brigate Rosse si ferma all'incrocio davanti alle auto di Moro. Alcuni brigatisti travestiti da personale dell'Alitalia sparano e uccidono i cinque uomini della scorta.",
+        "fonte": "Wikipedia, voce «Agguato di via Fani», che cita Sergio Flamigni, «La tela del ragno», Kaos, 1993, pp. 11-12, e per le divise Giovanni Bianconi, «Eseguendo la sentenza», Einaudi, 2008, pp. 17 e 60; per la Fiat 128, relazione della seconda Commissione Moro (2017), p. 20",
+        "evita": []
+      },
+      {
+        "data": "1981-04-27",
+        "titolo": "Sequestro di Ciro Cirillo e trattativa con la camorra di Raffaele Cutolo",
+        "tipo": "sequestro",
+        "domanda": "Come viene rapito l'assessore regionale Ciro Cirillo?",
+        "giusta": "Un commando assale la vittima nel garage di casa e spara su chi la accompagna",
+        "false": [
+          "Alcuni finti poliziotti, con un mandato falso, prelevano la vittima dal suo ufficio",
+          "Un motoscafo affianca la barca della vittima e uomini armati la costringono a salire"
+        ],
+        "spiegazione": "Un gruppo delle Brigate Rosse, guidato da Giovanni Senzani, colpisce la sera del 27 aprile 1981 a Torre del Greco. Uccide l'agente Luigi Carbone e l'autista Mario Cancello e ferisce il segretario di Cirillo.",
+        "fonte": "Wikipedia, voce «Ciro Cirillo», che cita Sergio Zavoli, «La notte della Repubblica», Nuova Eri, 1992, e per i feriti Metropolis, 12 marzo 2011; per le vittime, Commissione Mitrokhin, documento conclusivo presentato dal presidente Guzzanti (2006), p. 252",
+        "evita": []
+      },
+      {
+        "data": "1974-05-22",
+        "titolo": "Nasce a Torino il Nucleo speciale antiterrorismo di Dalla Chiesa",
+        "tipo": "fuga",
+        "domanda": "Il Nucleo antiterrorismo arresta il brigatista Renato Curcio. Come evade, pochi mesi dopo, dal carcere di Casale Monferrato?",
+        "giusta": "Una visitatrice porta un pacco con dentro un mitra, che viene puntato contro le guardie",
+        "false": [
+          "Il detenuto scava per mesi un passaggio sotto la cella e sbuca in un cortile poco lontano",
+          "Il detenuto esce dal portone con i vestiti del suo avvocato, rimasto al suo posto"
+        ],
+        "spiegazione": "Il 18 febbraio 1975 Mara Cagol, moglie di Curcio, si presenta al carcere con un pacco, mentre altri brigatisti armati la aiutano. Un telegramma aveva annunciato: «pacco arriva domani». Curcio viene ripreso undici mesi dopo.",
+        "fonte": "Wikipedia, voce «Brigate Rosse», che cita Indro Montanelli e Mario Cervi, «L'Italia degli anni di piombo», Rizzoli, 1991; per l'evasione, relazione della seconda Commissione Moro (2017), p. 151",
+        "evita": []
+      },
+      {
+        "data": "1973-04-07",
+        "titolo": "Fallita strage sul treno Torino-Roma: il ferimento del neofascista Nico Azzi",
+        "tipo": "fallito",
+        "domanda": "Come fallisce la strage preparata sul treno Torino-Roma?",
+        "giusta": "Il detonatore scoppia in anticipo, tra le mani di chi sta preparando la bomba",
+        "false": [
+          "Un ferroviere trova la bomba sotto un sedile e la getta fuori dal finestrino in tempo",
+          "L'orologio della bomba si ferma e l'ordigno viene scoperto intatto alla stazione"
+        ],
+        "spiegazione": "Il neofascista Nico Azzi sta innescando la bomba nella toilette del treno quando il detonatore esplode e lo ferisce. L'errore salva i passeggeri. La Corte d'assise di Genova lo condanna per strage.",
+        "fonte": "Ordinanza-sentenza del giudice istruttore Guido Salvini (18 marzo 1995), pp. 65 e 68; Commissione Stragi, Doc. XXIII n. 64, vol. II, tomo II, p. 475",
+        "evita": []
+      },
+      {
+        "data": "1989-06-21",
+        "titolo": "Fallito attentato all'Addaura contro il giudice Giovanni Falcone e comparsa del «Corvo»",
+        "tipo": "fallito",
+        "domanda": "Come fallisce l'attentato dell'Addaura contro il giudice Giovanni Falcone?",
+        "giusta": "Gli uomini della scorta notano una borsa sospetta e l'esplosivo non scoppia",
+        "false": [
+          "Un vicino di casa telefona e fa spostare la vittima in un albergo poche ore prima",
+          "L'attentatore si pente, si consegna alla polizia e accompagna gli agenti fino alla bomba"
+        ],
+        "spiegazione": "La borsa è vicino alla villa al mare affittata da Falcone. Contiene cinquantotto candelotti di esplosivo, due detonatori e un'antenna: qualcuno doveva farla scoppiare con un telecomando.",
+        "fonte": "Commissione antimafia, audizione del 26 marzo 2012, pp. 9-10",
+        "evita": [
+          "Fallito attentato di Cosa nostra contro i carabinieri allo Stadio Olimpico di Roma"
+        ]
+      },
+      {
+        "data": "1993-05-14",
+        "titolo": "Attentato di via Fauro a Roma contro Maurizio Costanzo",
+        "tipo": "fallito",
+        "domanda": "Come si salva il giornalista Maurizio Costanzo dall'attentato di via Fauro?",
+        "giusta": "Chi ha il telecomando aspetta un'auto diversa, esita e preme il pulsante in ritardo",
+        "false": [
+          "Un vigile fa rimuovere l'autobomba, parcheggiata in divieto, che scoppia in un deposito vuoto",
+          "Un guasto ai collegamenti fa scoppiare soltanto una piccola parte della carica"
+        ],
+        "spiegazione": "Gli attentatori di Cosa nostra aspettano l'Alfa 164 usata di solito da Costanzo. Quella sera l'autista è malato e il sostituto arriva con una Mercedes. L'autobomba scoppia pochi istanti dopo il passaggio dell'auto.",
+        "fonte": "Corte d'assise di Firenze, sentenza del 6 giugno 1998 sulle stragi del 1993, pp. 35, 81 e 238",
+        "evita": []
+      },
+      {
+        "data": "1948-07-14",
+        "titolo": "Attentato a Palmiro Togliatti ed evitata insurrezione generale",
+        "tipo": "attentato",
+        "domanda": "Come avviene l'attentato a Palmiro Togliatti?",
+        "giusta": "Un uomo aspetta la vittima a un'uscita secondaria e le spara quattro colpi di pistola",
+        "false": [
+          "Una bomba, nascosta in un mazzo di fiori, scoppia sul palco durante gli applausi del pubblico",
+          "Un'auto investe di proposito la vittima mentre attraversa una piazza a piedi"
+        ],
+        "spiegazione": "Lo studente siciliano Antonio Pallante aspetta il segretario del Partito comunista a un'uscita secondaria di Montecitorio. Togliatti è ferito gravemente ma sopravvive, e invita i suoi a restare calmi.",
+        "fonte": "Commissione Stragi, elaborati dei commissari, Doc. XXIII n. 64, vol. I, tomo I (2001), p. 90",
+        "evita": []
+      },
+      {
+        "data": "1976-07-10",
+        "titolo": "Assassinio del magistrato Vittorio Occorsio a Roma da parte di Ordine Nuovo",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso a Roma il magistrato Vittorio Occorsio?",
+        "giusta": "Un uomo spara una raffica di mitra contro l'auto della vittima, diretta al lavoro",
+        "false": [
+          "Un pacco, consegnato in ufficio da un finto postino, scoppia quando la vittima lo apre",
+          "Un killer, nascosto nell'ascensore, spara appena le porte si aprono al piano"
+        ],
+        "spiegazione": "Occorsio è nella sua Fiat 125, a poca distanza da casa. Gli spara Pierluigi Concutelli, capo militare del movimento neofascista Ordine Nuovo, poi condannato all'ergastolo in via definitiva.",
+        "fonte": "Wikipedia, voce «Vittorio Occorsio», che non indica una fonte per la dinamica; per le condanne cita l'Associazione italiana vittime del terrorismo",
+        "evita": [
+          "Omicidio del presidente della Regione Siciliana Piersanti Mattarella",
+          "Strage di via Carini: uccisione del prefetto Carlo Alberto dalla Chiesa",
+          "Omicidio del segretario regionale del PCI Pio La Torre a Palermo",
+          "Omicidio del giudice Rosario Livatino ad Agrigento",
+          "Omicidio dell'onorevole Salvo Lima a Palermo",
+          "Omicidio a Valderice del giornalista e sociologo Mauro Rostagno",
+          "Uccisione di Stefano Bontate e inizio della seconda guerra di mafia",
+          "Omicidio mafioso a Valderice del sostituto procuratore di Trapani Giangiacomo Ciaccio Montalto",
+          "Strage del Pilastro a Bologna: la banda della Uno Bianca uccide tre giovani carabinieri"
+        ]
+      },
+      {
+        "data": "1974-05-28",
+        "titolo": "Strage di Piazza della Loggia a Brescia",
+        "tipo": "attentato",
+        "domanda": "Come avviene la strage di Piazza della Loggia a Brescia?",
+        "giusta": "Un ordigno, nascosto in un cestino dei rifiuti, scoppia durante una manifestazione",
+        "false": [
+          "Una granata, lanciata da un balcone, scoppia sui gradini di una chiesa piena di fedeli",
+          "Una carica, nascosta in un tombino, scoppia al passaggio di un corteo funebre"
+        ],
+        "spiegazione": "La bomba è in un cestino di metallo, contro una colonna del porticato, mentre sindacati e antifascisti manifestano. Muoiono otto persone e centodue restano ferite. La strage è opera di neofascisti.",
+        "fonte": "Cassazione, sentenza sulla strage di Piazza della Loggia (20 giugno 2017), p. 3",
+        "evita": [
+          "Strage della Questura di Milano compiuta da Gianfranco Bertoli",
+          "Attentato di via Rasella ed eccidio delle Fosse Ardeatine"
+        ]
+      },
+      {
+        "data": "1984-12-23",
+        "titolo": "Strage del Rapido 904 nella Grande Galleria dell'Appennino",
+        "tipo": "attentato",
+        "domanda": "Come avviene la strage del Rapido 904?",
+        "giusta": "Una bomba, caricata durante una fermata, viene fatta scoppiare con un radiocomando in galleria",
+        "false": [
+          "Una carica, nascosta sotto le rotaie prima di un ponte, scoppia quando passa la locomotiva del treno",
+          "Un sabotaggio dei binari fa uscire dalle rotaie il treno lanciato a tutta velocità"
+        ],
+        "spiegazione": "La bomba viene messa su un portabagagli mentre il treno Napoli-Milano è fermo a Firenze. Gli attentatori aspettano che entri nella Grande galleria dell'Appennino, dove lo scoppio fa più danni. I morti sono sedici.",
+        "fonte": "Wikipedia, voce «Strage del Rapido 904», che per i morti cita Sergio Zavoli, «La notte della Repubblica», Nuova Eri, 1992; il portabagagli e il radiocomando non hanno una nota",
+        "evita": [
+          "Strage del treno Italicus a San Benedetto Val di Sambro"
+        ]
+      },
+      {
+        "data": "1981-05-13",
+        "titolo": "Attentato a Papa Giovanni Paolo II in Piazza San Pietro",
+        "tipo": "cattura",
+        "domanda": "Come viene catturato Mehmet Ali Ağca, che ha appena sparato a Giovanni Paolo II?",
+        "giusta": "Alcune persone presenti sul posto lo bloccano prima delle forze dell'ordine",
+        "false": [
+          "Una telecamera lo riprende mentre scappa e la polizia lo arresta in stazione il giorno dopo",
+          "Un tassista lo riconosce dalla descrizione alla radio e lo porta davanti a una caserma"
+        ],
+        "spiegazione": "Ağca spara due colpi di pistola da dietro le transenne di piazza San Pietro. Chi assiste all'udienza lo ferma, poi arrivano le forze dell'ordine vaticane e italiane, che recuperano anche l'arma.",
+        "fonte": "Commissione Mitrokhin, documento dei commissari del centrosinistra (Doc. 377), pp. 173-174",
+        "evita": []
+      },
+      {
+        "data": "1994-01-27",
+        "titolo": "Arresto dei fratelli Giuseppe e Filippo Graviano a Milano",
+        "tipo": "cattura",
+        "domanda": "Come viene arrestato a Milano il capomafia latitante Giuseppe Graviano?",
+        "giusta": "Viene sorpreso a cena in un ristorante, insieme ad alcune persone a lui vicine",
+        "false": [
+          "Viene fermato in aeroporto con un documento falso, pochi minuti prima di salire su un aereo",
+          "Viene riconosciuto in una clinica, dove si è fatto operare sotto un altro nome"
+        ],
+        "spiegazione": "Con Graviano ci sono il fratello Filippo e due conoscenti arrivati in treno dalla Sicilia, arrestati mentre iniziano a cenare. Secondo un'audizione in Commissione antimafia, l'arresto nasce da una soffiata.",
+        "fonte": "Corte d'assise di Firenze, sentenza di stralcio del 21 gennaio 2000, p. 141; per la soffiata, Commissione antimafia, audizione del 26 marzo 2012, p. 28",
+        "evita": []
+      },
+      {
+        "data": "1973-11-12",
+        "titolo": "Inchiesta di Padova sull'organizzazione clandestina «Rosa dei Venti»",
+        "tipo": "scoperta",
+        "domanda": "Come viene scoperta l'organizzazione clandestina «Rosa dei Venti»?",
+        "giusta": "Un medico si presenta alla polizia e consegna un piano segreto, completo di mappe",
+        "false": [
+          "Un soldato di guardia ascolta per caso una riunione notturna e la racconta al suo comandante",
+          "Un incidente d'auto fa trovare una valigia piena di divise e di documenti falsi"
+        ],
+        "spiegazione": "Nell'ottobre 1973 il medico ligure Giampaolo Porta Casucci consegna un piano per conquistare il potere. Contiene le mappe degli edifici da occupare e una lista di persone da eliminare. L'inchiesta passa poi a Padova.",
+        "fonte": "Elaborato Bertoni, Bielli e altri, Commissione Stragi, Doc. XXIII n. 64 (2000), p. 177",
+        "evita": [
+          "Scoperta degli elenchi della loggia massonica segreta P2 a Castiglion Fibocchi"
+        ]
+      },
+      {
+        "data": "1956-11",
+        "titolo": "Scissione dal MSI e nascita del Centro Studi Ordine Nuovo di Pino Rauti",
+        "tipo": "partito",
+        "domanda": "Come nasce il Centro Studi Ordine Nuovo?",
+        "giusta": "La corrente più radicale lascia il partito dopo un congresso e si organizza per conto proprio",
+        "false": [
+          "Un'associazione di ex combattenti si divide in due e la parte più giovane sceglie un nome diverso",
+          "Alcuni professori aprono una scuola di politica per i figli degli ex militari"
+        ],
+        "spiegazione": "Dopo il congresso di Milano del 1956 Pino Rauti e la sua corrente lasciano il Movimento Sociale Italiano. Dicono di voler restare fedeli agli ideali della Repubblica Sociale Italiana, lo Stato fascista di Salò.",
+        "fonte": "Elaborato Bertoni, Bielli e altri, Commissione Stragi, Doc. XXIII n. 64 (2000), p. 122",
+        "evita": [
+          "Scissione di Palazzo Barberini: Saragat lascia il Partito socialista",
+          "Scissione dal MSI e fondazione di Avanguardia Nazionale Giovanile di Stefano Delle Chiaie",
+          "Rauti rientra nel MSI e nasce il Movimento Politico Ordine Nuovo"
+        ]
+      },
+      {
+        "data": "1969-12-10",
+        "titolo": "Strage di viale Lazio a Palermo e ascesa dei Corleonesi nella Commissione di Cosa Nostra",
+        "tipo": "attentato",
+        "domanda": "Come avviene la strage di viale Lazio, a Palermo?",
+        "giusta": "Uomini travestiti da agenti fanno irruzione in un ufficio e aprono il fuoco",
+        "false": [
+          "Una bomba, nascosta in un ascensore, scoppia quando le vittime arrivano al piano",
+          "Due sicari, seduti a un tavolo vicino, sparano durante un pranzo al ristorante"
+        ],
+        "spiegazione": "Il commando mafioso entra negli uffici del costruttore Girolamo Moncada per uccidere il boss Michele Cavataio. Sulle divise le fonti non concordano: per due relazioni della Commissione antimafia sono da poliziotti, per altre ricostruzioni da finanzieri.",
+        "fonte": "Commissione antimafia, Relazione Carraro (1976), p. 239, e relazione sul caso Impastato (Doc. XXIII n. 50), p. 28; per le divise da finanzieri Wikipedia, voce «Strage di viale Lazio», che non indica una fonte per questo punto",
+        "evita": []
+      },
+      {
+        "data": "1969-12-12",
+        "titolo": "Strage di Piazza Fontana e avvio della strategia della tensione",
+        "tipo": "attentato",
+        "domanda": "Come avviene la strage di Piazza Fontana, a Milano?",
+        "giusta": "Una bomba a tempo, nascosta in una borsa, scoppia tra i clienti di una banca",
+        "false": [
+          "Un'auto rubata, piena di esplosivo, scoppia davanti all'ingresso di una metropolitana",
+          "Una fuga di gas, provocata di proposito, fa saltare in aria un grande magazzino"
+        ],
+        "spiegazione": "Alle 16:37 del 12 dicembre 1969 l'ordigno scoppia nel salone della Banca Nazionale dell'Agricoltura, ancora pieno di gente. Lo stesso giorno una seconda bomba viene trovata inesplosa in un'altra banca di Milano.",
+        "fonte": "Ordinanza Salvini (1995), p. 118, per timer e borse; per il salone Wikipedia, voce «Strage di piazza Fontana», che cita il «Corriere della Sera», 13 dicembre 1969, e per la seconda bomba Sergio Zavoli, «La notte della Repubblica», ed. 1994, p. 109",
+        "evita": [
+          "Strage di Bologna"
+        ]
+      },
+      {
+        "data": "1979-07-21",
+        "titolo": "Omicidio del vicequestore Boris Giuliano a Palermo",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso il vicequestore Boris Giuliano?",
+        "giusta": "Un killer gli spara alle spalle mentre paga il caffè appena bevuto in un bar",
+        "false": [
+          "Due uomini su una moto affiancano la sua auto a un semaforo rosso e sparano",
+          "Un ordigno, nascosto nella cassetta della posta, scoppia mentre ritira le lettere"
+        ],
+        "spiegazione": "La mattina del 21 luglio 1979, al bar Lux di Palermo, Leoluca Bagarella gli spara sette colpi di pistola da distanza ravvicinata.",
+        "fonte": "Wikipedia, voce «Boris Giuliano», che cita la Polizia di Stato, 19 dicembre 2007, e Il Post, 23 maggio 2016",
+        "evita": [
+          "Omicidio del giornalista d'inchiesta Mino Pecorelli a Roma"
+        ]
+      },
+      {
+        "data": "1992-03-12",
+        "titolo": "Omicidio dell'onorevole Salvo Lima a Palermo",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso l'eurodeputato Salvo Lima?",
+        "giusta": "I sicari sparano all'auto e la fermano, poi raggiungono la vittima che fugge a piedi",
+        "false": [
+          "Un uomo armato, nascosto dietro una siepe, spara appena si apre il cancello della villa",
+          "Una carica, sistemata sotto il sedile, scoppia quando l'auto si mette in moto"
+        ],
+        "spiegazione": "Due uomini in motocicletta sparano contro l'auto su cui viaggia con altre due persone. Lima scende e tenta di scappare, ma viene raggiunto e ucciso.",
+        "fonte": "Wikipedia, voce «Salvo Lima», che cita «la Repubblica», 11 marzo 2012; Cassazione, sentenza n. 37537 del 2003, p. 5, per la motocicletta",
+        "evita": [
+          "Omicidio del giudice Rosario Livatino ad Agrigento",
+          "Strage di via Carini: uccisione del prefetto Carlo Alberto dalla Chiesa",
+          "Omicidio del segretario regionale del PCI Pio La Torre a Palermo",
+          "Assassinio del magistrato Vittorio Occorsio a Roma da parte di Ordine Nuovo",
+          "Omicidio a Valderice del giornalista e sociologo Mauro Rostagno",
+          "Uccisione di Stefano Bontate e inizio della seconda guerra di mafia",
+          "Omicidio mafioso a Valderice del sostituto procuratore di Trapani Giangiacomo Ciaccio Montalto",
+          "Strage del Pilastro a Bologna: la banda della Uno Bianca uccide tre giovani carabinieri"
+        ]
+      },
+      {
+        "data": "1992-07-19",
+        "titolo": "Strage di via D'Amelio: uccisione di Paolo Borsellino e dei cinque agenti della scorta",
+        "tipo": "attentato",
+        "domanda": "Come avviene la strage di via D'Amelio, a Palermo?",
+        "giusta": "Un'auto rubata e piena di esplosivo scoppia quando la vittima va a trovare un parente",
+        "false": [
+          "Un commando, arrivato su due furgoni, circonda le auto della scorta e spara con i mitra",
+          "Una carica, murata nella parete di un garage, scoppia al rientro delle auto di scorta"
+        ],
+        "spiegazione": "Una Fiat 126 rubata è parcheggiata sotto la casa della madre di Paolo Borsellino. Scoppia quando il magistrato è appena arrivato: con lui muoiono cinque agenti.",
+        "fonte": "Commissione antimafia, audizione del 26 marzo 2012, p. 12, per l'auto rubata; per la visita alla madre Wikipedia, voce «Strage di via D'Amelio», che cita il «Corriere della Sera», 22 aprile 2009",
+        "evita": [
+          "Strage di via Pipitone Federico: omicidio del giudice Rocco Chinnici",
+          "Strage di Pizzolungo a Trapani: attentato mafioso contro il giudice Carlo Palermo"
+        ]
+      },
+      {
+        "data": "1993-05-27",
+        "titolo": "Strage di via dei Georgofili a Firenze",
+        "tipo": "attentato",
+        "domanda": "Come avviene la strage di via dei Georgofili, a Firenze?",
+        "giusta": "Un furgone, rubato poche ore prima e riempito di esplosivo, scoppia di notte in centro",
+        "false": [
+          "Una bomba, nascosta in un'opera d'arte, scoppia nel deposito di un museo chiuso al pubblico",
+          "Una carica, calata in un pozzo di un cortile, scoppia durante una visita guidata"
+        ],
+        "spiegazione": "Il Fiat Fiorino viene rubato la sera del 26 maggio 1993 e scoppia poco dopo l'una di notte, vicino agli Uffizi. Muoiono cinque persone.",
+        "fonte": "Corte d'assise di Firenze, sentenza del 6 giugno 1998, pp. 41-42 e 45",
+        "evita": [
+          "Strage di via Palestro a Milano e attentati alle basiliche storiche di Roma"
+        ]
+      },
+      {
+        "data": "1993-10-29",
+        "titolo": "Scandalo dei fondi riservati del SISDE e commissariamento dei servizi segreti",
+        "tipo": "scoperta",
+        "domanda": "Come arriva la magistratura ai miliardi intestati a funzionari del SISDE?",
+        "giusta": "Un'indagine su immobili venduti a prezzi gonfiati porta per caso a dei conti in banca",
+        "false": [
+          "Un cassiere, insospettito da un assegno falso, avverte la polizia di frontiera",
+          "Un ladro ruba una cassaforte e, dopo l'arresto, racconta ai giudici che cosa conteneva"
+        ],
+        "spiegazione": "Nel 1992 il magistrato Vinci indaga su immobili destinati a ministeri ed enti pubblici. In una banca trova conti per 14 miliardi di lire intestati a funzionari del servizio segreto civile. Un'altra indagine, nel 1993, ne trova altri a San Marino.",
+        "fonte": "Comitato parlamentare per i servizi, Doc. XXXIV n. 1 (1995), par. 47",
+        "evita": []
+      },
+      {
+        "data": "1969-12-21",
+        "titolo": "Rauti rientra nel MSI e nasce il Movimento Politico Ordine Nuovo",
+        "tipo": "partito",
+        "domanda": "Come nasce il Movimento Politico Ordine Nuovo?",
+        "giusta": "Una parte del gruppo rifiuta di rientrare nel vecchio partito e si organizza da sola",
+        "false": [
+          "Un comitato elettorale, sconfitto alle urne, si trasforma in un movimento permanente",
+          "I giovani di due partiti alleati si uniscono contro la volontà dei rispettivi segretari"
+        ],
+        "spiegazione": "Nel dicembre 1969 Pino Rauti torna nel Movimento Sociale Italiano. Clemente Graziani e altri rifiutano e il 21 dicembre si riuniscono per dare al movimento una prima organizzazione.",
+        "fonte": "Elaborato Bertoni, Bielli e altri, Commissione Stragi, Doc. XXIII n. 64 (2000), pp. 122-123",
+        "evita": [
+          "Scissione dal MSI e fondazione di Avanguardia Nazionale Giovanile di Stefano Delle Chiaie",
+          "Scissione dal MSI e nascita del Centro Studi Ordine Nuovo di Pino Rauti"
+        ]
+      },
+      {
+        "data": "1974-04-18",
+        "titolo": "Sequestro del magistrato Mario Sossi a Genova da parte delle Brigate Rosse",
+        "tipo": "sequestro",
+        "domanda": "Come viene rapito a Genova il magistrato Mario Sossi?",
+        "giusta": "La vittima, presa davanti a casa, viene coperta con un sacco e caricata su un furgone",
+        "false": [
+          "Un falso autista, mandato al posto di quello vero, porta la vittima fuori città",
+          "Una finta telefonata dell'ospedale attira la vittima in una strada isolata, dove l'aspettano"
+        ],
+        "spiegazione": "La sera del 18 aprile 1974 le Brigate Rosse portano Sossi in una villetta di Tortona. Secondo Alberto Franceschini, uno dei loro capi, partecipano diciotto persone. Lo liberano dopo trentacinque giorni.",
+        "fonte": "Wikipedia, voce «Mario Sossi», che alla fine del racconto cita Pino Casamassima, «Brigate Rosse. Storia del partito armato», Baldini + Castoldi, 2022, pp. 194-254; per il numero dei partecipanti, seconda Commissione Moro, relazione del 2017, p. 16",
+        "evita": []
+      },
+      {
+        "data": "1994-01-23",
+        "titolo": "Fallito attentato di Cosa nostra contro i carabinieri allo Stadio Olimpico di Roma",
+        "tipo": "fallito",
+        "domanda": "Come fallisce l'attentato contro i carabinieri allo Stadio Olimpico?",
+        "giusta": "Il pulsante viene premuto, ma il segnale del telecomando non arriva all'autobomba",
+        "false": [
+          "Un posteggiatore nota l'auto sospetta e la fa spostare poco prima della fine della partita",
+          "I pullman cambiano strada all'ultimo momento e gli attentatori rinunciano"
+        ],
+        "spiegazione": "Una Lancia Thema con oltre 120 chili di esplosivo è parcheggiata dove passano i pullman dei carabinieri. Il giorno dopo viene portata via con un carro attrezzi. Le fonti danno date diverse: la più recente è il 23 gennaio 1994.",
+        "fonte": "Corte d'assise di Firenze, sentenza del 6 giugno 1998, pp. 305-306 e 320; per la data, sentenza del 5 ottobre 2011, pp. 176-178",
+        "evita": [
+          "Fallito attentato all'Addaura contro il giudice Giovanni Falcone e comparsa del «Corvo»"
+        ]
+      },
+      {
+        "data": "1994-11-21",
+        "titolo": "Arresto dei fratelli Savi e smantellamento della banda della Uno Bianca",
+        "tipo": "cattura",
+        "domanda": "Come arrivano gli investigatori ai fratelli Savi, della banda della Uno bianca?",
+        "giusta": "Due poliziotti notano un'auto con la targa illeggibile davanti a una banca e la seguono",
+        "false": [
+          "Un'impronta digitale, lasciata su un bossolo, corrisponde a quella di un vecchio arrestato",
+          "Un cassiere nasconde un localizzatore tra le banconote dell'ultima rapina"
+        ],
+        "spiegazione": "Il 3 novembre 1994 Luciano Baglioni e Pietro Costanza seguono Fabio Savi fino a casa. Il 21 novembre viene arrestato il fratello Roberto, poliziotto a Bologna; tre giorni dopo Fabio è preso vicino al confine con l'Austria.",
+        "fonte": "Wikipedia, voce «Banda della Uno bianca», che per il pedinamento cita Carlo Lucarelli, «La banda della Uno Bianca», Rai, 21 novembre 2001; le date dei due arresti non hanno una nota",
+        "evita": []
+      },
+      {
+        "data": "1964-03-01",
+        "titolo": "Fondazione dell'«Unione Democratica per la Nuova Repubblica» di Randolfo Pacciardi",
+        "tipo": "partito",
+        "domanda": "Come nasce l'Unione Democratica per la Nuova Repubblica?",
+        "giusta": "Un ex ministro, espulso dal suo partito per un voto contrario, fonda un movimento proprio",
+        "false": [
+          "Alcuni sindaci, eletti in liste civiche, si uniscono per presentarsi alle elezioni politiche",
+          "Un giornale raccoglie le firme dei lettori e diventa la sede di un nuovo partito"
+        ],
+        "spiegazione": "Nel dicembre 1963 Randolfo Pacciardi vota contro il primo governo di centro-sinistra e il Partito Repubblicano lo espelle. Nel 1964 fonda il movimento, che vuole una repubblica presidenziale.",
+        "fonte": "Wikipedia, voce «Randolfo Pacciardi», che non indica una fonte per il voto, l'espulsione e la fondazione",
+        "evita": [
+          "Scissione di Palazzo Barberini: Saragat lascia il Partito socialista",
+          "Junio Valerio Borghese fonda il Fronte Nazionale"
+        ]
+      },
+      {
+        "data": "1980-06-23",
+        "titolo": "Omicidio del magistrato Mario Amato a Roma da parte dei NAR",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso a Roma il magistrato Mario Amato?",
+        "giusta": "Un uomo lo raggiunge alle spalle mentre aspetta l'autobus e gli spara alla nuca",
+        "false": [
+          "Una bomba, nascosta sotto la sua auto, scoppia quando il magistrato accende il motore",
+          "Due falsi corrieri suonano alla porta di casa e sparano appena viene aperta"
+        ],
+        "spiegazione": "La mattina del 23 giugno 1980 Amato va al lavoro in autobus, perché gli è stata negata l'auto blindata. Gli spara Gilberto Cavallini, dei Nuclei Armati Rivoluzionari, che fugge in moto con Luigi Ciavardini.",
+        "fonte": "Wikipedia, voce «Mario Amato», che non indica una fonte per la dinamica: la nota è solo un commento sull'auto blindata negata",
+        "evita": [
+          "Omicidio del giornalista d'inchiesta Mino Pecorelli a Roma"
+        ]
+      },
+      {
+        "data": "1980-08-06",
+        "titolo": "Omicidio del procuratore capo di Palermo Gaetano Costa",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso a Palermo il procuratore Gaetano Costa?",
+        "giusta": "Due sicari gli sparano alle spalle mentre sfoglia i libri di una bancarella",
+        "false": [
+          "Un cecchino, appostato su un terrazzo, lo colpisce mentre entra in tribunale",
+          "Un pacco esplosivo, consegnato in ufficio, scoppia mentre viene aperto"
+        ],
+        "spiegazione": "La sera del 6 agosto 1980 Costa passeggia da solo in via Cavour, vicino a casa. È colpito da sei colpi di pistola. Nessuno è stato condannato per l'omicidio.",
+        "fonte": "Wikipedia, voce «Gaetano Costa», che cita Saverio Lodato, «Trent'anni di mafia», Rizzoli, 2008, pp. 37-43, e per il processo «la Repubblica», 9 aprile 1991",
+        "evita": [
+          "Omicidio del giornalista d'inchiesta Mino Pecorelli a Roma"
+        ]
+      },
+      {
+        "data": "1984-01-05",
+        "titolo": "Omicidio del giornalista Giuseppe Fava a Catania",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso a Catania il giornalista Giuseppe Fava?",
+        "giusta": "Gli sparano alla nuca nell'auto appena fermata, prima che riesca a scendere",
+        "false": [
+          "Lo aspettano nella redazione vuota e gli sparano mentre accende la luce",
+          "Un'auto lo investe sulle strisce e un uomo scende per sparargli a terra"
+        ],
+        "spiegazione": "La sera del 5 gennaio 1984 Fava ha appena lasciato il suo giornale e va a prendere la nipote a teatro. In via dello Stadio lo uccidono con cinque colpi. All'inizio si parla, a torto, di delitto passionale.",
+        "fonte": "Wikipedia, voce «Giuseppe Fava», che cita Daniele Biacchessi, «Il caso Pippo Fava», Radio 24, e per la falsa pista «I Siciliani», aprile 1984",
+        "evita": [
+          "Omicidio del giornalista d'inchiesta Mino Pecorelli a Roma",
+          "Omicidio del presidente della Regione Siciliana Piersanti Mattarella",
+          "Uccisione di Stefano Bontate e inizio della seconda guerra di mafia",
+          "Omicidio mafioso a Valderice del sostituto procuratore di Trapani Giangiacomo Ciaccio Montalto",
+          "Strage del Pilastro a Bologna: la banda della Uno Bianca uccide tre giovani carabinieri"
+        ]
+      },
+      {
+        "data": "1988-09-26",
+        "titolo": "Omicidio a Valderice del giornalista e sociologo Mauro Rostagno",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso il giornalista Mauro Rostagno?",
+        "giusta": "Uomini nascosti ai margini di una strada sparano contro la sua auto con un fucile e una pistola",
+        "false": [
+          "Un ospite armato entra negli studi televisivi e spara durante la pausa di una trasmissione",
+          "Una carica, sepolta sotto il cancello di casa, scoppia mentre la sua auto lo attraversa"
+        ],
+        "spiegazione": "La sera del 26 settembre 1988 Rostagno torna alla comunità Saman con una giovane ospite, che si salva. Uno dei fucili scoppia in mano a chi spara. Il mandante è il boss Vincenzo Virga.",
+        "fonte": "Wikipedia, voce «Mauro Rostagno», che cita «la Repubblica», 28 settembre 1988; per l'esito definitivo, Federazione nazionale della stampa, 27 novembre 2020",
+        "evita": [
+          "Strage di via Carini: uccisione del prefetto Carlo Alberto dalla Chiesa",
+          "Omicidio del segretario regionale del PCI Pio La Torre a Palermo",
+          "Omicidio del giudice Rosario Livatino ad Agrigento",
+          "Assassinio del magistrato Vittorio Occorsio a Roma da parte di Ordine Nuovo",
+          "Omicidio dell'onorevole Salvo Lima a Palermo",
+          "Uccisione di Stefano Bontate e inizio della seconda guerra di mafia",
+          "Omicidio mafioso a Valderice del sostituto procuratore di Trapani Giangiacomo Ciaccio Montalto",
+          "Strage del Pilastro a Bologna: la banda della Uno Bianca uccide tre giovani carabinieri"
+        ]
+      },
+      {
+        "data": "1944-03-24",
+        "titolo": "Attentato di via Rasella ed eccidio delle Fosse Ardeatine",
+        "tipo": "attentato",
+        "domanda": "Come viene colpita la compagnia tedesca in via Rasella?",
+        "giusta": "Un uomo vestito da spazzino accende la miccia di una bomba nascosta in un carretto dei rifiuti",
+        "false": [
+          "Una mina, sepolta di notte sotto il selciato, scoppia al passaggio del primo camion della colonna",
+          "Un'auto rubata, piena di benzina, viene lanciata in discesa contro i soldati in marcia"
+        ],
+        "spiegazione": "Il 23 marzo 1944 il partigiano Rosario Bentivegna spinge il carretto, con diciotto chili di esplosivo, e si allontana dopo aver acceso la miccia. Altri partigiani lanciano bombe a mano. Il giorno dopo i nazisti uccidono 335 persone alle Fosse Ardeatine.",
+        "fonte": "Tribunale militare territoriale di Roma, sentenza n. 631 del 20 luglio 1948 contro Herbert Kappler (copia archiviata del sito del Ministero della Difesa)",
+        "evita": [
+          "Strage di Piazza della Loggia a Brescia"
+        ]
+      },
+      {
+        "data": "1947-05-01",
+        "titolo": "Strage di Portella della Ginestra",
+        "tipo": "attentato",
+        "domanda": "Come vengono colpiti i contadini riuniti a Portella della Ginestra?",
+        "giusta": "Dalle pendici di un monte vicino partono colpi e raffiche contro la folla in festa",
+        "false": [
+          "Una bomba, nascosta sotto il palco degli oratori, scoppia appena comincia il primo discorso",
+          "Uomini a cavallo attraversano il prato al galoppo e sparano contro i carretti dei contadini"
+        ],
+        "spiegazione": "Il 1º maggio 1947 un calzolaio, segretario di sezione socialista, ha appena cominciato a parlare. Molti scambiano i primi spari per mortaretti. La Corte d'assise di Viterbo attribuisce la strage alla banda di Salvatore Giuliano, ma non trova prove di mandanti politici.",
+        "fonte": "Corte d'assise di Viterbo, sentenza del 3 maggio 1952, nella relazione della Commissione antimafia su mafia e banditismo (1972, Doc. XXIII n. 2-sexies), pp. 96-97",
+        "evita": []
+      },
+      {
+        "data": "1971-05-05",
+        "titolo": "Assassinio del procuratore Pietro Scaglione e dell'agente Antonio Lorusso a Palermo",
+        "tipo": "attentato",
+        "domanda": "Come vengono uccisi a Palermo il procuratore Pietro Scaglione e il suo autista?",
+        "giusta": "Un'auto stringe quella della vittima contro un muro e due o tre persone aprono il fuoco",
+        "false": [
+          "Un falso posto di blocco ferma l'auto e chi chiede i documenti spara attraverso il finestrino",
+          "Alcuni uomini, nascosti tra le tombe di un cimitero, sparano alla vittima mentre prega"
+        ],
+        "spiegazione": "Il 5 maggio 1971 Scaglione torna dal cimitero dei Cappuccini, dove si ferma sulla tomba della moglie prima del lavoro. In via dei Cipressi muore con lui l'agente di custodia Antonino Lo Russo.",
+        "fonte": "Consiglio superiore della magistratura, fascicolo biografico di Pietro Scaglione, p. 7; Commissione antimafia, Relazione Carraro (1976), p. 242",
+        "evita": [
+          "Omicidio del segretario regionale del PCI Pio La Torre a Palermo",
+          "Strage di via Carini: uccisione del prefetto Carlo Alberto dalla Chiesa",
+          "Uccisione di Stefano Bontate e inizio della seconda guerra di mafia",
+          "Omicidio mafioso a Valderice del sostituto procuratore di Trapani Giangiacomo Ciaccio Montalto",
+          "Strage del Pilastro a Bologna: la banda della Uno Bianca uccide tre giovani carabinieri"
+        ]
+      },
+      {
+        "data": "1972-05-17",
+        "titolo": "Omicidio del commissario Luigi Calabresi a Milano",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso a Milano il commissario Luigi Calabresi?",
+        "giusta": "Un uomo lo aspetta sotto casa fingendo di leggere il giornale e gli spara alle spalle",
+        "false": [
+          "Un finto postino suona al portone e gli spara appena il commissario scende ad aprirgli",
+          "Due uomini in moto affiancano la sua auto, ferma a un semaforo, e sparano al finestrino"
+        ],
+        "spiegazione": "La mattina del 17 maggio 1972 Calabresi sta per aprire la sua Fiat 500 in via Cherubini. Il particolare del giornale viene dal racconto di Leonardo Marino, che guida l'auto dell'agguato. Le condanne diventano definitive nel 1997, dopo molti processi.",
+        "fonte": "Cassazione, Sezioni unite penali, sentenza del 20 ottobre 1992, che annullò le prime condanne e fece ripetere l'appello, pp. 2 e 5 (copia di misteriditalia.it); Treccani, Dizionario Biografico, «Luigi Calabresi»",
+        "evita": [
+          "Omicidio del giornalista d'inchiesta Mino Pecorelli a Roma"
+        ]
+      },
+      {
+        "data": "1993-07-27",
+        "titolo": "Strage di via Palestro a Milano e attentati alle basiliche storiche di Roma",
+        "tipo": "attentato",
+        "domanda": "Come avviene la strage di via Palestro a Milano?",
+        "giusta": "Un'auto da cui esce del fumo richiama vigili e pompieri, poi scoppia mentre sono vicini",
+        "false": [
+          "Un furgone pieno di esplosivo sfonda il cancello di un museo e scoppia nel cortile interno",
+          "Una bomba, lasciata in un cestino, scoppia mentre il pubblico esce da una mostra d'arte"
+        ],
+        "spiegazione": "La sera del 27 luglio 1993 i pompieri vedono nel bagagliaio di una Fiat Uno un grosso involucro con dei fili e fanno allontanare tutti. Pochi minuti dopo alcuni si riavvicinano, e l'auto esplode. I morti sono cinque.",
+        "fonte": "Corte d'assise di Firenze, sentenza del 6 giugno 1998, pp. 46 e 49-50",
+        "evita": [
+          "Strage di Ciaculli e prima guerra di mafia",
+          "Strage di via dei Georgofili a Firenze"
+        ]
+      },
+      {
+        "data": "1943-06-12",
+        "titolo": "Nascita del Movimento Indipendentista Siciliano (MIS)",
+        "tipo": "partito",
+        "domanda": "Come nasce il movimento per l'indipendenza della Sicilia?",
+        "giusta": "Un comitato provvisorio incita alla resistenza passiva e poi chiede un plebiscito",
+        "false": [
+          "Un gruppo di sindaci dichiara decaduto il governo e convoca un'assemblea in municipio",
+          "Alcuni deputati lasciano i loro partiti in Parlamento e formano un gruppo regionale"
+        ],
+        "spiegazione": "Il 12 giugno 1943 il comitato lancia un appello ai palermitani contro il regime fascista. Durante lo sbarco alleato diventa Comitato per l'Indipendenza Siciliana, guidato da Andrea Finocchiaro Aprile. Dal febbraio 1944 si chiama «Movimento».",
+        "fonte": "Battaglia, tesi di dottorato, Sapienza, pp. 10-11 e 15; Soprintendenza archivistica della Sicilia, inventario del Comitato di Liberazione Nazionale, p. 2",
+        "evita": [
+          "Fine del Non expedit e nascita del Partito Popolare Italiano"
+        ]
+      },
+      {
+        "data": "1968-09-13",
+        "titolo": "Junio Valerio Borghese fonda il Fronte Nazionale",
+        "tipo": "partito",
+        "domanda": "Come nasce il Fronte Nazionale?",
+        "giusta": "Un ex comandante militare riunisce i sostenitori in un circolo e fonda un suo movimento",
+        "false": [
+          "Una lista di candidati, esclusa dalle elezioni, si trasforma in movimento dopo una protesta",
+          "I dirigenti di due giornali uniscono le redazioni e i lettori in una sola organizzazione"
+        ],
+        "spiegazione": "Nel settembre 1968 Junio Valerio Borghese, già capo della Decima MAS, fonda il movimento a Roma, al Circolo dei Selvatici. Due anni dopo organizza il tentativo di colpo di Stato che porta il suo nome.",
+        "fonte": "Commissione Stragi, Doc. XXIII n. 64, vol. I: elaborato De Luca, tomo IV, p. 252, e elaborato di Bertoni, Bielli e altri, tomo II, p. 121",
+        "evita": [
+          "Fondazione dell'«Unione Democratica per la Nuova Repubblica» di Randolfo Pacciardi"
+        ]
+      },
+      {
+        "data": "1976-01",
+        "titolo": "Rapporto Pike e Commissione Church: i finanziamenti della CIA in Italia",
+        "tipo": "scoperta",
+        "domanda": "Come arriva al pubblico il rapporto Pike, che parla anche dei soldi della CIA ai partiti italiani?",
+        "giusta": "Un giornalista ne passa una copia riservata a un settimanale, che ne pubblica gran parte",
+        "false": [
+          "Un impiegato la spedisce per errore a un'ambasciata straniera, che la consegna ai giornali",
+          "Un tribunale ordina di renderlo pubblico dopo la causa di un'associazione di cittadini"
+        ],
+        "spiegazione": "Nel febbraio 1976 il «Village Voice» di New York pubblica gran parte del testo avuto da Daniel Schorr, che non rivela chi glielo ha dato e perde il lavoro alla CBS. Nel rapporto il nome dell'Italia è cancellato.",
+        "fonte": "Testo del rapporto Pike con l'introduzione all'edizione del 1992, in inglese, su archive.org",
+        "evita": []
+      },
+      {
+        "data": "1945-02-07",
+        "titolo": "Eccidio di Porzûs: partigiani comunisti uccidono diciassette persone delle Brigate Osoppo",
+        "tipo": "attentato",
+        "domanda": "Come arrivano gli assalitori al comando della Osoppo, nelle malghe di Porzûs?",
+        "giusta": "Gli assalitori si fingono sbandati in fuga, superano le guardie e arrestano i presenti",
+        "false": [
+          "Gli assalitori circondano il posto di notte e lo incendiano, sparando su chi cerca di uscire",
+          "Un falso messaggio invita i capi a un incontro nel bosco, dove trovano uomini armati"
+        ],
+        "spiegazione": "Il 7 febbraio 1945 circa cento partigiani comunisti, guidati da Mario Toffanin, raggiungono le malghe. Alcuni dicono di essere scampati a un rastrellamento, altri di essere fuggiti da un treno diretto in Germania. Tra le malghe e i giorni seguenti uccidono diciassette persone.",
+        "fonte": "Wikipedia, voce «Eccidio di Porzûs», che cita per la ricostruzione Bianchi e Silvani 2012, pp. 163 ss., e Cresta 1969, pp. 123-125",
+        "evita": []
+      },
+      {
+        "data": "1945-06-17",
+        "titolo": "Uccisione di Antonio Canepa a Randazzo e guerriglia separatista dell'EVIS con Salvatore Giuliano",
+        "tipo": "attentato",
+        "domanda": "Secondo i rapporti ufficiali, come comincia lo scontro in cui muore Antonio Canepa?",
+        "giusta": "Il mezzo su cui viaggia riceve l'alt, tenta di ripartire e comincia una sparatoria",
+        "false": [
+          "La casa in cui dorme viene circondata all'alba e lui spara dalla finestra per coprire la fuga",
+          "Durante un comizio qualcuno spara dalla folla e gli uomini della scorta rispondono al fuoco"
+        ],
+        "spiegazione": "Il 17 giugno 1945 Canepa viaggia con cinque compagni su un motofurgone carico di armi. I carabinieri, avvertiti da un confidente, lo aspettano vicino a Randazzo. I rapporti non concordano sulla bomba a mano che esplode: per il prefetto era nella sua tasca, per il servizio segreto militare gli cade di mano. Alcuni studiosi sospettano un agguato.",
+        "fonte": "Antonello Battaglia, «La Sicilia ai Siciliani. L'ideologia separatista di Antonio Canepa», 2016, pp. 73-74 e 77-78, che cita il rapporto della Prefettura di Catania del 22 giugno 1945",
+        "evita": []
+      },
+      {
+        "data": "1955-05-16",
+        "titolo": "Omicidio mafioso del sindacalista socialista Salvatore Carnevale a Sciara",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso il sindacalista Salvatore Carnevale?",
+        "giusta": "La vittima, in cammino verso il lavoro, si sente chiamare, si volta e le sparano",
+        "false": [
+          "La vittima viene colpita da una finestra mentre parla in piazza ai compagni di lavoro",
+          "Due uomini a cavallo la raggiungono nei campi e la colpiscono mentre sta mangiando"
+        ],
+        "spiegazione": "All'alba del 16 maggio 1955 Carnevale va alla cava di pietre vicino a Sciara. Gli sparano sei colpi di lupara. La madre, Francesca Serio, denuncia i colpevoli, ma i quattro condannati in primo grado sono poi assolti per insufficienza di prove.",
+        "fonte": "Atti del convegno su mafia e antimafia nel dopoguerra (Palermo, 2022), pp. 7 e 23, che citano un articolo di Bernardo Valli su «L'Espresso» del 21 luglio 2019",
+        "evita": []
+      },
+      {
+        "data": "1974-08-04",
+        "titolo": "Strage del treno Italicus a San Benedetto Val di Sambro",
+        "tipo": "attentato",
+        "domanda": "Come avviene la strage del treno Italicus?",
+        "giusta": "Un ordigno a orologeria, messo sotto un sedile, scoppia mentre il mezzo è in viaggio",
+        "false": [
+          "Una carica, sistemata sui binari, scoppia al passaggio della locomotiva e la fa deragliare",
+          "Una valigia, lanciata da un ponte, sfonda il tetto di una carrozza e prende fuoco"
+        ],
+        "spiegazione": "Il 4 agosto 1974 la bomba esplode nell'ultima parte della Grande galleria dell'Appennino e uccide dodici persone. Secondo i giudici di Bologna non si è mai chiarito se dovesse scoppiare in corsa o nella stazione di Bologna.",
+        "fonte": "Sentenza-ordinanza del giudice istruttore di Bologna Leonardo Grassi, 3 agosto 1994, riportata nella sentenza della Corte d'assise di Bologna contro Paolo Bellini (estratto pubblicato da «Domani», 31 agosto 2024)",
+        "evita": [
+          "Strage del Rapido 904 nella Grande Galleria dell'Appennino"
+        ]
+      },
+      {
+        "data": "1981-04-23",
+        "titolo": "Uccisione di Stefano Bontate e inizio della seconda guerra di mafia",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso il capomafia Stefano Bontate?",
+        "giusta": "I killer sparano con un mitra e un fucile contro la sua auto, bloccata da un semaforo rosso",
+        "false": [
+          "I killer entrano in casa durante la cena di compleanno e gli sparano davanti ai parenti",
+          "Un ospite lo invita in giardino per parlare da soli e lì altri uomini lo strangolano"
+        ],
+        "spiegazione": "La sera del 23 aprile 1981 l'auto che gli fa strada passa l'incrocio, la sua no. Raggiunto dai colpi di mitra riparte per pochi metri e si ferma contro un muretto, dove riceve un colpo di lupara alla testa.",
+        "fonte": "Ordinanza-sentenza del maxiprocesso di Palermo, 8 novembre 1985, in Commissione antimafia, XIX legislatura, Doc. XXIII n. 9, tomo III, pp. 2539-2541 e 2547",
+        "evita": [
+          "Strage di via Carini: uccisione del prefetto Carlo Alberto dalla Chiesa",
+          "Omicidio del segretario regionale del PCI Pio La Torre a Palermo",
+          "Assassinio del magistrato Vittorio Occorsio a Roma da parte di Ordine Nuovo",
+          "Omicidio del giudice Rosario Livatino ad Agrigento",
+          "Omicidio dell'onorevole Salvo Lima a Palermo",
+          "Omicidio a Valderice del giornalista e sociologo Mauro Rostagno",
+          "Assassinio del procuratore Pietro Scaglione e dell'agente Antonio Lorusso a Palermo",
+          "Omicidio del giornalista Giuseppe Fava a Catania",
+          "Omicidio del presidente della Regione Siciliana Piersanti Mattarella",
+          "Omicidio mafioso a Valderice del sostituto procuratore di Trapani Giangiacomo Ciaccio Montalto",
+          "Strage del Pilastro a Bologna: la banda della Uno Bianca uccide tre giovani carabinieri"
+        ]
+      },
+      {
+        "data": "1983-01-25",
+        "titolo": "Omicidio mafioso a Valderice del sostituto procuratore di Trapani Giangiacomo Ciaccio Montalto",
+        "tipo": "attentato",
+        "domanda": "Come viene ucciso il magistrato Giangiacomo Ciaccio Montalto?",
+        "giusta": "Torna a casa di notte e gli sparano attraverso il lunotto prima che scenda dall'auto",
+        "false": [
+          "Lo aspettano nell'atrio del tribunale e gli sparano mentre sale le scale verso l'ufficio",
+          "Bussano alla porta fingendosi carabinieri e gli sparano appena apre, davanti ai familiari"
+        ],
+        "spiegazione": "Il 25 gennaio 1983 il magistrato rientra a Valderice da una cena con due amici. Secondo gli inquirenti almeno due persone sparano dal lunotto e dallo sportello sinistro. Un proiettile ferma l'orologio dell'auto poco dopo l'una.",
+        "fonte": "Iadeluca (a cura di), Le Istituzioni contro le mafie, vol. IX, Gian Giacomo Ciaccio Montalto, p. 12",
+        "evita": [
+          "Strage di via Carini: uccisione del prefetto Carlo Alberto dalla Chiesa",
+          "Omicidio del segretario regionale del PCI Pio La Torre a Palermo",
+          "Assassinio del magistrato Vittorio Occorsio a Roma da parte di Ordine Nuovo",
+          "Omicidio del giudice Rosario Livatino ad Agrigento",
+          "Omicidio dell'onorevole Salvo Lima a Palermo",
+          "Omicidio a Valderice del giornalista e sociologo Mauro Rostagno",
+          "Assassinio del procuratore Pietro Scaglione e dell'agente Antonio Lorusso a Palermo",
+          "Omicidio del giornalista Giuseppe Fava a Catania",
+          "Omicidio del presidente della Regione Siciliana Piersanti Mattarella",
+          "Uccisione di Stefano Bontate e inizio della seconda guerra di mafia",
+          "Strage del Pilastro a Bologna: la banda della Uno Bianca uccide tre giovani carabinieri"
+        ]
+      },
+      {
+        "data": "1991-01-04",
+        "titolo": "Strage del Pilastro a Bologna: la banda della Uno Bianca uccide tre giovani carabinieri",
+        "tipo": "attentato",
+        "domanda": "Come vengono colpiti i tre carabinieri al Pilastro?",
+        "giusta": "Da un'altra auto sparano contro la loro, che finisce la corsa contro dei cassonetti",
+        "false": [
+          "Una finta richiesta di aiuto li fa scendere in un cortile, dove tre uomini li aspettano",
+          "Li sorprendono a piedi, durante il controllo di un bar, e sparano dalla porta d'ingresso"
+        ],
+        "spiegazione": "La sera del 4 gennaio 1991 la pattuglia sorveglia una ex scuola che ospita immigrati. I fratelli Savi sparano da una Fiat Uno bianca. I carabinieri rispondono al fuoco, ma vengono raggiunti e uccisi.",
+        "fonte": "«L'Unione Sarda», articolo per i trent'anni della strage, gennaio 2021; per i responsabili, interrogazione alla Camera del 9 maggio 1996, pp. 4-5",
+        "evita": [
+          "Strage di via Carini: uccisione del prefetto Carlo Alberto dalla Chiesa",
+          "Omicidio del segretario regionale del PCI Pio La Torre a Palermo",
+          "Assassinio del magistrato Vittorio Occorsio a Roma da parte di Ordine Nuovo",
+          "Omicidio del giudice Rosario Livatino ad Agrigento",
+          "Omicidio dell'onorevole Salvo Lima a Palermo",
+          "Omicidio a Valderice del giornalista e sociologo Mauro Rostagno",
+          "Assassinio del procuratore Pietro Scaglione e dell'agente Antonio Lorusso a Palermo",
+          "Omicidio del giornalista Giuseppe Fava a Catania",
+          "Omicidio del presidente della Regione Siciliana Piersanti Mattarella",
+          "Uccisione di Stefano Bontate e inizio della seconda guerra di mafia",
+          "Omicidio mafioso a Valderice del sostituto procuratore di Trapani Giangiacomo Ciaccio Montalto"
+        ]
+      },
+      {
+        "data": "1984-09-28",
+        "titolo": "Rapina da 35 miliardi alla Brink's Securmark di Roma e omicidio del falsario della Magliana Tony Chichiarelli",
+        "tipo": "sequestro",
+        "domanda": "Come comincia, la sera prima, la rapina del marzo 1984 alla Brink's Securmark?",
+        "giusta": "Uomini armati si fingono poliziotti e, con la scusa di una perquisizione, entrano in casa della vittima",
+        "false": [
+          "Un finto medico, chiamato per un malore, addormenta la vittima e la porta via in ambulanza",
+          "Un complice, assunto come autista, porta la vittima in un garage invece che al lavoro"
+        ],
+        "spiegazione": "I quattro fermano la guardia giurata Franco Parsi e gli dicono di cercare droga. Una volta in casa sostengono di essere delle Brigate Rosse e di volere il denaro del deposito. La mattina del 24 marzo portano via circa 35 miliardi di lire.",
+        "fonte": "Ordinanza del giudice istruttore Francesco Monastero, riportata nell'elaborato De Luca, Commissione Stragi, Doc. XXIII n. 64, vol. I, tomo VI, p. 192",
+        "evita": []
+      }
+    ]
+    // FINE DOMANDE PASSO FALSO
+    ;
+    const STEP_MAX_ERRORS = 2;
+    const STEP_WRONG = 3;
+
+    let step = null;
+    // Domande già uscite, dalla più vecchia alla più recente. Restano nel browser, così una nuova
+    // partita comincia da quelle mai viste. Se la memoria del browser è bloccata valgono per la visita.
+    const STEP_SEEN_KEY = 'democrhistory_passo_falso_viste_v1';
+    const STEP_RECENT = 20;
+    const stepKey = (question) => `${question.data}|${question.titolo}`;
+    let stepSeen = stepLoadSeen();
+
+    function stepLoadSeen() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STEP_SEEN_KEY));
+        return Array.isArray(saved) ? saved.filter((key) => typeof key === 'string') : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function stepSaveSeen() {
+      try { localStorage.setItem(STEP_SEEN_KEY, JSON.stringify(stepSeen)); } catch (err) { }
+    }
+
+    // Prima le mai viste, poi le già uscite, per ultime le più recenti: dentro ogni gruppo l'ordine è casuale.
+    // Finite le mai viste comincia un nuovo giro, che ricorda solo le più recenti.
+    function stepOrder(entries) {
+      const keys = new Set(entries.map((entry) => stepKey(entry.question)));
+      const recent = new Set(stepSeen.filter((key) => keys.has(key)).slice(-Math.min(STEP_RECENT, Math.floor(keys.size / 4))));
+      if (entries.every((entry) => stepSeen.includes(stepKey(entry.question)))) {
+        stepSeen = stepSeen.filter((key) => !keys.has(key) || recent.has(key));
+      }
+      const group = (entry) => {
+        const key = stepKey(entry.question);
+        return recent.has(key) ? 2 : stepSeen.includes(key) ? 1 : 0;
+      };
+      return [0, 1, 2].flatMap((n) => stepShuffle(entries.filter((entry) => group(entry) === n)));
+    }
+    // Rotazione: due false scritte e una presa da un altro evento, poi una scritta e due prese
+    let stepBorrowTwo = false;
+
+    function stepShuffle(list) {
+      const out = list.slice();
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    }
+
+    function stepOptions(question) {
+      const lenders = stepShuffle(STEP_QUESTIONS.filter((q) =>
+        q !== question && q.tipo === question.tipo && !question.evita.includes(q.titolo)));
+      const borrowed = lenders.slice(0, stepBorrowTwo ? 2 : 1).map((q) => ({ text: q.giusta, from: q }));
+      stepBorrowTwo = !stepBorrowTwo;
+      const written = stepShuffle(question.false).slice(0, STEP_WRONG - borrowed.length).map((text) => ({ text }));
+      return stepShuffle([{ text: question.giusta, right: true }, ...borrowed, ...written]);
+    }
+
+    function stepStart() {
+      const events = new Map(allEvents().map((ev) => [`${ev.data}|${ev.titolo}`, ev]));
+      const pool = stepOrder(STEP_QUESTIONS
+        .map((question) => ({ question, ev: events.get(stepKey(question)) }))
+        .filter((entry) => entry.ev));
+      step = pool.length ? { pool, total: pool.length, score: 0 } : null;
+      if (step) stepNext();
+      else renderStep();
+    }
+
+    function stepNext() {
+      const { question, ev } = step.pool.shift();
+      stepSeen = [...stepSeen.filter((key) => key !== stepKey(question)), stepKey(question)];
+      stepSaveSeen();
+      Object.assign(step, { question, ev, options: stepOptions(question), errors: 0, picked: null, status: 'playing' });
+      $('step-stage').innerHTML = stepSvg();
+      $('step-stage').className = 'step-stage is-entering';
+      $('step-live').textContent = '';
+      renderStep();
+    }
+
+    function stepOpen() {
+      if (!step) stepStart();
+    }
+
+    // Archivio cambiato: la partita riguardava altri eventi
+    function stepReset() {
+      step = null;
+      if (stepIsVisible()) stepStart();
+    }
+
+    function stepIsVisible() {
+      return gamesActive === 'step' && gameIsVisible();
+    }
+
+    // playing → solved (si prosegue), won (domande finite) o lost (secondo errore)
+    function stepAnswer(index) {
+      const option = step && step.status === 'playing' && step.options[index];
+      if (!option || option.tried) return;
+      option.tried = true;
+      step.picked = null;
+      if (option.right) {
+        step.score += 1;
+        step.status = step.pool.length ? 'solved' : 'won';
+      } else {
+        step.errors += 1;
+        if (step.errors >= STEP_MAX_ERRORS) step.status = 'lost';
+      }
+      renderStep();
+      if (step.status === 'playing') {
+        $('step-live').textContent = `Risposta ${index + 1} sbagliata. Al prossimo errore la partita finisce.`;
+        const next = $('step-answers').querySelector('button:not(:disabled)');
+        if (next) next.focus({ preventScroll: true });
+      } else {
+        $('step-live').textContent = '';
+        gameScrollTop();
+        $('step-info').querySelector('.game-result').focus({ preventScroll: true });
+      }
+    }
+
+    function stepInfoHtml() {
+      if (!step) {
+        return `<p class="game-note">Nell'archivio selezionato non c'è nessuno degli eventi di questo gioco.</p>`;
+      }
+      if (step.status === 'playing') {
+        const note = step.errors ? 'Hai inciampato: un altro errore e cadi dalle scale.' : 'Un errore si perdona, il secondo no.';
+        return `
+          <div class="game-panel-top">
+            <span class="game-score">Punteggio <strong>${step.score}</strong></span>
+            <span class="eyebrow">${escapeHtml(gameDate(step.ev))}</span>
+          </div>
+          <h3 class="game-current" tabindex="-1">${escapeHtml(step.question.domanda)}</h3>
+          ${categoryChipsHtml(step.ev)}
+          <p class="game-note">${note}</p>`;
+      }
+      const titles = { solved: 'Esatto!', won: 'Archivio completato', lost: 'Tragica fatalità' };
+      const notes = {
+        solved: `${step.errors ? 'Hai ripreso l\'equilibrio. ' : ''}Eventi ancora da affrontare: ${step.pool.length}.`,
+        won: 'Hai superato tutti gli eventi senza cadere.',
+        lost: 'Due errori sullo stesso evento: la caduta dalle scale è stata fatale.'
+      };
+      const over = step.status !== 'solved';
+      return `
+        <p class="game-score">${over ? 'Punteggio finale' : 'Punteggio'} <strong>${step.score}</strong> su ${step.total}</p>
+        <h3 class="game-result" tabindex="-1">${titles[step.status]}</h3>
+        <p class="game-note">${notes[step.status]}</p>
+        <div class="game-actions">
+          <button type="button" class="btn btn-sm" data-step="${over ? 'restart' : 'next'}">${over ? 'Nuova partita' : 'Prossimo evento'}</button>
+        </div>`;
+    }
+
+    function stepAnswersHtml() {
+      if (!step) return '';
+      const playing = step.status === 'playing';
+      return step.options.map((option, i) => {
+        const shown = !playing && option.right;
+        const wrong = option.tried && !option.right;
+        const picked = playing && step.picked === i;
+        const cls = shown ? ' is-right' : wrong ? ' is-wrong' : picked ? ' picked' : playing ? '' : ' is-idle';
+        const notes = [];
+        if (shown) notes.push('Risposta giusta');
+        if (wrong) notes.push('Sbagliata');
+        if (picked) notes.push('Tocca ancora per confermare');
+        // A fine evento si dice a quale vicenda appartengono davvero le risposte prestate
+        if (!playing && option.from) notes.push(`È successo davvero, ma in un altro evento: ${option.from.titolo} (${option.from.data.slice(0, 4)})`);
+        const tag = playing ? 'button' : 'div';
+        return `
+          <${tag} class="step-answer${cls}"${playing ? ` type="button" data-answer="${i}"${wrong ? ' disabled' : ''}` : ''}>
+            <span class="step-num" aria-hidden="true">${shown ? '✓' : wrong ? '✕' : i + 1}</span>
+            <span class="step-text">${escapeHtml(option.text)}</span>
+            ${notes.length ? `<small>${escapeHtml(notes.join('. '))}</small>` : ''}
+          </${tag}>`;
+      }).join('');
+    }
+
+    function stepSolutionHtml() {
+      if (!step || step.status === 'playing') return '';
+      const { ev, question } = step;
+      return `
+        <article class="game-card step-solution"${categoryStyleAttr(ev)}>
+          <span class="game-tag">Come è andata</span>
+          <span class="year">${escapeHtml(ev.anno)}</span>
+          <p class="game-card-title">${escapeHtml(gameTitle(ev))}</p>
+          ${categoryChipsHtml(ev)}
+          <p>${escapeHtml(question.spiegazione)}</p>
+          <p class="step-source">Fonte: ${escapeHtml(question.fonte)}.</p>
+          <div class="game-actions"><button type="button" class="btn btn-secondary btn-sm" data-step="open">Apri la scheda</button></div>
+        </article>`;
+    }
+
+    function stepSvg() {
+      return `
+        <svg class="hang-svg" viewBox="0 0 240 156" role="img" aria-labelledby="step-svg-title">
+          <title id="step-svg-title"></title>
+          <path d="M4 64 H84 V84 H110 V104 H136 V124 H162 V144 H236"/>
+          <g class="step-walker">
+            <circle cx="0" cy="-20" r="10"/>
+            <g class="step-eyes-alive"><circle class="hang-eye" cx="1" cy="-21" r="1.3"/><circle class="hang-eye" cx="6.5" cy="-21" r="1.3"/></g>
+            <path class="step-eyes-dead" d="M-3.5 -22.5 l3 3 M-.5 -22.5 l-3 3 M3.5 -22.5 l3 3 M6.5 -22.5 l-3 3"/>
+            <path d="M0 -10 V10"/>
+            <g transform="translate(0 -5)">
+              <path class="step-arm step-limb-a" d="M0 0 L-9 11"/>
+              <path class="step-arm step-limb-b" d="M0 0 L9 11"/>
+            </g>
+            <g transform="translate(0 10)">
+              <path class="step-leg step-limb-a" d="M0 0 L-5 18"/>
+              <path class="step-leg step-limb-b" d="M0 0 L5 18"/>
+            </g>
+          </g>
+        </svg>`;
+    }
+
+    function renderStep() {
+      const status = step && step.status;
+      $('step-info').innerHTML = stepInfoHtml();
+      $('step-answers').innerHTML = stepAnswersHtml();
+      $('step-solution').innerHTML = stepSolutionHtml();
+      $('step-panel').classList.toggle('is-over', Boolean(step) && status !== 'playing');
+      const stage = $('step-stage');
+      if (!step) {
+        stage.innerHTML = '';
+        return;
+      }
+      const stumbling = status === 'playing' && step.errors > 0;
+      if (stumbling || status !== 'playing') stage.classList.remove('is-entering');
+      stage.classList.toggle('is-stumbling', stumbling);
+      stage.classList.toggle('is-safe', status === 'solved' || status === 'won');
+      stage.classList.toggle('is-recovered', (status === 'solved' || status === 'won') && step.errors > 0);
+      stage.classList.toggle('is-dead', status === 'lost');
+      stage.querySelector('title').textContent = status === 'lost' ? "L'omino è caduto dalle scale"
+        : status !== 'playing' ? (step.errors ? "L'omino si è ripreso e ha sceso le scale" : "L'omino ha sceso le scale senza inciampare")
+          : stumbling ? "L'omino ha inciampato ed è in bilico su un gradino" : "Un omino sta per scendere le scale";
+    }
+
+    $('step-answers').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-answer]');
+      if (!btn || btn.disabled || !step || step.status !== 'playing') return;
+      const index = Number(btn.dataset.answer);
+      // Sul touch serve un secondo tocco, come in «Prima o dopo»
+      if (gameTouch.matches && step.picked !== index) {
+        step.picked = index;
+        renderStep();
+        $('step-answers').querySelector(`[data-answer="${index}"]`).focus({ preventScroll: true });
+        return;
+      }
+      stepAnswer(index);
+    });
+
+    $('step').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-step]');
+      if (!btn || !step) return;
+      if (btn.dataset.step === 'open') {
+        const evt = findEventById(step.ev._id);
+        if (evt) gameShowEvent(evt);
+        return;
+      }
+      if (btn.dataset.step === 'next') stepNext();
+      else stepStart();
+      gameScrollTop();
+      const heading = $('step-info').querySelector('.game-current');
+      if (heading) heading.focus({ preventScroll: true });
+    });
+
+    // Tasti 1-4, solo con il gioco visibile e fuori dai campi di testo
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !stepIsVisible() || !step) return;
+      if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (!/^[1-4]$/.test(e.key) || step.status !== 'playing') return;
+      e.preventDefault();
+      stepAnswer(Number(e.key) - 1);
     });
 
     window.addEventListener('keydown', (e) => {

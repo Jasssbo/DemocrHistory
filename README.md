@@ -1,7 +1,15 @@
-# Guazzabuglio Politico 🇮🇹📜
-### Archivio e Timeline Interattiva per la Storia della Repubblica Italiana
+# DemocrHistory 🇮🇹📜
+### Ricerche storiche in forma di linea del tempo, con fonti verificabili
 
-**Guazzabuglio Politico** è un progetto **open source e divulgativo** nato per rendere accessibile, consultabile e partecipata la ricostruzione storiografica della storia italiana attraverso una timeline dinamica e schede di approfondimento essenziali.
+**DemocrHistory** è un progetto **open source e divulgativo** che ospita ricerche storiche strutturate come linee del tempo: ogni evento ha una scheda con descrizione, contesto internazionale e fonti.
+
+L'archivio principale è **Diacronia della Repubblica Italiana** ([`data/DiacroniaDellaRepubblicaItaliana.json`](data/DiacroniaDellaRepubblicaItaliana.json)): si apre per primo ed è quello su cui sono costruiti i giochi. Il progetto può però ospitare altre ricerche dello stesso tipo, ciascuna in un proprio file JSON nella cartella `data/`.
+
+| Nome | Che cos'è |
+|---|---|
+| **DemocrHistory** | il progetto e questo repository |
+| **Diacronia della Repubblica Italiana** | l'archivio principale: 209 eventi, dal 1805 al 2011 |
+| **OpenChronichles** | la pagina web che legge gli archivi e contiene i giochi |
 
 ---
 
@@ -75,9 +83,32 @@ Dopo il `git push`, apri la pagina del repository su GitHub e clicca sul pulsant
 
 ---
 
-## 📐 Struttura Semplificata del Database JSON
+## 📐 Struttura degli archivi JSON
 
-Il database di Guazzabuglio Politico è stato progettato per essere estremamente **essenziale, pulito e facile da compilare** anche per chi non ha competenze informatiche avanzate.
+Un archivio è un solo file di testo in formato JSON: contiene tutta la ricerca e si può leggere e modificare anche senza il sito. La struttura è volutamente essenziale, così da poter essere compilata anche da chi non ha competenze informatiche avanzate.
+
+### 🗂️ Struttura del file
+
+```json
+{
+  "TITOLO": "Diacronia della Repubblica Italiana",
+  "LINGUA": "it",
+  "NATURA_DEL_DOCUMENTO": "Breve introduzione alla ricerca.",
+  "PRE-EVENTI": {
+    "Titolo di un antefatto": { "anno": 1805, "titolo": "Titolo di un antefatto", "...": "..." }
+  },
+  "EVENTI": {
+    "Titolo di un evento": { "anno": 1947, "titolo": "Titolo di un evento", "...": "..." }
+  }
+}
+```
+
+- **`TITOLO`** e **`NATURA_DEL_DOCUMENTO`**: nome e introduzione dell'archivio, mostrati in testa alla pagina.
+- **`PRE-EVENTI`** *(opzionale)*: gli antefatti, che nella timeline si attivano dalle opzioni. Nell'archivio principale sono 11.
+- **`EVENTI`**: gli eventi della ricerca. Nell'archivio principale sono 198.
+- **`CATEGORIE`** *(opzionale)*: categorie personalizzate, con `id`, `label` e `color`. Se manca valgono le otto elencate più avanti; il sito la aggiunge ai file che esporta.
+
+In entrambe le sezioni la chiave di ogni evento coincide con il suo `titolo`. Un modello pronto da compilare è in [`db_template.json`](db_template.json).
 
 ### 📝 Struttura di un evento:
 
@@ -105,8 +136,8 @@ Il database di Guazzabuglio Politico è stato progettato per essere estremamente
 
 - **`anno`** *(obbligatorio)*: Anno numerico dell'evento (es. `1947`).
 - **`titolo`** *(obbligatorio)*: Nome sintetico dell'evento.
-- **`data`** *(opzionale)*: Data specifica in formato stringa (es. `"1947-05-01"`). Se omessa, l'interfaccia mostrerà semplicemente l'anno.
-- **`descrizione`** *(obbligatorio)*: Descrizione dell'evento in frasi brevi. Il primo capoverso riassume il fatto in 2-3 frasi; i capoversi si separano con una riga vuota (`\n\n`). I link sono integrati nel testo: per integrare il link in una parola basterà usare le doppie quadre `[[nome_pagina]]`  oppure `[[nome_pagina|testo_alternativo]]`, in questo modo il link verrà creato automaticamente.
+- **`data`** *(opzionale)*: Data in formato stringa: completa (`"1947-05-01"`), oppure solo anno e mese (`"1956-11"`) o solo anno (`"1970"`) quando il giorno non è accertato. Se omessa, l'interfaccia mostra l'anno.
+- **`descrizione`** *(obbligatorio)*: Racconto dell'evento in prosa chiara. Il primo capoverso riassume il fatto in 2-3 frasi; i capoversi si separano con una riga vuota (`\n\n`). I link sono integrati nel testo: per integrare il link in una parola basterà usare le doppie quadre `[[nome_pagina]]`  oppure `[[nome_pagina|testo_alternativo]]`, in questo modo il link verrà creato automaticamente.
 - **`nel_mondo`** *(opzionale)*: Contestualizzazione internazionale sintetica dell'evento (scenario geopolitico contemporaneo, influenze e ripercussioni internazionali; supporta `[[Wikilink]]`, link Markdown e paragrafi separati da `\n`).
 - **`fonti`** *(opzionale)*: Lista di oggetti con il nome della fonte e il relativo URL `[ { "Nome Fonte": "https://url.com" } ]`.
 - **`fonti_nel_mondo`** *(opzionale)*: Lista di oggetti con le fonti specifiche del contesto internazionale `[ { "Nome Fonte": "https://url.com" } ]`.
@@ -122,6 +153,8 @@ Il database di Guazzabuglio Politico è stato progettato per essere estremamente
   | `clero` | Clero | ⚪ bianco |
   | `re` | Re | 🟡 giallo |
   | `cronaca` | Cronaca | 🟠 arancione |
+
+  Nell'archivio principale la validazione automatica richiede anche `categorie`, `fonti` e `nel_mondo`.
 
   Nell'interfaccia le categorie si scelgono dal form di inserimento/modifica e si possono usare per filtrare la timeline.
 
@@ -163,9 +196,9 @@ L'interfaccia web riconosce automaticamente i documenti salvati in `Documents/` 
 
 ---
 
-## 📁 Formati JSON Supportati
+## 📁 Altri formati JSON accettati
 
-L'interfaccia web supporta sia file con la lista classica degli eventi (`"eventi": [...]`), sia file con gli eventi definiti come chiavi singole nel JSON (stile dizionario/schema):
+Oltre alla struttura descritta sopra, l'interfaccia legge anche file con gli eventi in una lista (`"eventi": [...]`) e file con gli eventi direttamente al primo livello, come questo:
 
 ```json
 {
@@ -191,18 +224,69 @@ L'interfaccia web supporta sia file con la lista classica degli eventi (`"eventi
 
 ---
 
+## 🎲 Dagli archivi ai giochi
+
+I tre giochi leggono gli eventi dell'**archivio attivo**: quello principale, un altro scelto dal menu, un file caricato dal dispositivo o la bozza in corso. Usano sia `EVENTI` sia `PRE-EVENTI`, e quando si cambia archivio la partita ricomincia. Nessun gioco modifica l'archivio.
+
+| Gioco | Che cosa legge dall'archivio | Che cosa è scritto in `OpenChronichles.html` | Con un altro archivio |
+|---|---|---|---|
+| **Prima o dopo** (quando) | `anno`, `data`, `titolo`, `categorie` | nulla | funziona con almeno 3 eventi |
+| **L'impiccato** (chi) | `titolo`, `descrizione`, `data`, `categorie` e i link `[[...]]` alle persone | `HANG_PEOPLE`: 100 persone con le varianti del loro nome | funziona solo se almeno una di queste persone compare in due o più eventi |
+| **Passo falso** (come) | `data`, `titolo`, `categorie` | `STEP_QUESTIONS`: 80 domande con risposte, spiegazione e fonte | funziona solo per gli eventi con la stessa `data` e lo stesso `titolo` |
+
+### Come L'impiccato sceglie le persone
+Il gioco conta in quanti eventi compare ciascuna persona dell'elenco, con un link o con il nome intero, e tiene le 50 più citate. Il campo `nel_mondo` non conta. L'elenco si genera con `update_hangman_people.py`, che riconosce le persone attraverso Wikipedia e Wikidata: una persona nuova entra in gioco solo dopo averlo rilanciato.
+
+### Come è fatta una domanda di Passo falso
+Le domande sono in JSON, ma dentro la pagina e non in `data/`: ogni file di quella cartella è trattato come un archivio, e le risposte false devono restare separate dai fatti verificati.
+
+```json
+{
+  "data": "1992-05-23",
+  "titolo": "Strage di Capaci: uccisione di Giovanni Falcone, Francesca Morvillo e agenti di scorta",
+  "tipo": "attentato",
+  "domanda": "Come viene ucciso il giudice Giovanni Falcone?",
+  "giusta": "Una carica, nascosta in un cunicolo sotto la strada, scoppia al passaggio delle auto",
+  "false": [
+    "Un camion carico di tritolo, fermo sulla corsia di emergenza, scoppia accanto alle auto",
+    "Un razzo, lanciato da un'altura vicina, colpisce la prima auto della scorta"
+  ],
+  "spiegazione": "...",
+  "fonte": "Corte d'assise di Firenze, sentenza del 6 giugno 1998, p. 896; ...",
+  "evita": []
+}
+```
+
+- **`data` e `titolo`** collegano la domanda alla scheda e devono essere identici a quelli dell'archivio: se la scheda cambia titolo o data, la domanda non compare più finché non si aggiorna anche lei.
+- **`tipo`** raggruppa le domande simili. Delle tre risposte sbagliate, a turno una o due sono risposte giuste di altre domande dello stesso tipo; le altre vengono da `false`.
+- **`evita`** elenca gli eventi da cui non prendere risposte, perché sarebbero vere o ambigue anche qui.
+- **`spiegazione` e `fonte`** compaiono dopo la risposta.
+
+### Che cosa succede quando si aggiunge un evento
+- **Prima o dopo** lo usa subito.
+- **L'impiccato** lo conta subito per le persone già in elenco.
+- **Passo falso** lo propone solo dopo che qualcuno ha scritto e verificato una domanda.
+
+---
+
 ## 🖥️ Come funziona l'interfaccia (`OpenChronichles.html`)
 
 L'applicazione web è **zero-dependency**: HTML5, CSS3 e JavaScript puro in un solo file autonomo, senza framework né fasi di build. La stessa pagina riconosce il dispositivo e si adatta:
 
-- **Su PC**: layout a tre colonne, con gestione file e opzioni a sinistra, ricerca, filtri e timeline al centro (navigabile anche da tastiera con `Tab` + `Invio`/`Spazio`) e scheda di dettaglio a destra. In cima alla scheda lo switch **In Italia / Nel Mondo** alterna la narrazione nazionale con il contesto internazionale. Il pulsante **Gioca con gli eventi** nell'intestazione apre il gioco a tutto schermo.
-- **Su smartphone**: barra di navigazione inferiore a 5 schede (*Timeline*, *Dettagli*, *Nel Mondo*, *Prima o dopo*, *Gestione*), filtri categoria scorrevoli, pulsante flottante (`+`) per l'inserimento rapido e modali a comparsa dal basso.
+- **Su PC**: layout a tre colonne, con gestione file e opzioni a sinistra, ricerca, filtri e timeline al centro (navigabile anche da tastiera con `Tab` + `Invio`/`Spazio`) e scheda di dettaglio a destra. In cima alla scheda lo switch **In Italia / Nel Mondo** alterna la narrazione nazionale con il contesto internazionale. Il pulsante **Gioca con gli eventi** nell'intestazione apre i tre giochi a tutto schermo.
+- **Su smartphone**: barra di navigazione inferiore a 5 schede (*Timeline*, *Dettagli*, *Nel Mondo*, *Giochi*, *Gestione*), filtri categoria scorrevoli, pulsante flottante (`+`) per l'inserimento rapido e modali a comparsa dal basso.
 
 L'estetica è minimale e monocromatica, così che **gli unici colori siano quelli delle categorie degli eventi**. Il tema (`Chiaro` color crema / `Scuro` antracite) viene ricordato dal browser. Per forzare un formato si può aggiungere all'indirizzo `?view=desktop` o `?view=mobile`.
 
 `index.html` e `mobile.html`, le due interfacce precedenti, ora rimandano a questa pagina: i vecchi link continuano a funzionare.
 
+Il rapporto tra i giochi e i file JSON è spiegato in [Dagli archivi ai giochi](#-dagli-archivi-ai-giochi).
+
 **🎲 Gioco «Prima o dopo»**: compare un evento dell'archivio attivo senza la sua data e va collocato nel punto giusto della linea del tempo, che cresce a ogni risposta esatta. A parità di anno l'ordine non conta. Al primo errore la partita finisce e mostra il punteggio; nulla viene salvato.
+
+**🪑 Gioco «L'impiccato»**: si indovina, una lettera alla volta, una delle 50 persone più citate nell'archivio attivo. Il primo indizio è un evento con data, categorie e titolo; dopo il primo errore se ne legge la descrizione e dopo il terzo compare un secondo evento. Al quarto errore la partita finisce; nulla viene salvato.
+
+**🪜 Gioco «Passo falso»**: compare un evento e si sceglie fra quattro risposte come è successo. Per ogni evento il primo errore fa inciampare l'omino, il secondo lo fa cadere dalle scale e chiude la partita. Le risposte sbagliate sono in parte scritte apposta e in parte prese da altri eventi; dopo la risposta compaiono spiegazione e fonte. Ogni partita comincia dagli eventi non ancora usciti: per questo il browser ricorda quali domande sono già comparse, e nient'altro. Le domande oggi sono 80.
 
 ### 1. Caricamento Dati e Bozze Automatiche (`localStorage`)
 - **Avvio intelligente**: all'apertura, l'app verifica prima la presenza di una bozza di lavoro salvata nel browser (`localStorage` con chiave `democrhistory_auto_draft_v2`). Se non è presente alcuna bozza, carica automaticamente l'archivio predefinito `data/DiacroniaDellaRepubblicaItaliana.json` senza occupare spazio in `localStorage` finché l'utente non effettua modifiche.
@@ -240,10 +324,12 @@ DemocrHistory/
 ├── index.html          # Rimando a OpenChronichles.html (vecchi link)
 ├── mobile.html         # Rimando a OpenChronichles.html (vecchi link)
 ├── db_template.json    # Modello JSON essenziale per nuovi archivi
-├── data/               # Archivi JSON degli eventi storici (es. DiacroniaDellaRepubblicaItaliana.json)
+├── data/               # Archivi JSON: il principale è DiacroniaDellaRepubblicaItaliana.json, altre ricerche si aggiungono qui
 ├── Documents/          # Documenti storici, relazioni d'inchiesta, atti declassificati e studi (PDF, saggi)
+├── funfacts/           # Curiosità, non ancora usate nel sito
 ├── .agents/            # Regole, procedura e script di controllo per la cura dell'archivio
 ├── .github/workflows/  # Controlli automatici su GitHub
+├── Implementazioni Future.md # Lavori aperti in alto, storico di quelli conclusi in fondo
 ├── CLAUDE.md           # Istruzioni per gli assistenti IA
 └── README.md           # Documentazione del progetto
 ```
@@ -255,6 +341,7 @@ DemocrHistory/
 | Controllo | Quando | Che cosa verifica |
 |---|---|---|
 | `validate_archive.py` | a ogni push e pull request | struttura, date, categorie, documenti esistenti, presenti tra le fonti e citati con la pagina |
+| `check_passo_falso.py` | a ogni push e pull request | domande del gioco «Passo falso»: evento esistente, campi completi, risposte tutte diverse |
 | `check_links.py` | ogni lunedì | link a Wikipedia e agli altri siti ancora raggiungibili |
 | `sample_claims.py` | ogni lunedì | estrae 5 citazioni da confrontare **a mano** con il documento |
 
@@ -262,11 +349,12 @@ Gli script sono in `.agents/skills/democr_history/scripts/`, richiedono solo Pyt
 
 ```bash
 python3 .agents/skills/democr_history/scripts/validate_archive.py --require-nel-mondo
+python3 .agents/skills/democr_history/scripts/check_passo_falso.py
 python3 .agents/skills/democr_history/scripts/check_links.py
 python3 .agents/skills/democr_history/scripts/sample_claims.py
 ```
 
-I primi due controllano la forma e i link, **non** la verità dei fatti. Per questo serve il terzo: gli elenchi da verificare si trovano su GitHub in *Actions &rarr; Controllo settimanale*.
+I primi tre controllano la forma e i link, **non** la verità dei fatti. Per questo serve il quarto: gli elenchi da verificare si trovano su GitHub in *Actions &rarr; Controllo settimanale*.
 
 ---
 

@@ -13,7 +13,7 @@ Mantieni un **ordine tematico lineare**: non rimbalzare avanti e indietro fra du
 1. **Sintesi**, 2-3 frasi: chi, che cosa, dove, quando ed esito principale. Si capisce da sola, perché è anche l'anteprima nella timeline. Non contiene giudizi storici che la fonte non esprime.
 2. **Fatti**, in ordine cronologico.
 3. **Indagini e processi**: un grado di giudizio per frase, con anno ed esito.
-4. **Versioni discordanti**, attribuite a chi le sostiene. Se due atti ufficiali non concordano su un punto fondamentale si riportano entrambi, ciascuno con la sua pagina, senza sceglierne uno.
+4. **Versioni discordanti**, attribuite a chi le sostiene. Se due atti ufficiali non concordano su un punto fondamentale si riportano entrambi, ciascuno con la sua pagina, senza sceglierne uno. Anche le differenze di dettaglio si dicono, in una frase breve.
 5. **«Documentazione mancante»**, se serve, sempre in fondo.
 
 I punti 2-5 si usano solo quando c'è qualcosa da dire. **`nel_mondo`**: 1-2 capoversi, senza sintesi.

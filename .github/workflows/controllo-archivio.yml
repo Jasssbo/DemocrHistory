@@ -17,3 +17,5 @@ jobs:
       - uses: actions/checkout@v6
       - name: Valida l'archivio principale
         run: python3 .agents/skills/democr_history/scripts/validate_archive.py --require-nel-mondo
+      - name: Controlla le domande del gioco «Passo falso»
+        run: python3 .agents/skills/democr_history/scripts/check_passo_falso.py

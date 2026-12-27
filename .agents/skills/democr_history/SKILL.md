@@ -1,9 +1,9 @@
 ---
 name: democr_history
-description: Curatela storiografica, verifica delle fonti e formattazione del database cronologico di Guazzabuglio Politico. Usa questa skill ogni volta che devi aggiungere, modificare, arricchire o verificare eventi storici, confrontare sentenze o relazioni parlamentari, catalogare documenti in Documents/ e strutturare schede JSON per il progetto.
+description: Curatela storiografica, verifica delle fonti e formattazione del database cronologico di DemocrHistory. Usa questa skill ogni volta che devi aggiungere, modificare, arricchire o verificare eventi storici, confrontare sentenze o relazioni parlamentari, catalogare documenti in Documents/ e strutturare schede JSON per il progetto.
 ---
 
-# Guazzabuglio Politico: curatela del database
+# DemocrHistory: curatela del database
 
 L'archivio principale è `data/DiacroniaDellaRepubblicaItaliana.json`. Valgono sempre le [regole del repository](../../rules/historiographical_and_repo_rules.md); qui c'è il procedimento per applicarle.
 
@@ -35,6 +35,7 @@ Nelle revisioni su più schede procedi per lotti di **5-8 schede per turno**, co
    `check_style.py` segnala le anomalie di leggibilità e frammentazione (`--frammentate` ordina per eccesso di micro-frasi); con `--confronta HEAD` mostra che cosa è sparito o comparso in una riscrittura.
    `sample_claims.py` estrae alcune citazioni a caso da confrontare con il documento: usalo per le revisioni, non come prova che il resto sia corretto.
    `update_hangman_people.py --scrivi` aggiorna le persone del gioco «L'impiccato» in `OpenChronichles.html` (serve la rete: interroga Wikipedia e Wikidata); senza `--scrivi` stampa solo la classifica.
+   `check_passo_falso.py` controlla la forma delle domande del gioco «Passo falso», scritte in `OpenChronichles.html`: lancialo se cambi titolo o data di una scheda. Una domanda nuova segue le regole delle schede: il «come» si scrive solo dopo aver aperto la fonte e porta la pagina in `fonte`; la risposta giusta non contiene nomi, luoghi o date; le due false sono false secondo le fonti, anche in parte, non attribuiscono reati a persone reali e almeno una è lunga quanto la giusta, che altrimenti si riconosce; in `evita` vanno gli eventi dello stesso tipo la cui risposta giusta sarebbe vera o ambigua anche qui.
 8. **Aggiorna `Implementazioni Future.md`** con atti non trovati, file troppo grandi o non scaricabili, affermazioni senza riscontro ufficiale, discordanze e altre informazioni utili in futuro.
 9. **Consegna** all'utente il riepilogo delle modifiche, l'elenco del punto 3 e tutto ciò che non hai potuto verificare. Non fare commit.
 
@@ -45,7 +46,7 @@ In ordine di peso:
    - Se usi un atto ufficiale in PDF che manca (Parlamento, magistratura, ministeri, autorità, corti internazionali), salvalo in `Documents/`, descrivilo nel catalogo dopo averne letto il frontespizio, con il link all'originale, e cita la copia locale.
    - Restano sul web, con il loro link: opere di autori o editori privati (tesi, saggi, articoli, anche se ospitate da un ente pubblico), atti che il sito d'origine non permette di scaricare, file oltre 95 MB (GitHub li rifiuta a 100) e sentenze che chiedono di omettere le generalità delle persone. Il link porta al file stesso o, se non è possibile, alla pagina del sito ufficiale da cui si apre; va messo sia nel testo sia in `fonti`, con la pagina citata.
 2. **Studi e archivi istituzionali**: monografie di autore ed editore verificabili, Treccani, CSM, archivi di Stato e parlamentari.
-3. **Compilazioni**: Wikipedia, Strano Network. Servono a orientarsi; per esiti giudiziari e fatti controversi non bastano da sole.
+3. **Compilazioni**: Wikipedia, Strano Network. Servono a orientarsi; per esiti giudiziari e fatti controversi non bastano da sole. Di Wikipedia si riporta sempre anche la fonte che la voce mostra in nota per quella frase, oppure che la nota manca.
 4. **Stampa dell'epoca**: documenta la cronaca e la ricezione, non l'accertamento.
 
 **Prima gli organi ufficiali.** Per ogni fatto cerca l'atto o il sito dell'organo competente: Parlamento, magistratura, ministeri, forze dell'ordine, archivi di Stato, corti internazionali, università. Se copre lo stesso fatto, citalo al posto dell'articolo di giornale. La stampa privata resta solo per ciò che nessuna fonte ufficiale documenta, attribuita nel testo e segnalata all'utente. Anche un atto ufficiale va qualificato: un'interrogazione o un elaborato di singoli commissari riporta la tesi di chi lo firma.

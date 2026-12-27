@@ -1,4 +1,4 @@
-# Guazzabuglio Politico
+# DemocrHistory
 
 Timeline della storia italiana: sito statico senza dipendenze né build, pubblicato con GitHub Pages. I dati devono essere verificabili, attendibili e coerenti. Rispondi in italiano.
 
