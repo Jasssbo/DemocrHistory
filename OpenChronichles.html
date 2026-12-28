@@ -1,4 +1,12 @@
 <!DOCTYPE html>
+<!--
+  OpenChronichles, l'interfaccia di DemocrHistory
+  Copyright (C) 2026 chi contribuisce a DemocrHistory
+
+  Codice: SPDX-License-Identifier: GPL-3.0-or-later. Software libero, distribuito SENZA ALCUNA GARANZIA.
+  Testi dei giochi, tra i commenti INIZIO e FINE: CC-BY-SA-4.0.
+  Dettagli in LICENZE.md, testi completi in LICENSE e LICENSE-CC-BY-SA-4.0.txt.
+-->
 <html lang="it" data-layout="desktop">
 
 <head>
@@ -338,6 +346,18 @@
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: var(--radius);
+    }
+
+    .license-note {
+      margin: 14px 0 0;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .license-note a {
+      color: inherit;
+      text-underline-offset: 2px;
     }
 
     .file-box label {
@@ -2893,6 +2913,15 @@
             </button>
           </div>
         </div>
+
+        <p class="license-note">
+          Progetto libero e aperto a tutti. Testi e dati dell'archivio principale:
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" target="_blank" rel="license noopener noreferrer">CC BY-SA 4.0</a>.
+          Codice: <a href="LICENSE" data-repo-file="LICENSE" target="_blank" rel="noopener noreferrer">GNU GPL v3 o successiva</a>.
+          Le ricerche che crei qui restano tue.
+          <a href="LICENZE.md" data-repo-file="LICENZE.md" target="_blank" rel="noopener noreferrer">Dettagli sulle licenze</a> &middot;
+          <a href="CONTRIBUTING.md" data-repo-file="CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Come contribuire</a>
+        </p>
       </aside>
 
       <!-- COLONNA 2 (Desktop) / TAB 1 TIMELINE (Mobile) -->
@@ -3178,6 +3207,25 @@
     function isMobileLayout() {
       return document.documentElement.getAttribute('data-layout') === 'mobile';
     }
+
+    // Repository da cui è servita la pagina: su github.io si ricava dall'indirizzo, altrove vale il predefinito
+    function repoLocation() {
+      let owner = 'Jasssbo';
+      let repo = 'DemocrHistory';
+      const hostMatch = location.hostname.match(/^([a-zA-Z0-9-]+)\.github\.io$/i);
+      if (hostMatch) {
+        owner = hostMatch[1];
+        const pathParts = location.pathname.split('/').filter(Boolean);
+        if (pathParts.length > 0 && !pathParts[0].endsWith('.html')) {
+          repo = pathParts[0];
+        }
+      }
+      return `${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+    }
+
+    document.querySelectorAll('a[data-repo-file]').forEach((a) => {
+      a.href = `https://github.com/${repoLocation()}/blob/HEAD/${a.dataset.repoFile}`;
+    });
 
     function syncLayoutNodes() {
       const prevMode = document.documentElement.getAttribute('data-layout');
@@ -4959,19 +5007,8 @@
         }
       } catch (e) { }
 
-      let ghOwner = 'Jasssbo';
-      let ghRepo = 'DemocrHistory';
-      const hostMatch = location.hostname.match(/^([a-zA-Z0-9-]+)\.github\.io$/i);
-      if (hostMatch) {
-        ghOwner = hostMatch[1];
-        const pathParts = location.pathname.split('/').filter(Boolean);
-        if (pathParts.length > 0 && !pathParts[0].endsWith('.html')) {
-          ghRepo = pathParts[0];
-        }
-      }
-
       try {
-        const apiRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(ghOwner)}/${encodeURIComponent(ghRepo)}/contents/data`, {
+        const apiRes = await fetch(`https://api.github.com/repos/${repoLocation()}/contents/data`, {
           headers: { 'Accept': 'application/vnd.github.v3+json' }
         });
         if (apiRes.ok) {

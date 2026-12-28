@@ -56,7 +56,7 @@ Ideale per ricercatori, studenti e contributori che hanno esportato il proprio f
 3. Entra nella cartella [`data/`](data/) del tuo fork:
    - **Per pubblicare una nuova ricerca**: clicca su **Add file &rarr; Upload files** e carica il tuo file `.json` appena esportato.
    - **Per aggiornare l'archivio principale**: apri `data/DiacroniaDellaRepubblicaItaliana.json`, clicca sull'icona della matita (**Edit this file**) e incolla il contenuto del JSON esportato.
-   - **Per allegare studi o documenti PDF citati**: entra nella cartella [`Documents/`](Documents/) e carica i relativi file.
+   - **Per allegare i documenti PDF citati**: entra nella cartella [`Documents/`](Documents/) e carica i relativi file, solo se [si possono ripubblicare](CONTRIBUTING.md#allegare-un-documento).
 4. Clicca su **Commit changes...**, inserisci una breve descrizione del tuo contributo e apri una **Pull Request** verso il repository principale cliccando su **Contribute &rarr; Open pull request**.
 
 #### Metodo B — Tramite Git da riga di comando (terminale)
@@ -331,6 +331,10 @@ DemocrHistory/
 ├── .github/workflows/  # Controlli automatici su GitHub
 ├── Implementazioni Future.md # Lavori aperti in alto, storico di quelli conclusi in fondo
 ├── CLAUDE.md           # Istruzioni per gli assistenti IA
+├── CONTRIBUTING.md     # Come contribuire
+├── LICENZE.md          # Quale licenza vale per ciascuna parte
+├── LICENSE             # Testo della GNU GPL v3 (codice)
+├── LICENSE-CC-BY-SA-4.0.txt # Testo della CC BY-SA 4.0 (testi e dati)
 └── README.md           # Documentazione del progetto
 ```
 
@@ -362,10 +366,19 @@ I primi tre controllano la forma e i link, **non** la verità dei fatti. Per que
 
 1. **Crea o aggiorna una ricerca dal sito (`github.io` o in locale)**: usa **📄 Nuovo Archivio** per partire dal template guida (oppure modifica l'archivio attivo) ed esporta il file con **⬇️ Scarica JSON** o **📁 Salva in...**.
 2. **Condividi via Git / GitHub**: carica il tuo file `.json` nella cartella `data/` e apri una **Pull Request** seguendo i passaggi illustrati nella sezione [Come pubblicare la tua ricerca e contribuire tramite Git / GitHub](#-2%EF%B8%8F%E2%83%A3-come-pubblicare-la-tua-ricerca-e-contribuire-tramite-git--github).
+3. **Leggi [CONTRIBUTING.md](CONTRIBUTING.md)**: spiega come segnalare un errore, quali documenti si possono allegare e con quale licenza si pubblicano i contributi.
 
 ---
 
 ## 📜 Licenza e Crediti
 
-- **Licenza**: Progetto distribuito sotto licenza Open Source.
+Il progetto è libero: chiunque può usarlo, modificarlo e ridistribuirlo, citando la provenienza e lasciando aperte allo stesso modo le versioni modificate che pubblica.
+
+- **Codice**: [GNU GPL, versione 3 o successiva](LICENSE).
+- **Testi e dati** (archivi, domande dei giochi, guide): [Creative Commons Attribuzione - Condividi allo stesso modo 4.0](LICENSE-CC-BY-SA-4.0.txt).
+- **Documenti in `Documents/`**: non sono opera del progetto, che non concede diritti su di essi. Ciascuno segue le regole di chi lo ha prodotto.
+- **Ricerche create con l'editor**: restano di chi le scrive.
+
+In [LICENZE.md](LICENZE.md) trovi i dettagli e la riga da usare per citare il progetto.
+
 - **Ringraziamenti speciali**: A tutti i ricercatori e in particolare a **Strano Network** per la loro preziosa opera di documentazione e storiografia digitale.

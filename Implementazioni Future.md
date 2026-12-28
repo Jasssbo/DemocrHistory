@@ -4,6 +4,16 @@
 
 ### Curiosità del giorno dalla cartella /funfacts da affiancare a «Oggi nella storia»
 
+### Licenze e diritti sui documenti (28 dicembre 2026)
+
+Codice in GPL-3.0-or-later, testi e dati in CC BY-SA 4.0, nessuna licenza del progetto sui PDF: vedi `LICENZE.md`. L'art. 5 della legge 633/1941 esclude dalla tutela i testi degli atti ufficiali (letto su Brocardi, da confrontare con Normattiva). Restano da chiarire i PDF che non sono chiaramente atti ufficiali:
+
+- [ ] **Atti del Convegno di Palermo (2022):** il volume, edito dal Ministero della Difesa, riporta «© Tutti i diritti riservati». Chiedere il permesso alla Procura generale militare presso la Cassazione, oppure sostituire il PDF con un link.
+- [ ] **Conferenze di Eugenio Cefis (1972-1974):** discorsi privati, probabilmente ancora protetti. Cercare chi ne ha i diritti o una copia ufficiale da collegare.
+- [ ] **Biografia di Pietro Scaglione (CSM):** profilo biografico, non chiaramente un atto ufficiale. Cercare le condizioni di riuso del sito del CSM.
+- [ ] **Senato, condizioni di riuso:** non lette, il sito ha rifiutato l'accesso automatico (errore 403). La Camera indica CC BY-NC-ND 4.0 per i contenuti del proprio sito (https://comunicazione.camera.it/policy/avvisolegale).
+- [ ] **Se un PDF va tolto:** resta comunque nella cronologia Git. Decidere allora se riscriverla.
+
 ### Gioco «L'impiccato» (aggiunto il 22 dicembre 2026)
 
 Le persone del gioco sono generate da `.agents/skills/democr_history/scripts/update_hangman_people.py`: lo script legge i link `[[...]]` dell'archivio, chiede a Wikipedia dove portano (così unisce gli alias, per esempio «Salvatore Riina» e «Totò Riina») e a Wikidata chi è una persona, poi scrive in `OpenChronichles.html`, tra i marcatori «INIZIO/FINE ELENCO GENERATO», le persone citate in almeno due schede (oggi 100 su 165). Il gioco ricalcola i primi 50 a ogni caricamento.
