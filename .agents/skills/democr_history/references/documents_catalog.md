@@ -171,7 +171,6 @@ Per tutti gli altri lo scarto è zero. Biografia di Scaglione, sentenza Pecorell
 | `Documents/Cefis-conferenze1972.pdf` | 1972-1974 | **Conferenze di [[Eugenio Cefis]]**: Accademia militare di Modena, 23 febbraio 1972 («La mia patria si chiama multinazionale»); Scuola di cultura cattolica di Vicenza, 11 marzo 1973; Centro Alti Studi per la Difesa, 14 giugno 1974. Indicare quale. | *Conferenza di [[Eugenio Cefis]] (luogo e data)* |
 | `Documents/RelazioneROS-AginterPressPianoCaos-1996.pdf` | 23 luglio 1996 | **[[Aginter Press]] e guerra non ortodossa in Italia, 1969-1974**: annotazione di polizia giudiziaria indirizzata al giudice Salvini e alla Procura di Brescia. È un atto d'indagine, non un accertamento giudiziario. | *Annotazione del ROS dei Carabinieri, Reparto Eversione, sull'Aginter Presse (23 luglio 1996)* |
 | `Documents/BiografiaPietroScaglione-ConsiglioSuperioreDellaMagistratura.pdf` | CSM | **Omicidio del procuratore capo di Palermo [[Pietro Scaglione]] e dell'agente Antonino Lo Russo (5 maggio 1971)**. | *Profilo biografico istituzionale del Consiglio Superiore della Magistratura (CSM) su [[Pietro Scaglione]]* |
-| `Documents/ConvegnoPalermo-MafiaEAntimafiaNelDopoguerra-2022.pdf` | 5 maggio 2022 | **Mafia e antimafia nel dopoguerra e negli anni Cinquanta (Atti del Convegno di Palermo)**: movimento contadino, sindacalisti assassinati, banda Giuliano, Portella della Ginestra. | *Atti del Convegno storico «Mafia e antimafia nel dopoguerra e negli anni Cinquanta» (Palermo, 2022)* |
 | `Documents/CorteEuropea-ContradaControItalia3-2015.pdf` | 14 aprile 2015 | **Contrada c. Italia (n. 3)**, ricorso n. 66655/13, in francese; definitiva dal 14 settembre 2015. [Originale](https://hudoc.echr.coe.int/app/conversion/docx/pdf?library=ECHR&id=001-153771&filename=x.pdf). | *Sentenza della Corte europea dei diritti dell'uomo (14 aprile 2015)* |
 | `Documents/AGCOM-Delibera13-08-CSP-2008.pdf` | 31 gennaio 2008 | **Processi in televisione**: atto di indirizzo sulle corrette modalità di rappresentazione dei procedimenti giudiziari. [Originale](https://www.agcom.it/sites/default/files/migration/delibera/Delibera%2013-08-CSP.pdf). | *Delibera AGCOM n. 13/08/CSP (31 gennaio 2008)* |
 | `Documents/AGCOM-CodiceVicendeGiudiziarie-2009.pdf` | 21 maggio 2009 | **Codice di autoregolamentazione** sulla rappresentazione delle vicende giudiziarie in radio e TV. [Originale](https://www.agcom.it/sites/default/files/migration/documento_generico/Documento%20Generico%2021-05-2009.pdf). | *Codice di autoregolamentazione (21 maggio 2009)* |
@@ -198,3 +197,13 @@ Un intervento in aula o un'interrogazione prova che cosa è stato detto, non che
 | `Documents/Camera-Seduta-11Gennaio1991.pdf` | 11 gennaio 1991 | **[[Gladio]]**: seduta n. 571. [Originale](https://legislature.camera.it/_dati/leg10/lavori/stenografici/sed0571/sed0571.pdf). | *Camera dei deputati, resoconto della seduta dell'11 gennaio 1991* |
 | `Documents/Camera-InterrogazioneBerselli-9Maggio1996.pdf` | 9 maggio 1996 | **Strage del Pilastro e Banda della Uno bianca**: allegato B ai resoconti, 2 pagine. Un'interrogazione riporta le tesi del deputato, non fatti accertati. [Originale](https://leg13.camera.it/_dati/leg13/lavori/stenografici/sed001/pdfbt05.pdf). | *Interrogazione parlamentare dell'on. Berselli (9 maggio 1996)* |
 | `Documents/Senato-Seduta-2Aprile2025.pdf` | 2 aprile 2025 | **Commemorazione della strage di Pizzolungo**: seduta n. 290. [Originale](https://www.parlamento.it/service/PDF/PDFServer/BGT/1449733.pdf). | *Senato della Repubblica, resoconto della seduta del 2 aprile 2025* |
+
+---
+
+## 7. Documenti solo collegati
+
+Non si conservano in `Documents/` perché i diritti sono riservati: nelle schede si cita l'indirizzo della copia ufficiale, sempre con la pagina.
+
+| Indirizzo | Data / Anno | Oggetto ed Eventi Correlati | Qualificazione Obbligatoria nel Testo |
+|---|---|---|---|
+| [Rassegna della giustizia militare, supplemento al n. 3-2022](https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf) | 5 maggio 2022 | **Mafia e antimafia nel dopoguerra e negli anni Cinquanta (Atti del Convegno di Palermo)**: movimento contadino, sindacalisti assassinati, banda Giuliano, Portella della Ginestra. | *Atti del Convegno storico «Mafia e antimafia nel dopoguerra e negli anni Cinquanta» (Palermo, 2022)* |

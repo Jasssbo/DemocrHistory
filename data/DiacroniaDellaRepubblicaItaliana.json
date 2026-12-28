@@ -1150,13 +1150,13 @@
         "mafia",
         "gruppi_terroristici"
       ],
-      "nel_mondo": "Nel giugno 1945 l'Europa entra nella ricostruzione del dopoguerra. Il 26 giugno è firmata la [[Carta delle Nazioni Unite]] e si prepara la [[Conferenza di Potsdam]] (luglio-agosto 1945). In [[Guerra civile greca|Grecia]] riprende lo scontro armato tra forze filo-occidentali e partigiani comunisti.\n\nSecondo la [Relazione Carraro (1976)](Documents/CommissioneAntimafia-RelazioneCarraro-1976.pdf), pp. 116-118 e 126, gli angloamericani avevano cercato contatti con i capi separatisti finché l'Italia era nemica. Nella primavera del 1945, però, il movimento era ormai abbandonato «dai potenti alleati di una volta». Per gli [Atti del Convegno di Palermo (2022)](Documents/ConvegnoPalermo-MafiaEAntimafiaNelDopoguerra-2022.pdf), p. 12, il separatismo si esaurisce con l'arrivo dell'autonomia regionale.",
+      "nel_mondo": "Nel giugno 1945 l'Europa entra nella ricostruzione del dopoguerra. Il 26 giugno è firmata la [[Carta delle Nazioni Unite]] e si prepara la [[Conferenza di Potsdam]] (luglio-agosto 1945). In [[Guerra civile greca|Grecia]] riprende lo scontro armato tra forze filo-occidentali e partigiani comunisti.\n\nSecondo la [Relazione Carraro (1976)](Documents/CommissioneAntimafia-RelazioneCarraro-1976.pdf), pp. 116-118 e 126, gli angloamericani avevano cercato contatti con i capi separatisti finché l'Italia era nemica. Nella primavera del 1945, però, il movimento era ormai abbandonato «dai potenti alleati di una volta». Per gli [Atti del Convegno di Palermo (2022)](https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf), p. 12, il separatismo si esaurisce con l'arrivo dell'autonomia regionale.",
       "fonti_nel_mondo": [
         {
           "Relazione Commissione Antimafia Carraro (1976), pp. 116-118 e 126": "Documents/CommissioneAntimafia-RelazioneCarraro-1976.pdf"
         },
         {
-          "Atti Convegno Palermo - Mafia e antimafia nel dopoguerra (2022), p. 12": "Documents/ConvegnoPalermo-MafiaEAntimafiaNelDopoguerra-2022.pdf"
+          "Atti Convegno Palermo - Mafia e antimafia nel dopoguerra (2022), p. 12": "https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf"
         }
       ]
     },
@@ -1325,7 +1325,7 @@
       "anno": 1947,
       "titolo": "Strage di Portella della Ginestra",
       "data": "1947-05-01",
-      "descrizione": "Il 1° maggio 1947 a [[Portella della Ginestra]] (Piana degli Albanesi) raffiche di mitra e colpi di fucile colpiscono una manifestazione di contadini e braccianti. Muoiono 11 persone e decine restano ferite. Nel 1952 la Corte d'assise di Viterbo accerta la responsabilità materiale della banda di [[Salvatore Giuliano]], ma non trova prove di mandanti politici.\n\nI manifestanti celebrano la Festa del lavoro, dopo l'affermazione del Blocco del Popolo alle elezioni regionali siciliane. I feriti sono 56 secondo gli [Atti del Convegno di Palermo (2022)](Documents/ConvegnoPalermo-MafiaEAntimafiaNelDopoguerra-2022.pdf), p. 16, una trentina secondo la cronologia della Camera.\n\nL'eccidio cade nel pieno della crisi del maggio 1947, che culmina con l'estromissione di [[Partito Comunista Italiano|PCI]] e [[Partito Socialista Italiano|PSI]] dal governo De Gasperi.\n\nSecondo gli [Atti del Convegno di Palermo (2022)](Documents/ConvegnoPalermo-MafiaEAntimafiaNelDopoguerra-2022.pdf), pp. 16-18 e 27, il movente politico non fu accertato. Resta aperto il dibattito storiografico e parlamentare sui rapporti tra banditismo, mafia agraria, ambienti monarchici e conservatori e apparati di sicurezza.",
+      "descrizione": "Il 1° maggio 1947 a [[Portella della Ginestra]] (Piana degli Albanesi) raffiche di mitra e colpi di fucile colpiscono una manifestazione di contadini e braccianti. Muoiono 11 persone e decine restano ferite. Nel 1952 la Corte d'assise di Viterbo accerta la responsabilità materiale della banda di [[Salvatore Giuliano]], ma non trova prove di mandanti politici.\n\nI manifestanti celebrano la Festa del lavoro, dopo l'affermazione del Blocco del Popolo alle elezioni regionali siciliane. I feriti sono 56 secondo gli [Atti del Convegno di Palermo (2022)](https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf), p. 16, una trentina secondo la cronologia della Camera.\n\nL'eccidio cade nel pieno della crisi del maggio 1947, che culmina con l'estromissione di [[Partito Comunista Italiano|PCI]] e [[Partito Socialista Italiano|PSI]] dal governo De Gasperi.\n\nSecondo gli [Atti del Convegno di Palermo (2022)](https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf), pp. 16-18 e 27, il movente politico non fu accertato. Resta aperto il dibattito storiografico e parlamentare sui rapporti tra banditismo, mafia agraria, ambienti monarchici e conservatori e apparati di sicurezza.",
       "fonti": [
         {
           "Strano Network - Cronologia 1947": "https://www.strano.net/stragi/stragi/crono/crono47.htm"
@@ -1334,7 +1334,7 @@
           "Wikipedia - Strage di Portella della Ginestra": "https://it.wikipedia.org/wiki/Strage_di_Portella_della_Ginestra"
         },
         {
-          "Atti Convegno Mafia e Antimafia anni '50, pp. 16-18 e 27": "Documents/ConvegnoPalermo-MafiaEAntimafiaNelDopoguerra-2022.pdf"
+          "Atti Convegno Mafia e Antimafia anni '50, pp. 16-18 e 27": "https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf"
         },
         {
           "Camera dei deputati, Portale storico - Cronologia dell'Assemblea costituente": "https://storia.camera.it/cronologia/leg-transizione-costituente/elenco"
@@ -1661,10 +1661,10 @@
         "servizi_segreti",
         "politico"
       ],
-      "nel_mondo": "La morte di [[Salvatore Giuliano]] avviene dieci giorni dopo l'ingresso degli [[Stati Uniti d'America]] e delle forze ONU nella [[Guerra di Corea]]. In Europa il [[Piano Schuman]] (9 maggio 1950) avvia la nascita della [[Comunità europea del carbone e dell'acciaio]] (CECA).\n\nIn Sicilia finisce così la banda che era stata il braccio armato del separatismo. Nel 1945-1946 Giuliano era stato «colonnello» dell'EVIS, l'Esercito volontari per l'indipendenza della Sicilia ([Atti del Convegno di Palermo (2022)](Documents/ConvegnoPalermo-MafiaEAntimafiaNelDopoguerra-2022.pdf), p. 14).",
+      "nel_mondo": "La morte di [[Salvatore Giuliano]] avviene dieci giorni dopo l'ingresso degli [[Stati Uniti d'America]] e delle forze ONU nella [[Guerra di Corea]]. In Europa il [[Piano Schuman]] (9 maggio 1950) avvia la nascita della [[Comunità europea del carbone e dell'acciaio]] (CECA).\n\nIn Sicilia finisce così la banda che era stata il braccio armato del separatismo. Nel 1945-1946 Giuliano era stato «colonnello» dell'EVIS, l'Esercito volontari per l'indipendenza della Sicilia ([Atti del Convegno di Palermo (2022)](https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf), p. 14).",
       "fonti_nel_mondo": [
         {
-          "Atti Convegno Palermo - Mafia e antimafia nel dopoguerra (2022), p. 14": "Documents/ConvegnoPalermo-MafiaEAntimafiaNelDopoguerra-2022.pdf"
+          "Atti Convegno Palermo - Mafia e antimafia nel dopoguerra (2022), p. 14": "https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf"
         },
         {
           "Wikipedia - Dichiarazione Schuman": "https://it.wikipedia.org/wiki/Dichiarazione_Schuman"
@@ -1711,7 +1711,7 @@
       "anno": 1953,
       "titolo": "Approvazione della legge elettorale maggioritaria («Legge Truffa»)",
       "data": "1953-03-31",
-      "descrizione": "Il 29 marzo 1953, domenica delle Palme, il Senato approva definitivamente una nuova legge elettorale, promulgata il 31 marzo con il n. 148. La legge dà un premio di maggioranza alla coalizione che supera il 50% dei voti, e le sinistre la chiamano «[[Legge elettorale italiana del 1953|Legge Truffa]]». Alle elezioni del 7 giugno il premio non scatta per 54.988 voti.\n\nIl Senato, presieduto da [[Meuccio Ruini]], approva la legge dopo una tumultuosa battaglia parlamentare. La coalizione di partiti apparentati che supera il 50% dei voti validi ottiene 380 dei 590 seggi della Camera, circa il 65% ([Senato, relazione di maggioranza](https://www.parlamento.it/service/PDF/PDFServer/DF/366872.pdf), p. 16).\n\nContro la legge nasce Unità Popolare, con [[Ferruccio Parri]] e [[Piero Calamandrei]].\n\nAlle elezioni del 7 giugno 1953 il quadripartito centrista guidato dalla [[Democrazia Cristiana|DC]], con PSDI, PLI e PRI, si ferma al 49,8%. Manca il premio per 54.988 voti ([Patria Indipendente](https://www.anpi.it/patria-indipendente/media/uploads/patria/2003/6/12_13_CECCHINI.pdf), p. 13). Si apre la crisi politica che porterà all'uscita di scena di [[Alcide De Gasperi]] e all'abrogazione della legge nel 1954.",
+      "descrizione": "Il 29 marzo 1953, domenica delle Palme, il Senato approva definitivamente una nuova legge elettorale, promulgata il 31 marzo con il n. 148. La legge dà un premio di maggioranza alla coalizione che supera il 50% dei voti, e le sinistre la chiamano «[[Legge elettorale italiana del 1953|Legge Truffa]]». Alle elezioni del 7 giugno il premio non scatta per 54.988 voti.\n\nIl Senato, presieduto da [[Meuccio Ruini]], approva la legge dopo una tumultuosa battaglia parlamentare. La coalizione di partiti apparentati che supera il 50% dei voti validi ottiene 380 dei 590 seggi della Camera, circa il 65% ([Senato, relazione di maggioranza](https://www.senato.it/service/PDF/PDFServer/DF/366872.pdf), p. 16).\n\nContro la legge nasce Unità Popolare, con [[Ferruccio Parri]] e [[Piero Calamandrei]].\n\nAlle elezioni del 7 giugno 1953 il quadripartito centrista guidato dalla [[Democrazia Cristiana|DC]], con PSDI, PLI e PRI, si ferma al 49,8%. Manca il premio per 54.988 voti ([Patria Indipendente](https://www.anpi.it/patria-indipendente/media/uploads/patria/2003/6/12_13_CECCHINI.pdf), p. 13). Si apre la crisi politica che porterà all'uscita di scena di [[Alcide De Gasperi]] e all'abrogazione della legge nel 1954.",
       "fonti": [
         {
           "Wikipedia - Legge elettorale italiana del 1953": "https://it.wikipedia.org/wiki/Legge_elettorale_italiana_del_1953"
@@ -1726,7 +1726,7 @@
           "Treccani - Meuccio Ruini (Dizionario Biografico degli Italiani)": "https://www.treccani.it/enciclopedia/meuccio-ruini_(Dizionario-Biografico)/"
         },
         {
-          "Senato della Repubblica - Relazione di maggioranza sulla legge elettorale, n. 2782-A (5 marzo 1953), p. 16": "https://www.parlamento.it/service/PDF/PDFServer/DF/366872.pdf"
+          "Senato della Repubblica - Relazione di maggioranza sulla legge elettorale, n. 2782-A (5 marzo 1953), p. 16": "https://www.senato.it/service/PDF/PDFServer/DF/366872.pdf"
         },
         {
           "ANPI, Patria Indipendente - La legge truffa (15 giugno 2003), p. 13": "https://www.anpi.it/patria-indipendente/media/uploads/patria/2003/6/12_13_CECCHINI.pdf"
@@ -1793,13 +1793,13 @@
       "anno": 1954,
       "titolo": "Morte per avvelenamento di Gaspare Pisciotta all'Ucciardone",
       "data": "1954-02-09",
-      "descrizione": "Il 9 febbraio 1954 nel carcere dell'[[Carcere dell'Ucciardone|Ucciardone]] di Palermo muore avvelenato [[Gaspare Pisciotta]], cugino e luogotenente di [[Salvatore Giuliano]]. Al processo di Viterbo aveva parlato di un intreccio tra banditi, polizia e mafia e aveva accusato alcuni politici. Il procedimento sull'avvelenamento si chiude con assoluzioni: esecutori e mandanti restano ignoti.\n\nPisciotta era stato condannato all'ergastolo per la [[Strage di Portella della Ginestra]] e aveva confessato di aver ucciso lo stesso Giuliano.\n\nA Viterbo aveva descritto banditi, polizia e mafia come un unico blocco («siamo un corpo solo») ([Atti del Convegno di Palermo (2022)](Documents/ConvegnoPalermo-MafiaEAntimafiaNelDopoguerra-2022.pdf), pp. 18-19 e 28).\n\nSul modo in cui fu avvelenato le versioni sono due. La cronologia della Camera e la [relazione di minoranza Matteoli-Florino della Commissione antimafia (1993)](Documents/CommissioneAntimafia-MinoranzaMatteoliFlorino-1993.pdf), p. 27, parlano di una tazza di caffè. Secondo gli stessi [Atti](Documents/ConvegnoPalermo-MafiaEAntimafiaNelDopoguerra-2022.pdf), p. 28, che si basano su ricerche più recenti, la stricnina era invece mescolata al Vidalin, il ricostituente che Pisciotta prendeva in cella.\n\nIl procedimento sull'avvelenamento si chiuse con assoluzioni per insufficienza di prove ([Atti](Documents/ConvegnoPalermo-MafiaEAntimafiaNelDopoguerra-2022.pdf), p. 21). Esecutori e mandanti sono rimasti ignoti.",
+      "descrizione": "Il 9 febbraio 1954 nel carcere dell'[[Carcere dell'Ucciardone|Ucciardone]] di Palermo muore avvelenato [[Gaspare Pisciotta]], cugino e luogotenente di [[Salvatore Giuliano]]. Al processo di Viterbo aveva parlato di un intreccio tra banditi, polizia e mafia e aveva accusato alcuni politici. Il procedimento sull'avvelenamento si chiude con assoluzioni: esecutori e mandanti restano ignoti.\n\nPisciotta era stato condannato all'ergastolo per la [[Strage di Portella della Ginestra]] e aveva confessato di aver ucciso lo stesso Giuliano.\n\nA Viterbo aveva descritto banditi, polizia e mafia come un unico blocco («siamo un corpo solo») ([Atti del Convegno di Palermo (2022)](https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf), pp. 18-19 e 28).\n\nSul modo in cui fu avvelenato le versioni sono due. La cronologia della Camera e la [relazione di minoranza Matteoli-Florino della Commissione antimafia (1993)](Documents/CommissioneAntimafia-MinoranzaMatteoliFlorino-1993.pdf), p. 27, parlano di una tazza di caffè. Secondo gli stessi [Atti](https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf), p. 28, che si basano su ricerche più recenti, la stricnina era invece mescolata al Vidalin, il ricostituente che Pisciotta prendeva in cella.\n\nIl procedimento sull'avvelenamento si chiuse con assoluzioni per insufficienza di prove ([Atti](https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf), p. 21). Esecutori e mandanti sono rimasti ignoti.",
       "fonti": [
         {
           "Wikipedia - Gaspare Pisciotta": "https://it.wikipedia.org/wiki/Gaspare_Pisciotta"
         },
         {
-          "Atti Convegno Mafia e Antimafia, pp. 18-19, 21 e 28": "Documents/ConvegnoPalermo-MafiaEAntimafiaNelDopoguerra-2022.pdf"
+          "Atti Convegno Mafia e Antimafia, pp. 18-19, 21 e 28": "https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf"
         },
         {
           "Commissione Antimafia - Relazione di minoranza Matteoli-Florino (1993), p. 27": "Documents/CommissioneAntimafia-MinoranzaMatteoliFlorino-1993.pdf"
@@ -1888,7 +1888,7 @@
       "anno": 1955,
       "titolo": "Omicidio mafioso del sindacalista socialista Salvatore Carnevale a Sciara",
       "data": "1955-05-16",
-      "descrizione": "Il 16 maggio 1955 viene ucciso a colpi di lupara a Sciara (Palermo), in contrada Cozze Secche, il sindacalista socialista [[Salvatore Carnevale]]. Ha 31 anni, è un bracciante e guida la Camera del Lavoro. I quattro accusati sono condannati all'ergastolo in primo grado, ma poi assolti per insufficienza di prove.\n\nCarnevale guida i contadini nell'occupazione delle terre incolte. Chiede la giornata di otto ore nei feudi della principessa Notarbartolo.\n\nLe indagini partono dalla denuncia pubblica della madre, [[Francesca Serio]]. È la prima donna a costituirsi parte civile in un processo di mafia. La assistono [[Sandro Pertini]] e gli avvocati Francesco Taormina e Nino Sorgi ([Atti del Convegno su mafia e antimafia nel dopoguerra e negli anni Cinquanta (Palermo, 2022)](Documents/ConvegnoPalermo-MafiaEAntimafiaNelDopoguerra-2022.pdf), pp. 23-24).\n\nGli imputati sono quattro mafiosi dipendenti della principessa: il campiere, il soprastante, l'amministratore e il magazziniere del feudo. Li difende tra gli altri [[Giovanni Leone]]. Il 21 dicembre 1961 la Corte d'assise di Santa Maria Capua Vetere li condanna all'ergastolo. Nel 1963 la Corte d'assise d'appello di Napoli assolve per insufficienza di prove i tre ancora in vita: uno è morto in carcere. Nel 1965 la Cassazione conferma l'assoluzione.",
+      "descrizione": "Il 16 maggio 1955 viene ucciso a colpi di lupara a Sciara (Palermo), in contrada Cozze Secche, il sindacalista socialista [[Salvatore Carnevale]]. Ha 31 anni, è un bracciante e guida la Camera del Lavoro. I quattro accusati sono condannati all'ergastolo in primo grado, ma poi assolti per insufficienza di prove.\n\nCarnevale guida i contadini nell'occupazione delle terre incolte. Chiede la giornata di otto ore nei feudi della principessa Notarbartolo.\n\nLe indagini partono dalla denuncia pubblica della madre, [[Francesca Serio]]. È la prima donna a costituirsi parte civile in un processo di mafia. La assistono [[Sandro Pertini]] e gli avvocati Francesco Taormina e Nino Sorgi ([Atti del Convegno su mafia e antimafia nel dopoguerra e negli anni Cinquanta (Palermo, 2022)](https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf), pp. 23-24).\n\nGli imputati sono quattro mafiosi dipendenti della principessa: il campiere, il soprastante, l'amministratore e il magazziniere del feudo. Li difende tra gli altri [[Giovanni Leone]]. Il 21 dicembre 1961 la Corte d'assise di Santa Maria Capua Vetere li condanna all'ergastolo. Nel 1963 la Corte d'assise d'appello di Napoli assolve per insufficienza di prove i tre ancora in vita: uno è morto in carcere. Nel 1965 la Cassazione conferma l'assoluzione.",
       "fonti": [
         {
           "Strano Network - Cronologia 1955": "https://www.strano.net/stragi/stragi/crono/crono55.htm"
@@ -1897,7 +1897,7 @@
           "Wikipedia - Salvatore Carnevale": "https://it.wikipedia.org/wiki/Salvatore_Carnevale"
         },
         {
-          "Atti Convegno Mafia e Antimafia anni '50, pp. 23-24": "Documents/ConvegnoPalermo-MafiaEAntimafiaNelDopoguerra-2022.pdf"
+          "Atti Convegno Mafia e Antimafia anni '50, pp. 23-24": "https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf"
         }
       ],
       "categorie": [
@@ -3387,7 +3387,7 @@
       "anno": 1971,
       "titolo": "Assassinio del procuratore Pietro Scaglione e dell'agente Antonio Lorusso a Palermo",
       "data": "1971-05-05",
-      "descrizione": "Il 5 maggio 1971 a Palermo, in via dei Cipressi, un commando armato affianca l'auto del procuratore capo della Repubblica [[Pietro Scaglione]], di ritorno dal cimitero dei Cappuccini. Uccide il magistrato e il suo autista di scorta, l'appuntato degli Agenti di Custodia [Antonio Lorusso](https://www.poliziapenitenziaria.it/in-memoria-antonino-lorusso-appuntato-agenti-di-custodia-ucciso-dalla-mafia-il-5-maggio-1971/). Nel 1991 l'istruttoria si chiude con un non doversi procedere, per mancanza di riscontri sui singoli indiziati.\n\nL'agguato è ricostruito nel [fascicolo biografico del CSM](Documents/BiografiaPietroScaglione-ConsiglioSuperioreDellaMagistratura.pdf), p. 7, e sul portale del [CSM](https://www.csm.it/portale/web/csm-internet/pietro-scaglione). Secondo gli [Atti del Convegno di Palermo (2022)](Documents/ConvegnoPalermo-MafiaEAntimafiaNelDopoguerra-2022.pdf), p. 6, fu il primo «omicidio eccellente» dopo quello di [[Emanuele Notarbartolo]].\n\nScaglione aveva seguito i procedimenti su [[Portella della Ginestra]] e sugli omicidi di [[Placido Rizzotto]] e [[Salvatore Carnevale]] ([Atti](Documents/ConvegnoPalermo-MafiaEAntimafiaNelDopoguerra-2022.pdf), pp. 16-24). Nel giugno 1969 aveva proposto la sorveglianza speciale con obbligo di soggiorno per [[Luciano Liggio]] e [[Salvatore Riina]] ([fascicolo biografico del CSM](Documents/BiografiaPietroScaglione-ConsiglioSuperioreDellaMagistratura.pdf), p. 4).\n\nLa [scheda del CSM](Documents/BiografiaPietroScaglione-ConsiglioSuperioreDellaMagistratura.pdf), pp. 8-10, documenta le indagini. I collaboratori [[Tommaso Buscetta]] e [[Antonino Calderone]] indicarono come mandanti ed esecutori i corleonesi Liggio e [[Salvatore Riina]], con il supporto di [[Giuseppe Calò]]. Nel 1991 però il giudice istruttore di Genova dichiarò non doversi procedere per mancanza di riscontri individualizzanti. Già nel 1975 la Corte d'appello di Genova aveva ristabilito l'integrità morale del magistrato.",
+      "descrizione": "Il 5 maggio 1971 a Palermo, in via dei Cipressi, un commando armato affianca l'auto del procuratore capo della Repubblica [[Pietro Scaglione]], di ritorno dal cimitero dei Cappuccini. Uccide il magistrato e il suo autista di scorta, l'appuntato degli Agenti di Custodia [Antonio Lorusso](https://www.poliziapenitenziaria.it/in-memoria-antonino-lorusso-appuntato-agenti-di-custodia-ucciso-dalla-mafia-il-5-maggio-1971/). Nel 1991 l'istruttoria si chiude con un non doversi procedere, per mancanza di riscontri sui singoli indiziati.\n\nL'agguato è ricostruito nel [fascicolo biografico del CSM](Documents/BiografiaPietroScaglione-ConsiglioSuperioreDellaMagistratura.pdf), p. 7, e sul portale del [CSM](https://www.csm.it/portale/web/csm-internet/pietro-scaglione). Secondo gli [Atti del Convegno di Palermo (2022)](https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf), p. 6, fu il primo «omicidio eccellente» dopo quello di [[Emanuele Notarbartolo]].\n\nScaglione aveva seguito i procedimenti su [[Portella della Ginestra]] e sugli omicidi di [[Placido Rizzotto]] e [[Salvatore Carnevale]] ([Atti](https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf), pp. 16-24). Nel giugno 1969 aveva proposto la sorveglianza speciale con obbligo di soggiorno per [[Luciano Liggio]] e [[Salvatore Riina]] ([fascicolo biografico del CSM](Documents/BiografiaPietroScaglione-ConsiglioSuperioreDellaMagistratura.pdf), p. 4).\n\nLa [scheda del CSM](Documents/BiografiaPietroScaglione-ConsiglioSuperioreDellaMagistratura.pdf), pp. 8-10, documenta le indagini. I collaboratori [[Tommaso Buscetta]] e [[Antonino Calderone]] indicarono come mandanti ed esecutori i corleonesi Liggio e [[Salvatore Riina]], con il supporto di [[Giuseppe Calò]]. Nel 1991 però il giudice istruttore di Genova dichiarò non doversi procedere per mancanza di riscontri individualizzanti. Già nel 1975 la Corte d'appello di Genova aveva ristabilito l'integrità morale del magistrato.",
       "fonti": [
         {
           "Wikipedia - Pietro Scaglione": "https://it.wikipedia.org/wiki/Pietro_Scaglione"
@@ -3402,7 +3402,7 @@
           "CSM - Fascicolo biografico Pietro Scaglione, pp. 4, 7 e 8-10": "Documents/BiografiaPietroScaglione-ConsiglioSuperioreDellaMagistratura.pdf"
         },
         {
-          "Atti Convegno Mafia e Antimafia nel dopoguerra, pp. 6 e 16-24": "Documents/ConvegnoPalermo-MafiaEAntimafiaNelDopoguerra-2022.pdf"
+          "Atti Convegno Mafia e Antimafia nel dopoguerra, pp. 6 e 16-24": "https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf"
         }
       ],
       "categorie": [

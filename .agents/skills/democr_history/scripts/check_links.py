@@ -6,6 +6,8 @@ Uso: python3 .agents/skills/democr_history/scripts/check_links.py [--redirect] [
 Interroga Wikipedia per ogni titolo, quindi non serve alcun elenco di link sbagliati noti.
 --redirect elenca anche i reindirizzamenti: il link funziona, ma può portare a un altro argomento.
 Un link raggiungibile non prova che la pagina sostenga l'affermazione.
+NON VERIFICATO non vuol dire rotto: il sito non risponde o respinge i controlli automatici. Il
+documento può essere disponibile: va aperto con un browser.
 Uscita: 0 tutto raggiungibile, 1 link rotti, 2 controllo incompleto (rete o limiti dei siti).
 """
 
@@ -97,6 +99,12 @@ def check_wikipedia(wiki):
     return broken, redirects, unchecked
 
 
+def is_served(url, response):
+    """Falso se il sito risponde, ma con una pagina di blocco o di attesa al posto del documento."""
+    wants_pdf = urllib.parse.urlparse(url).path.lower().endswith(".pdf")
+    return response.status == 200 and not (wants_pdf and response.headers.get_content_type() == "text/html")
+
+
 def check_host(urls):
     """Verifica in sequenza gli URL di uno stesso sito, per non sovraccaricarlo."""
     out = []
@@ -106,8 +114,8 @@ def check_host(urls):
             continue
         try:
             safe = urllib.parse.quote(url.split("#")[0], safe=":/?&=%~+,;@!$'()*")
-            with urllib.request.urlopen(urllib.request.Request(safe, headers=AGENT), timeout=15):
-                out.append((url, "ok"))
+            with urllib.request.urlopen(urllib.request.Request(safe, headers=AGENT), timeout=15) as r:
+                out.append((url, "ok" if is_served(url, r) else None))
         except urllib.error.HTTPError as e:
             out.append((url, f"HTTP {e.code}" if e.code in (404, 410) else None))
         except (OSError, ValueError):
@@ -133,7 +141,7 @@ def main():
     for link, why, events in broken:
         print(f"ROTTO  {link}: {why}\n       in: {'; '.join(sorted(e[:60] for e in events))}")
     for link in unchecked:
-        print(f"NON VERIFICATO  {link}")
+        print(f"NON VERIFICATO (da aprire con un browser)  {link}")
     if "--redirect" in args:
         for line in redirects:
             print(f"REDIRECT  {line}")

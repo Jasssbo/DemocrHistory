@@ -32,6 +32,7 @@ Nelle revisioni su più schede procedi per lotti di **5-8 schede per turno**, co
    python3 .agents/skills/democr_history/scripts/check_links.py
    ```
    `--require-nel-mondo` vale per l'archivio principale.
+   In `check_links.py` «NON VERIFICATO» non vuol dire rotto: alcuni siti respingono i controlli automatici o rispondono molto lentamente. Il link resta nella scheda; chiedi all'utente di aprirlo con un browser e annota l'esito in `Implementazioni Future.md`, «File ufficiali rimasti sul web».
    `check_style.py` segnala le anomalie di leggibilità e frammentazione (`--frammentate` ordina per eccesso di micro-frasi); con `--confronta HEAD` mostra che cosa è sparito o comparso in una riscrittura.
    `sample_claims.py` estrae alcune citazioni a caso da confrontare con il documento: usalo per le revisioni, non come prova che il resto sia corretto.
    `update_hangman_people.py --scrivi` aggiorna le persone del gioco «L'impiccato» in `OpenChronichles.html` (serve la rete: interroga Wikipedia e Wikidata); senza `--scrivi` stampa solo la classifica.

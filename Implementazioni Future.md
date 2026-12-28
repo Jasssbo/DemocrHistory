@@ -8,11 +8,10 @@
 
 Codice in GPL-3.0-or-later, testi e dati in CC BY-SA 4.0, nessuna licenza del progetto sui PDF: vedi `LICENZE.md`. L'art. 5 della legge 633/1941 esclude dalla tutela i testi degli atti ufficiali (letto su Brocardi, da confrontare con Normattiva). Restano da chiarire i PDF che non sono chiaramente atti ufficiali:
 
-- [ ] **Atti del Convegno di Palermo (2022):** il volume, edito dal Ministero della Difesa, riporta «© Tutti i diritti riservati». Chiedere il permesso alla Procura generale militare presso la Cassazione, oppure sostituire il PDF con un link.
 - [ ] **Conferenze di Eugenio Cefis (1972-1974):** discorsi privati, probabilmente ancora protetti. Cercare chi ne ha i diritti o una copia ufficiale da collegare.
 - [ ] **Biografia di Pietro Scaglione (CSM):** profilo biografico, non chiaramente un atto ufficiale. Cercare le condizioni di riuso del sito del CSM.
 - [ ] **Senato, condizioni di riuso:** non lette, il sito ha rifiutato l'accesso automatico (errore 403). La Camera indica CC BY-NC-ND 4.0 per i contenuti del proprio sito (https://comunicazione.camera.it/policy/avvisolegale).
-- [ ] **Se un PDF va tolto:** resta comunque nella cronologia Git. Decidere allora se riscriverla.
+- [ ] **PDF tolti:** restano nella cronologia Git, come gli Atti del Convegno di Palermo. Decidere se riscriverla.
 
 ### Gioco «L'impiccato» (aggiunto il 22 dicembre 2026)
 
@@ -180,12 +179,17 @@ Si aggiorna **alla fine di ogni lotto**: regola in `.agents/rules/historiographi
 
 #### File ufficiali rimasti sul web
 
-- **Troppo grande per GitHub (limite 100 MB):** relazione di maggioranza sulla «Legge Truffa», Senato n. 2782-A, 5 marzo 1953, 144 MB: `https://www.parlamento.it/service/PDF/PDFServer/DF/366872.pdf` (citata p. 16).
-- **Il sito non li lascia scaricare in automatico** (aprirli con un browser):
+- **Disponibili, ma non controllabili in automatico.** Il sito respinge i programmi: il link si apre solo con un browser, a volte molto lentamente. Non sono link rotti.
+  - Senato, relazione di maggioranza sulla «Legge Truffa», n. 2782-A, 5 marzo 1953 (citata p. 16): `https://www.senato.it/service/PDF/PDFServer/DF/366872.pdf`. Aperta con il browser il 28 dicembre 2026. Pesa 144 MB, oltre il limite di GitHub (100 MB), quindi non si può salvare in `Documents/`. Il vecchio indirizzo su `www.parlamento.it` dà errore 404.
+- **Non controllabili in automatico, da confermare con un browser** (dopo l'apertura, spostarli nell'elenco qui sopra con la data):
   - Quirinale, Statuto Albertino: `https://www.quirinale.it/allegati_statici/costituzione/Statutoalbertino.pdf`
   - Quirinale, archivio storico, Scalfaro: `https://archivio.quirinale.it/aspr/presidente/oscar-luigi-scalfaro`
   - Senato, interrogazione n. 4-01479 (2007) sulla Uno bianca: `https://senato.it/show-doc?id=254914&leg=15&tipodoc=Sindisp`. Il 21 dicembre 2026 la pagina risultava vuota.
   - Senato, Commissione Antimafia, seduta del 9 gennaio 2013 sull'Addaura: `https://www.senato.it/show-doc?id=697248&leg=16&part=doc_dc&tipodoc=SommComm`
+  - Senato, Palazzo Giustiniani: `https://www.senato.it/relazioni-con-i-cittadini/palazzi/palazzo-giustiniani/introduzione`
+  - Senato, 25 aprile: `https://www.senato.it/CESUS/25aprile2026/`
+  - Ministero dell'Interno, elezioni del 18 aprile 1948: `https://elezionistorico.interno.gov.it/index.php?tpel=C&dtel=18/04/1948&tpa=I&tpe=A&lev0=0&levsut0=0&es0=S&ms=S`
+  - Marina degli Stati Uniti, operazione Husky: `https://allhands.navy.mil/Stories/Display-Story/Article/1840565/the-planning-of-operation-husky`
   - CIA, intervista ad Angleton del 1976: `https://www.cia.gov/readingroom/docs/BORGHESE%2C%20JUNIO%20VALERIO_0040.pdf`
 - **Sentenze senza i nomi delle persone, da non salvare:**
   - Avetrana, Cassazione n. 46566/2017, su un sito giuridico privato: `https://www.giurisprudenzapenale.com/wp-content/uploads/2017/11/cass-pen-2017-46566.pdf` (pp. 2-3 e 151)
@@ -310,7 +314,7 @@ Monsignor Giovanni Masia (1897-1993), parroco di San Giuseppe a Sassari dal 1936
 
 - Revisione del 20 dicembre 2026: le pagine citate sono state confrontate in automatico con il testo dei PDF (nomi e numeri della frase), aprendo quelle sospette. Restano da controllare a occhio le circa 25 citazioni di scansioni senza testo leggibile: Rapporto Nester, Maxiprocesso, Capaci e via D'Amelio, stragi del 1993 (Cassazione e stralcio di Firenze), due atti del Comitato processi in tv.
 - Tre schede hanno solo fonti enciclopediche: Memorandum di Londra (1954), Commissione interprovinciale (1975), Semerari (1982).
-- 209 eventi, 98 documenti in `Documents/`, compresi gli atti ufficiali in PDF che prima erano citati dal web. Restano sul web quelli che il sito non lascia scaricare (Quirinale, due pagine del Senato), la relazione sulla «Legge Truffa» (144 MB, oltre il limite di GitHub) e la sentenza su Erba (chiede di omettere le generalità). Ultimi controlli: 0 errori di forma, 0 link rotti. Alcuni indirizzi non sono verificabili in automatico: Quirinale, Marina degli Stati Uniti e le sentenze su `italgiure.giustizia.it`, aperte e lette a mano (il sito non invia la catena completa dei certificati).
+- 209 eventi, 97 documenti in `Documents/`, compresi gli atti ufficiali in PDF che prima erano citati dal web. Restano sul web quelli che il sito non lascia scaricare (Quirinale, due pagine del Senato), la relazione sulla «Legge Truffa» (144 MB, oltre il limite di GitHub) e la sentenza su Erba (chiede di omettere le generalità). Ultimi controlli: 0 errori di forma, 0 link rotti. Alcuni indirizzi non sono verificabili in automatico: Quirinale, Marina degli Stati Uniti e le sentenze su `italgiure.giustizia.it`, aperte e lette a mano (il sito non invia la catena completa dei certificati).
 - Priorità 1, 2, 3 e 4 esaminate tutte. Le voci senza spunta sono quelle in cui manca ancora un atto ufficiale: accanto è scritto dove si è già cercato. Le schede corrispondenti si chiudono con un capoverso «Documentazione mancante»: quando si trova l'atto, aggiornare la scheda e togliere il capoverso.
 - 8 schede citano ancora giornali, agenzie o siti giuridici privati, quasi sempre accanto a fonti ufficiali: Togliatti, Graziani, Baracca, Rostagno (solo per il 2014), Diaz, Cogne, Avetrana e Banca Rasini (testo della Cassazione del 2014).
 - I workflow di `.github/workflows/` non sono mai stati visti girare su GitHub: controllare la scheda Actions dopo il primo push.
@@ -364,6 +368,10 @@ Richiesta da dare all'assistente: «Riprendi la verifica delle fonti da `Impleme
 ## Storico: lavori conclusi
 
 Restano come memoria di ciò che è stato fatto e di dove si è cercato. Per i lavori da fare vale solo quello che sta sopra.
+
+### Licenze e diritti sui documenti
+
+- [x] **Atti del Convegno di Palermo (2022):** il 28 dicembre 2026 il PDF, con «© Tutti i diritti riservati», è stato sostituito dal link alla copia ufficiale del Ministero della Difesa (https://www.difesa.it/assets/allegati/36020/rgm_3_2022_supp.pdf). Testo e numeri di pagina coincidono in tutte le 53 pagine. Se il link si interrompe, una copia identica al nostro PDF è sul sito del Centro Pio La Torre: https://www.piolatorre.it/public/documenti/4330112022095438.pdf
 
 ### Gioco «Passo falso»
 
